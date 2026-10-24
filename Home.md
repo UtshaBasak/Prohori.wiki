@@ -29,6 +29,7 @@ remote systems.
 | Install Prohori | [[Installation]] |
 | Try it out | [[Quick Start]] |
 | Understand the design | [[Architecture]] |
+| Write rules against log fields | [[Event Schema]] |
 | Contribute code | [[Development Guide]] and [[Testing]] |
 | Understand the security posture | [[Security Model]] |
 | Look up a term | [[Glossary]] |

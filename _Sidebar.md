@@ -13,6 +13,7 @@
 
 **Reference**
 
+- [[Event Schema]]
 - [[Security Model]]
 - [[FAQ]]
 - [[Glossary]]
