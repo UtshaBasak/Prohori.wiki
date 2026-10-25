@@ -6,6 +6,29 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 > The format is inspired by [Sigma](https://github.com/SigmaHQ/sigma) but is smaller and adds
 > thresholds and sequences. It is not Sigma-compatible.
 
+## Built-in rules
+
+| Id | Severity | Detects |
+|----|----------|---------|
+| PRH-AUTH-001 | high | 10+ failed sign-ins (app or SSH) from one IP in 5 minutes |
+| PRH-AUTH-002 | high | Failed sign-ins to 5+ different accounts from one IP in 10 minutes (spraying, credential stuffing) |
+| PRH-AUTH-003 | critical | 5+ failures then a successful sign-in from the same IP within 15 minutes |
+| PRH-AUTH-004 | high | 3+ different accounts locked out within 15 minutes |
+| PRH-SESS-001 | high | A refresh token used twice (probably stolen) |
+| PRH-ACCT-001 | high | Password, payout number or two-step setting changed within 30 minutes of a sign-in |
+| PRH-AUTHZ-001 | medium | Access refused to 5+ different paths from one IP in 10 minutes |
+| PRH-ABUSE-001 | medium | 20+ rate-limit rejections or failed bot checks from one IP in 5 minutes |
+| PRH-ADMIN-001 | high | An admin role granted |
+| PRH-WEB-001 | medium | 403/404 responses for 10+ different paths from one IP in 5 minutes |
+| PRH-WEB-002 | medium | 3+ requests with SQL injection, path traversal or script-injection text in 10 minutes |
+| PRH-WEB-003 | medium | 30+ requests a minute with a scanning-tool or empty user agent |
+| PRH-WEB-004 | medium | Probes for `/.env`, `/.git/`, `/wp-login.php`, `/phpmyadmin` and similar |
+| PRH-SSH-001 | high | 5+ SSH attempts for nonexistent users or MaxAuthTries disconnects in 10 minutes |
+
+Every built-in rule has test cases (including real log lines), a runbook with recommended actions,
+and ATT&CK tags verified against ATT&CK Enterprise v20.0. Known limits of each rule are listed in
+[`docs/RULES.md`](https://github.com/UtshaBasak/Prohori/blob/main/docs/RULES.md#built-in-rules).
+
 ## A rule in one glance
 
 ```yaml
@@ -32,7 +55,7 @@ response: runbooks/brute-force.md
 | Block | What it does |
 |-------|--------------|
 | Selections | Named groups of field conditions, such as `http.path\|startswith: /admin` |
-| Modifiers | `contains`, `startswith`, `endswith`, `re`, `cidr`, `gt`/`gte`/`lt`/`lte`, `exists`, plus `all` and `cased` |
+| Modifiers | `contains`, `startswith`, `endswith`, `re`, `cidr`, `gt`/`gte`/`lt`/`lte`, `exists`, plus `all`, `cased` and `urldecode` |
 | Condition | Combines selections with `and`, `or`, `not`, parentheses and `1 of probe_*` |
 | `aggregate` | Thresholds per group and time window: a count, distinct values, or a ratio |
 | `sequence` | Ordered steps for the same entity, such as many failures followed by a success |
@@ -46,6 +69,7 @@ missing. Regular expressions run on RE2, so matching time is linear and no patte
 prohori rules validate path/to/rules/   # every problem with file and line
 prohori rules list path/to/rules/       # valid rules with severity and ATT&CK tags
 prohori rules test path/to/rules/       # run each rule against its test cases
+prohori detect app.log --rules path/to/rules/   # run built-in and your rules over a log
 ```
 
 ## How rules are evaluated
