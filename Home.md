@@ -31,6 +31,7 @@ remote systems.
 | Understand the design | [[Architecture]] |
 | Write rules against log fields | [[Event Schema]] |
 | Parse your logs | [[Parsers]] |
+| Write detection rules | [[Detection Rules]] |
 | Contribute code | [[Development Guide]] and [[Testing]] |
 | Understand the security posture | [[Security Model]] |
 | Look up a term | [[Glossary]] |
