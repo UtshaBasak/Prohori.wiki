@@ -45,7 +45,49 @@ missing. Regular expressions run on RE2, so matching time is linear and no patte
 ```bash
 prohori rules validate path/to/rules/   # every problem with file and line
 prohori rules list path/to/rules/       # valid rules with severity and ATT&CK tags
+prohori rules test path/to/rules/       # run each rule against its test cases
 ```
+
+## How rules are evaluated
+
+- Events are processed in one pass, in timestamp order. A configurable lateness lets slightly
+  out-of-order events still count; events that arrive too late are dropped and counted.
+- Sliding windows cover the last N minutes; tumbling windows cover fixed blocks such as each clock
+  minute.
+- When a threshold or sequence fires, that group starts again from zero, so one burst gives one
+  alert.
+- State is bounded: limits on buffered events and tracked groups, with counters when anything is
+  evicted.
+
+## Testing a rule
+
+Every rule `<name>.yml` needs a test file `<name>.tests.yml` beside it, with at least one case that
+should alert and one that should not. `prohori rules test` fails for a rule without one.
+
+```yaml
+rule: PRH-AUTH-001
+start: 2026-10-24T13:50:00Z
+defaults: {log_source: app-security, event.category: authentication}
+cases:
+  - name: ten failures within five minutes alert once
+    expect: {alerts: 1, entities: [{source.ip: 203.0.113.7}]}
+    events:
+      - {event.action: auth.signin.failure, source.ip: 203.0.113.7, repeat: 10, every: 20s}
+  - name: nine failures do not alert
+    expect: {alerts: 0}
+    events:
+      - {event.action: auth.signin.failure, source.ip: 203.0.113.7, repeat: 9, every: 20s}
+  - name: real log lines through a parser
+    expect: {alerts: 0}
+    log:
+      parser: auth_log
+      lines:
+        - "Oct 24 13:50:02 web01 sshd[1]: Failed password for root from 203.0.113.7 port 1 ssh2"
+```
+
+Cases are either a short event timeline (`repeat`, `every`, `after`, `at`) or real log lines run
+through a parser. See
+[Rule tests in `docs/RULES.md`](https://github.com/UtshaBasak/Prohori/blob/main/docs/RULES.md#rule-tests).
 
 ## Writing a good rule
 
@@ -55,3 +97,5 @@ prohori rules list path/to/rules/       # valid rules with severity and ATT&CK t
 4. Exclude known benign sources with a `filter` selection and `and not filter`.
 5. List false positives and link a response runbook.
 6. Run `prohori rules validate` until it is clean.
+7. Write `<name>.tests.yml` with cases that should and should not alert, and run
+   `prohori rules test`.
