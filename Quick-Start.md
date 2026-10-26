@@ -1,7 +1,7 @@
 # Quick Start
 
-> Prohori is pre-alpha. Log parsing and rule-based detection work today; enrichment, incidents
-> and reports are being added release by release.
+> Prohori is pre-alpha. Log parsing, rule-based detection and IP enrichment work today;
+> incidents and reports are being added release by release.
 
 ## Set up
 
@@ -49,6 +49,24 @@ get `0`), `1` unreadable input or an invalid rule file, `2` invalid usage.
 
 See [[Detection Rules]] for the rules and how to write your own.
 
+## Enrich IP addresses
+
+```bash
+uv run prohori enrich 203.0.113.7 --offline                 # bundled demo data, no network
+uv run prohori enrich 203.0.113.7 2001:db8:abcd::17 --offline --format json
+uv run prohori enrich 8.8.8.8                               # uses the providers you configured
+```
+
+`prohori enrich` shows location, network owner and reputation for each address. With
+`--offline` it never touches the network. Without API keys or GeoLite2 files it says that no
+providers are configured and sends nothing. Private, reserved and documentation addresses are
+never sent to outside services.
+
+Exit codes: `0` done (a failed lookup is a note on that address), `2` an argument that is not an
+IP address, invalid usage or an invalid setting.
+
+See [[Enrichment]] for the providers, privacy rules and how to set up API keys.
+
 ## Other commands
 
 ```bash
@@ -61,7 +79,6 @@ uv run prohori --help
 | Command | Purpose |
 |---------|---------|
 | `prohori demo` | Generate a simulated attack scenario and run the full flow with a report; no configuration needed |
-| `prohori enrich IP...` | Look up indicators with caching |
 | `prohori triage FILE` | End to end: parse, detect, enrich, build incidents, write a report |
 | `prohori report INCIDENT.json` | Render an incident report as Markdown, HTML or JSON |
 | `prohori simulate SCENARIO` | Write simulated, labelled logs |

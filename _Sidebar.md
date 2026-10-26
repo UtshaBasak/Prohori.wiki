@@ -16,6 +16,7 @@
 - [[Event Schema]]
 - [[Parsers]]
 - [[Detection Rules]]
+- [[Enrichment]]
 - [[Security Model]]
 - [[FAQ]]
 - [[Glossary]]
