@@ -1,14 +1,30 @@
 # Installation
 
-> Prohori has not been published to PyPI yet. Until the first release, install from source.
+> Prohori is on PyPI: <https://pypi.org/project/prohori/>. The latest release is 0.1.0.
 
 ## Requirements
 
 - Python **3.11, 3.12, 3.13 or 3.14**
-- Linux, Windows or macOS
+- Linux or Windows (tested in CI); macOS should work but is not tested
 - [uv](https://docs.astral.sh/uv/) (recommended) or pip
 
-## From source (current)
+## From PyPI (recommended)
+
+```bash
+pipx install prohori        # the prohori command in its own environment
+prohori demo
+```
+
+or, inside a virtual environment:
+
+```bash
+pip install prohori
+prohori --version
+```
+
+## From source
+
+Use this to work on Prohori or to run the commands that use the sample files in the repository.
 
 ```bash
 git clone https://github.com/UtshaBasak/Prohori.git
@@ -25,12 +41,6 @@ python -m venv .venv
 # Windows:     .venv\Scripts\activate
 pip install -e .
 prohori --version
-```
-
-## From PyPI (after the first release)
-
-```bash
-pip install prohori
 ```
 
 ## Optional extras

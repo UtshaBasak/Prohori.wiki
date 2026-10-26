@@ -1,6 +1,6 @@
 # Quick Start
 
-> Prohori is pre-alpha. The whole batch flow works today, from a log file to incidents and
+> Prohori is alpha (v0.1.0, `pip install prohori`). The whole batch flow works today, from a log file to incidents and
 > reports; machine learning, the streaming pipeline and the LLM analyst come in later releases.
 
 ## Set up
