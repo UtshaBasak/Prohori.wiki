@@ -1,7 +1,7 @@
 # Quick Start
 
-> Prohori is pre-alpha. Log parsing, rule-based detection and IP enrichment work today;
-> incidents and reports are being added release by release.
+> Prohori is pre-alpha. Log parsing, rule-based detection, IP enrichment and incidents work
+> today; reports, the simulator and the one-command demo are being added release by release.
 
 ## Set up
 
@@ -66,6 +66,23 @@ Exit codes: `0` done (a failed lookup is a note on that address), `2` an argumen
 IP address, invalid usage or an invalid setting.
 
 See [[Enrichment]] for the providers, privacy rules and how to set up API keys.
+
+## Build incidents
+
+```bash
+uv run prohori incidents samples/logs/account-takeover.jsonl     # one critical incident
+uv run prohori incidents samples/logs/auth.log --year 2026       # a brute-force incident
+uv run prohori incidents samples/logs/app-security.jsonl -f json > incidents.jsonl
+```
+
+`prohori incidents` parses the file, runs the rules and groups related alerts into incidents,
+each with a score and its breakdown, severity, confidence, ATT&CK techniques, a timeline,
+recommended actions and limitations. IP lookups are offline unless you add `--online`.
+
+Exit codes: `0` no incidents, `3` incidents found (`--exit-zero` gives `0`), `1` unreadable input
+or an invalid rule file, `2` invalid usage.
+
+See [[Incidents]] for how grouping and scoring work.
 
 ## Other commands
 

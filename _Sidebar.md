@@ -17,6 +17,7 @@
 - [[Parsers]]
 - [[Detection Rules]]
 - [[Enrichment]]
+- [[Incidents]]
 - [[Security Model]]
 - [[FAQ]]
 - [[Glossary]]
