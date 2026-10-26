@@ -37,6 +37,7 @@ remote systems.
 | Look up IP addresses | [[Enrichment]] |
 | Understand incidents and scores | [[Incidents]] |
 | Write and share reports | [[Reports]] |
+| Simulate attacks and measure the rules | [[Simulator]] |
 | Contribute code | [[Development Guide]] and [[Testing]] |
 | Understand the security posture | [[Security Model]] |
 | Look up a term | [[Glossary]] |

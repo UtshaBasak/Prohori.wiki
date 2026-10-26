@@ -100,6 +100,17 @@ usage or input.
 
 See [[Reports]] for the sections and how redaction works.
 
+## Simulate an attack
+
+```bash
+uv run prohori simulate --list
+uv run prohori simulate account-takeover --seed 1 --out out/
+uv run prohori incidents out/account-takeover.jsonl
+```
+
+`prohori simulate` writes a realistic, labelled attack hidden in normal activity, using only
+documentation IP addresses. See [[Simulator]].
+
 ## Other commands
 
 ```bash
@@ -113,6 +124,5 @@ uv run prohori --help
 |---------|---------|
 | `prohori demo` | Generate a simulated attack scenario and run the full flow with a report; no configuration needed |
 | `prohori triage FILE` | End to end: parse, detect, enrich, build incidents, write a report |
-| `prohori simulate SCENARIO` | Write simulated, labelled logs |
 
 Later releases add `score` (machine learning), `pipeline up` / `down` / `status`, `explain` and `ask`.

@@ -19,6 +19,7 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-AUTHZ-001 | medium | Access refused to 5+ different paths from one IP in 10 minutes |
 | PRH-ABUSE-001 | medium | 20+ rate-limit rejections or failed bot checks from one IP in 5 minutes |
 | PRH-ADMIN-001 | high | An admin role granted |
+| PRH-ADMIN-002 | medium | Any admin action between 22:00 and 07:00 Dhaka time (copy and adjust for other sites) |
 | PRH-WEB-001 | medium | 403/404 responses for 10+ different paths from one IP in 5 minutes |
 | PRH-WEB-002 | medium | 3+ requests with SQL injection, path traversal or script-injection text in 10 minutes |
 | PRH-WEB-003 | medium | 30+ requests a minute with a scanning-tool or empty user agent |
@@ -26,7 +27,8 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-SSH-001 | high | 5+ SSH attempts for nonexistent users or MaxAuthTries disconnects in 10 minutes |
 
 Every built-in rule has test cases (including real log lines), a runbook with recommended actions,
-and ATT&CK tags verified against ATT&CK Enterprise v20.0. Known limits of each rule are listed in
+and ATT&CK tags verified against ATT&CK Enterprise v20.0. Their measured precision and recall on
+simulated attacks are on the [[Simulator]] page. Known limits of each rule are listed in
 [`docs/RULES.md`](https://github.com/UtshaBasak/Prohori/blob/main/docs/RULES.md#built-in-rules).
 
 ## A rule in one glance

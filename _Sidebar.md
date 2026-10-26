@@ -19,6 +19,7 @@
 - [[Enrichment]]
 - [[Incidents]]
 - [[Reports]]
+- [[Simulator]]
 - [[Security Model]]
 - [[FAQ]]
 - [[Glossary]]
