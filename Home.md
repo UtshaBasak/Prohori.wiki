@@ -6,10 +6,8 @@ reports, with honest machine-learning evaluation and a streaming data pipeline.*
 *Prohori* is Bengali for "guard". It is an open-source, defensive security-operations toolkit
 written in Python that runs on a single laptop using free tools only.
 
-> **Status: pre-alpha.** Log parsing (`prohori parse`), rule-based detection (`prohori detect`), IP
-> enrichment (`prohori enrich`), incidents (`prohori incidents`) and reports (`prohori report`) work today; further features land
-> release by release. See
-> [[Roadmap]] for what is planned and the [CHANGELOG](https://github.com/UtshaBasak/Prohori/blob/main/CHANGELOG.md) for what exists.
+> **Status: pre-alpha.** The batch core works today: `prohori demo` and `prohori triage` take a log
+> file to scored incidents and shareable reports. See [[Quick Start]] and [[Roadmap]].
 
 ## What Prohori does
 

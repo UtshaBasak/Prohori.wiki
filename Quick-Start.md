@@ -1,7 +1,7 @@
 # Quick Start
 
-> Prohori is pre-alpha. Log parsing, rule-based detection, IP enrichment, incidents and reports
-> work today; the simulator and the one-command demo are being added release by release.
+> Prohori is pre-alpha. The whole batch flow works today, from a log file to incidents and
+> reports; machine learning, the streaming pipeline and the LLM analyst come in later releases.
 
 ## Set up
 
@@ -10,6 +10,32 @@ git clone https://github.com/UtshaBasak/Prohori.git
 cd Prohori
 uv sync
 ```
+
+## Run the demo
+
+```bash
+uv run prohori demo
+```
+
+The demo simulates an account takeover, an SSH brute force and a web scan, investigates each one
+offline and writes an HTML report per incident to `prohori-demo/`. It needs no configuration and
+sends nothing over the network. The table shows how many alerts and incidents each attack
+produced and whether every rule that should catch it fired.
+
+## Triage a log
+
+```bash
+uv run prohori triage samples/logs/account-takeover.jsonl -o triage/
+uv run prohori triage /var/log/auth.log --year 2026 -o triage/ --redact-ips   # your own log
+```
+
+`prohori triage` runs the whole flow: parse, detect, look up IPs (offline unless you add
+`--online`), build incidents and write `triage/summary.md`, `triage/incidents.jsonl` and a report
+per incident (HTML by default; `--format md|json|csv`). With `--redact` or `--redact-ips`,
+every file in the folder hides account names (and IPs).
+
+Exit codes: `0` no incidents, `3` incidents found (`--exit-zero` gives `0`), `1` unreadable input
+or redaction failed (nothing written), `2` invalid usage.
 
 ## Parse logs
 
@@ -118,11 +144,6 @@ uv run prohori --version
 uv run prohori --help
 ```
 
-## Coming in v0.1.0
-
-| Command | Purpose |
-|---------|---------|
-| `prohori demo` | Generate a simulated attack scenario and run the full flow with a report; no configuration needed |
-| `prohori triage FILE` | End to end: parse, detect, enrich, build incidents, write a report |
+## Coming later
 
 Later releases add `score` (machine learning), `pipeline up` / `down` / `status`, `explain` and `ask`.
