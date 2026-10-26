@@ -1,7 +1,7 @@
 # Quick Start
 
-> Prohori is pre-alpha. Log parsing, rule-based detection, IP enrichment and incidents work
-> today; reports, the simulator and the one-command demo are being added release by release.
+> Prohori is pre-alpha. Log parsing, rule-based detection, IP enrichment, incidents and reports
+> work today; the simulator and the one-command demo are being added release by release.
 
 ## Set up
 
@@ -84,6 +84,22 @@ or an invalid rule file, `2` invalid usage.
 
 See [[Incidents]] for how grouping and scoring work.
 
+## Write a report
+
+```bash
+uv run prohori report samples/incidents/INC-ee7c8818fbb34989.json -f html -o report.html
+uv run prohori report samples/incidents/INC-ee7c8818fbb34989.json --redact-ips -o shareable.md
+```
+
+`prohori report` renders an incident as Markdown (default), a self-contained HTML page, JSON or a
+CSV timeline. `--redact` hides account names and emails; `--redact-ips` hides IP addresses too.
+On Windows use `-o FILE` instead of `>`.
+
+Exit codes: `0` written, `1` redaction could not hide every value (nothing written), `2` invalid
+usage or input.
+
+See [[Reports]] for the sections and how redaction works.
+
 ## Other commands
 
 ```bash
@@ -97,7 +113,6 @@ uv run prohori --help
 |---------|---------|
 | `prohori demo` | Generate a simulated attack scenario and run the full flow with a report; no configuration needed |
 | `prohori triage FILE` | End to end: parse, detect, enrich, build incidents, write a report |
-| `prohori report INCIDENT.json` | Render an incident report as Markdown, HTML or JSON |
 | `prohori simulate SCENARIO` | Write simulated, labelled logs |
 
 Later releases add `score` (machine learning), `pipeline up` / `down` / `status`, `explain` and `ask`.

@@ -18,6 +18,7 @@
 - [[Detection Rules]]
 - [[Enrichment]]
 - [[Incidents]]
+- [[Reports]]
 - [[Security Model]]
 - [[FAQ]]
 - [[Glossary]]
