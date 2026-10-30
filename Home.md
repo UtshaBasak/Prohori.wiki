@@ -7,7 +7,8 @@ reports, with honest machine-learning evaluation and a streaming data pipeline.*
 written in Python that runs on a single laptop using free tools only.
 
 > **Status: alpha (v0.1.0 on [PyPI](https://pypi.org/project/prohori/)).** The batch core works today: `prohori demo` and `prohori triage` take a log
-> file to scored incidents and shareable reports. See [[Quick Start]] and [[Roadmap]].
+> file to scored incidents and shareable reports. Machine learning for v0.2.0 is in progress:
+> dataset preparation is done ([[Datasets]]). See [[Quick Start]] and [[Roadmap]].
 
 ## What Prohori does
 
@@ -36,6 +37,7 @@ remote systems.
 | Understand incidents and scores | [[Incidents]] |
 | Write and share reports | [[Reports]] |
 | Simulate attacks and measure the rules | [[Simulator]] |
+| Get the ML datasets and see the leakage controls | [[Datasets]] |
 | Contribute code | [[Development Guide]] and [[Testing]] |
 | Understand the security posture | [[Security Model]] |
 | Look up a term | [[Glossary]] |

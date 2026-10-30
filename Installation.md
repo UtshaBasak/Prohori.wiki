@@ -49,12 +49,13 @@ The base install is deliberately small. Heavy dependencies are opt-in:
 
 | Extra | Adds | Install |
 |-------|------|---------|
-| `ml` | Machine-learning detection on network flows and log features | `pip install "prohori[ml]"` |
+| `geoip` | Local GeoLite2 lookups (`geoip2`) | `pip install "prohori[geoip]"` |
+| `ml` | scikit-learn, pandas, pyarrow and joblib for the machine-learning track (dataset preparation now, models next) | `pip install "prohori[ml]"` |
 | `pipeline` | Streaming pipeline and warehouse clients | `pip install "prohori[pipeline]"` |
 | `llm` | Optional LLM incident analyst | `pip install "prohori[llm]"` |
 | `all` | All of the above | `pip install "prohori[all]"` |
 
-The extras are declared now and filled in as each feature is released.
+`pipeline` and `llm` are declared now and filled in as those features are released.
 
 ## Configuration and API keys
 
