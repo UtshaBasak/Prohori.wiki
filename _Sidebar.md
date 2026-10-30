@@ -22,6 +22,7 @@
 - [[Simulator]]
 - [[Datasets]]
 - [[Model Card]]
+- [[Anomaly Detection]]
 - [[Security Model]]
 - [[FAQ]]
 - [[Glossary]]

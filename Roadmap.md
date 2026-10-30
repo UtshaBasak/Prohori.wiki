@@ -6,7 +6,7 @@ High-level release milestones. Detailed changes are recorded in the
 | Release | Theme | Highlights |
 |---------|-------|------------|
 | **v0.1.0** | Batch core | Event schema; auth.log, web access log and JSON parsers; YAML rule engine with windows and sequences; 15 built-in rules with runbooks and ATT&CK mappings; offline-first enrichment; incidents with transparent scoring; Markdown/HTML/JSON reports; log simulator; `prohori demo` |
-| **v0.2.0** (in progress) | Machine learning | Leakage-controlled data preparation ([[Datasets]]), flow models with SOC metrics and a model card ([[Model Card]]), cross-dataset test and `prohori score`: done. Log-derived anomaly detection: next |
+| **v0.2.0** | Machine learning | Leakage-controlled data preparation ([[Datasets]]), flow models with SOC metrics and a model card ([[Model Card]]), cross-dataset test, `prohori score`, anomaly detection on your logs ([[Anomaly Detection]]) |
 | **v0.3.0** | Data pipeline | Redpanda streaming, PostgreSQL warehouse, dbt models and tests, dashboard, Airflow jobs, lite mode in CI |
 | **v1.0.0** | Analyst assistant and polish | Opt-in LLM incident analyst with retrieval, output validation and injection tests; threat model; performance notes |
 
