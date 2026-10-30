@@ -30,11 +30,37 @@ The full card, with every table, is
 - Without the leakage controls the same pipeline reports a PR-AUC of 0.989 instead of 0.952 on
   UNSW-NB15.
 
+## Do they work on another network?
+
+Not usefully. The cross-dataset test trains on one dataset's twelve shared features (a lossy mapping:
+durations, packet and byte counts, sizes, inter-arrival times, rates and protocol) and scores
+the other:
+
+| Trained on → tested on | ROC-AUC, same dataset | ROC-AUC, other dataset | PR-AUC (chance), other dataset | Benign flows flagged at the 1 % threshold |
+|------------------------|------:|------:|------:|------:|
+| UNSW-NB15 → CIC-IDS-2017 | 0.95 | 0.64 | 0.32 (0.16) | 42 % |
+| CIC-IDS-2017 → UNSW-NB15 | 1.00 | 0.61 | 0.40 (0.33) | 60 % |
+
+A flow model trained on one lab's traffic learns that lab: train it and set its threshold on the
+network it will watch.
+
+## Score your own flows
+
+```bash
+prohori score flows.csv --model cicids2017/hgb-seed0
+```
+
+`prohori score` (needs the `ml` extra) reads a CSV in the layout the model was trained on
+(CICFlowMeter output for a CIC-IDS-2017 model), scores it in chunks and lists the flagged flows
+with their addresses and a summary. It exits with `3` when flows are flagged. See
+[`docs/CLI.md`](https://github.com/UtshaBasak/Prohori/blob/main/docs/CLI.md#prohori-score).
+
 ## Reproduce
 
 ```bash
 uv run python -m prohori.ml.train --dataset unsw-nb15 --seeds 0 1 2
 uv run python -m prohori.ml.train --dataset cicids2017 --seeds 0 1 2
+uv run python -m prohori.ml.transfer --seeds 0 1 2
 uv run python scripts/generate_results_table.py
 ```
 
