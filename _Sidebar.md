@@ -21,6 +21,7 @@
 - [[Reports]]
 - [[Simulator]]
 - [[Datasets]]
+- [[Model Card]]
 - [[Security Model]]
 - [[FAQ]]
 - [[Glossary]]
