@@ -83,6 +83,7 @@ uv run prohori pipeline down                  # --volumes also deletes the data
 | `postgres` | Warehouse (`raw` schema) | 512 MB |
 | `normalise`, `detect`, `incidents`, `sink` | One Prohori container per stage | 256-384 MB each |
 | `grafana` | Provisioned dashboards on 127.0.0.1:13000 ([[Dashboard]]) | 512 MB |
+| `airflow` (with `--orchestration`) | Scheduled jobs on 127.0.0.1:18080 ([[Orchestration]]) | 3 GB |
 | `warehouse-init` | Runs once per start: schemas and Grafana's read-only role | 64 MB |
 
 - **Footprint.** Replaying a 50,700-line log, the stack peaked at about 700 MB of its limits
@@ -108,4 +109,4 @@ docker exec -it prohori-postgres-1 psql -U prohori -d prohori -c "SELECT severit
 - Topics are not trimmed. Delete the state directory to start over.
 - `--models` (anomaly detection) stays a batch feature.
 - The stack is a single-node broker on one machine, with no broker authentication.
-- The stored rows feed the dbt models in [[Warehouse]] and the [[Dashboard]]; scheduled jobs come next (v0.3.0).
+- The stored rows feed the dbt models in [[Warehouse]] and the [[Dashboard]]; [[Orchestration]] schedules the jobs around them.

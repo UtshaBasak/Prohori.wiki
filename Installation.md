@@ -1,6 +1,7 @@
 # Installation
 
-> Prohori is on PyPI: <https://pypi.org/project/prohori/>. The latest release is 0.1.0.
+> Prohori is on PyPI: <https://pypi.org/project/prohori/>, and from 0.3.0 also a Docker image:
+> `ghcr.io/utshabasak/prohori`. The latest release is 0.3.0.
 
 ## Requirements
 
@@ -21,6 +22,18 @@ or, inside a virtual environment:
 pip install prohori
 prohori --version
 ```
+
+## As a Docker image
+
+The same command line with the pipeline extra, for linux/amd64 and linux/arm64:
+
+```bash
+docker run --rm ghcr.io/utshabasak/prohori:latest demo
+docker run --rm -v "$PWD:/data" ghcr.io/utshabasak/prohori triage /data/auth.log
+```
+
+Each release is tagged `X.Y.Z`, `X.Y` and `latest` and carries a signed provenance attestation
+(`gh attestation verify oci://ghcr.io/utshabasak/prohori:0.3.0 --owner UtshaBasak`).
 
 ## From source
 
