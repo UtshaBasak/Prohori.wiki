@@ -24,6 +24,7 @@
 - [[Model Card]]
 - [[Anomaly Detection]]
 - [[Pipeline]]
+- [[Warehouse]]
 - [[Security Model]]
 - [[FAQ]]
 - [[Glossary]]

@@ -104,4 +104,4 @@ docker exec -it prohori-postgres-1 psql -U prohori -d prohori -c "SELECT severit
 - Topics are not trimmed. Delete the state directory to start over.
 - `--models` (anomaly detection) stays a batch feature.
 - The stack is a single-node broker on one machine, with no broker authentication.
-- dbt models, a dashboard and scheduled jobs come next (v0.3.0).
+- The stored rows feed the dbt models in [[Warehouse]]; a dashboard and scheduled jobs come next (v0.3.0).
