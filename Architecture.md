@@ -30,7 +30,8 @@ Prohori is one core library used in two run modes.
 - **Batch / CLI mode** (no Docker): file in, incidents and report out.
 - **Pipeline mode** (Docker Compose): producers, a Kafka-compatible queue (Redpanda), consumers
   that normalise, detect and build incidents, a PostgreSQL warehouse with dbt models, Airflow jobs
-  and a dashboard. A file-based **lite mode** runs the same consumers without Docker.
+  and a dashboard. A file-based **lite mode** runs the same consumers without Docker
+  (`prohori pipeline replay` / `tail`, results in DuckDB; see [[Pipeline]]).
 
 ## Package layout
 
@@ -45,7 +46,7 @@ Prohori is one core library used in two run modes.
 | `prohori.reports` | Report templates, renderers and redaction |
 | `prohori.simulate` | Labelled attack-scenario log generator |
 | `prohori.ml` | Datasets, features, training, evaluation, scoring |
-| `prohori.pipeline` | Producers, consumers, sinks, lite-mode runner |
+| `prohori.pipeline` | Topics, transports, producers (replay, rotation-aware tailer), consumers, DuckDB sink, lite-mode runner |
 | `prohori.llm` | Provider interface, retrieval, safeguards |
 
 The authoritative version of this page is

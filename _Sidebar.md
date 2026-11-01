@@ -23,6 +23,7 @@
 - [[Datasets]]
 - [[Model Card]]
 - [[Anomaly Detection]]
+- [[Pipeline]]
 - [[Security Model]]
 - [[FAQ]]
 - [[Glossary]]

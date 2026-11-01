@@ -9,6 +9,7 @@ written in Python that runs on a single laptop using free tools only.
 > **Status: alpha (v0.2.0 on [PyPI](https://pypi.org/project/prohori/)).** `prohori demo` and `prohori triage`
 > take a log file to scored incidents and shareable reports; v0.2.0 adds anomaly detection on
 > your logs ([[Anomaly Detection]]) and evaluated flow models ([[Datasets]], [[Model Card]]).
+> Work on v0.3.0 has started: the streaming pipeline runs in lite mode from source ([[Pipeline]]).
 > See [[Quick Start]] and [[Roadmap]].
 
 ## What Prohori does
