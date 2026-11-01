@@ -14,6 +14,7 @@ The full page is
 > as `pip install "prohori[pipeline]"`.
 
 ```bash
+prohori simulate web-scanning --seed 1 --out logs   # write a simulated log to replay
 prohori pipeline replay logs/web-scanning.log --times 2   # replay twice, then stop
 prohori pipeline tail /var/log/auth.log --year 2026       # follow a live log until Ctrl+C
 ```
@@ -70,6 +71,7 @@ Run it from a clone of the repository, with Docker running:
 
 ```bash
 uv run prohori pipeline up                    # build, start and wait until healthy
+uv run prohori simulate web-scanning --seed 1 --out logs   # write a simulated log to replay
 uv run prohori pipeline replay logs/web-scanning.log --bootstrap 127.0.0.1:19092
 uv run prohori pipeline status                # services, health and warehouse rows
 uv run prohori pipeline down                  # --volumes also deletes the data
