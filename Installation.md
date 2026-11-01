@@ -51,7 +51,7 @@ The base install is deliberately small. Heavy dependencies are opt-in:
 |-------|------|---------|
 | `geoip` | Local GeoLite2 lookups (`geoip2`) | `pip install "prohori[geoip]"` |
 | `ml` | scikit-learn, pandas, pyarrow and joblib for the machine-learning track (dataset preparation now, models next) | `pip install "prohori[ml]"` |
-| `pipeline` | DuckDB for the streaming pipeline's lite mode ([[Pipeline]]); warehouse clients follow | `pip install "prohori[pipeline]"` |
+| `pipeline` | The streaming pipeline ([[Pipeline]]): DuckDB, the Kafka client (confluent-kafka) and the PostgreSQL client (psycopg) | `pip install "prohori[pipeline]"` |
 | `llm` | Optional LLM incident analyst | `pip install "prohori[llm]"` |
 | `all` | All of the above | `pip install "prohori[all]"` |
 

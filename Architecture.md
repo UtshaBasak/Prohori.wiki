@@ -46,7 +46,7 @@ Prohori is one core library used in two run modes.
 | `prohori.reports` | Report templates, renderers and redaction |
 | `prohori.simulate` | Labelled attack-scenario log generator |
 | `prohori.ml` | Datasets, features, training, evaluation, scoring |
-| `prohori.pipeline` | Topics, transports, producers (replay, rotation-aware tailer), consumers, DuckDB sink, lite-mode runner |
+| `prohori.pipeline` | Topics, transports (memory, file, Kafka), producers (replay, rotation-aware tailer), consumers, DuckDB and PostgreSQL sinks, lite-mode runner, Docker stack helpers |
 | `prohori.llm` | Provider interface, retrieval, safeguards |
 
 The authoritative version of this page is

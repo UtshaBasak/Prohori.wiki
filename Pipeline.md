@@ -1,8 +1,13 @@
 # Streaming Pipeline
 
-`prohori pipeline` runs Prohori continuously instead of once per file. **Lite mode** chains the
-parsers, the rules and the incident builder as consumers in one process, without Docker, and
-stores events, alerts, incidents and rejected messages in a DuckDB file. The full page is
+`prohori pipeline` runs Prohori continuously instead of once per file. It chains the parsers,
+the rules and the incident builder as consumers and stores events, alerts, incidents and rejected
+messages in a database. It runs in two ways:
+
+- **Lite mode:** one process, no Docker, results in a DuckDB file.
+- **The Docker stack:** Redpanda, PostgreSQL and one container per stage.
+
+The full page is
 [`docs/PIPELINE.md`](https://github.com/UtshaBasak/Prohori/blob/main/docs/PIPELINE.md).
 
 > Not released yet: run it from source (`uv sync --extra pipeline`). It ships on PyPI with v0.3.0
@@ -59,10 +64,44 @@ tail / replay -> raw-logs -> normalise -> events -> detect -> alerts -> incident
 SELECT id, severity, score, title FROM incidents ORDER BY score DESC;
 ```
 
+## The Docker stack
+
+Run it from a clone of the repository, with Docker running:
+
+```bash
+uv run prohori pipeline up                    # build, start and wait until healthy
+uv run prohori pipeline replay logs/web-scanning.log --bootstrap 127.0.0.1:19092
+uv run prohori pipeline status                # services, health and warehouse rows
+uv run prohori pipeline down                  # --volumes also deletes the data
+```
+
+| Service | What it is | Memory limit |
+|---------|------------|-------------:|
+| `redpanda` | Kafka-compatible broker, one node | 1.5 GB |
+| `postgres` | Warehouse (`raw` schema) | 512 MB |
+| `normalise`, `detect`, `incidents`, `sink` | One Prohori container per stage | 256-384 MB each |
+
+- **Footprint.** Replaying a 50,700-line log, the stack peaked at about 700 MB of its 3.3 GB
+  of limits.
+- **Local only.** Ports are bound to 127.0.0.1: the broker on 19092 and PostgreSQL on 15432.
+  The PostgreSQL password defaults to a local-only value; set `PROHORI_POSTGRES_PASSWORD` to
+  change it.
+- **Same answers as batch.** A CI smoke test replays a simulated attack twice into the stack and
+  checks that each event is stored once and that the incidents equal the batch command's.
+- **Incidents are written after a quiet minute**, so a replay's last incident appears quickly.
+  A very slow attack can be split into two incidents.
+
+Query the warehouse:
+
+```bash
+docker exec -it prohori-postgres-1 psql -U prohori -d prohori -c "SELECT severity, score, title FROM raw.incidents"
+```
+
 ## Limits
 
 - Lite mode handles about 2,800 lines a second on a laptop, which suits one host's logs. The
   batch command handles about 14,000.
 - Topics are not trimmed. Delete the state directory to start over.
 - `--models` (anomaly detection) stays a batch feature.
-- Redpanda, PostgreSQL, dbt and a dashboard in Docker come next (v0.3.0).
+- The stack is a single-node broker on one machine, with no broker authentication.
+- dbt models, a dashboard and scheduled jobs come next (v0.3.0).
