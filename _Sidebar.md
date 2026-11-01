@@ -25,6 +25,7 @@
 - [[Anomaly Detection]]
 - [[Pipeline]]
 - [[Warehouse]]
+- [[Dashboard]]
 - [[Security Model]]
 - [[FAQ]]
 - [[Glossary]]

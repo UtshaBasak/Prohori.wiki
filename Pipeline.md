@@ -80,10 +80,12 @@ uv run prohori pipeline down                  # --volumes also deletes the data
 | `redpanda` | Kafka-compatible broker, one node | 1.5 GB |
 | `postgres` | Warehouse (`raw` schema) | 512 MB |
 | `normalise`, `detect`, `incidents`, `sink` | One Prohori container per stage | 256-384 MB each |
+| `grafana` | Provisioned dashboards on 127.0.0.1:13000 ([[Dashboard]]) | 512 MB |
+| `warehouse-init` | Runs once per start: schemas and Grafana's read-only role | 64 MB |
 
-- **Footprint.** Replaying a 50,700-line log, the stack peaked at about 700 MB of its 3.3 GB
-  of limits.
-- **Local only.** Ports are bound to 127.0.0.1: the broker on 19092 and PostgreSQL on 15432.
+- **Footprint.** Replaying a 50,700-line log, the stack peaked at about 700 MB of its limits
+  (about 3.9 GB with Grafana).
+- **Local only.** Ports are bound to 127.0.0.1: the broker on 19092, PostgreSQL on 15432 and Grafana on 13000.
   The PostgreSQL password defaults to a local-only value; set `PROHORI_POSTGRES_PASSWORD` to
   change it.
 - **Same answers as batch.** A CI smoke test replays a simulated attack twice into the stack and
@@ -104,4 +106,4 @@ docker exec -it prohori-postgres-1 psql -U prohori -d prohori -c "SELECT severit
 - Topics are not trimmed. Delete the state directory to start over.
 - `--models` (anomaly detection) stays a batch feature.
 - The stack is a single-node broker on one machine, with no broker authentication.
-- The stored rows feed the dbt models in [[Warehouse]]; a dashboard and scheduled jobs come next (v0.3.0).
+- The stored rows feed the dbt models in [[Warehouse]] and the [[Dashboard]]; scheduled jobs come next (v0.3.0).
