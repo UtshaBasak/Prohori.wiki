@@ -15,6 +15,11 @@ matters, evidence, next steps and caveats. The full page is
   sent, nothing is sent.
 - **Free-tier terms.** On Gemini's free tier, Google may use what is sent to improve its
   products. Prohori reminds you on every free-tier request.
+- **Ask questions.** `prohori ask "..."` answers from ATT&CK (all 706 active techniques) and the
+  runbooks, citing them as [S1], [S2]; add `-f INCIDENT` to ask about an incident. Offline, it
+  shows the best-matching sources.
+- **Injection-resistant.** Text from logs is fenced as data, and an answer that cites an address,
+  account, id, technique or link that is not in the incident or the sources is rejected.
 - **Never stuck.** If the model cannot answer (no key, daily budget or rate limit reached,
   timeout, blocked answer), you get a local summary and a note saying why.
 
@@ -23,6 +28,7 @@ uv sync --extra llm
 uv run prohori explain samples/incidents/INC-ee7c8818fbb34989.json --show-payload
 # with PROHORI_LLM_PROVIDER=gemini and GEMINI_API_KEY in .env:
 uv run prohori explain samples/incidents/INC-ee7c8818fbb34989.json
+uv run prohori ask "How should I respond to password spraying?"
 ```
 
 | Setting | Default |
