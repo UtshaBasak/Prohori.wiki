@@ -34,5 +34,6 @@ CodeQL, OpenSSF Scorecard, Dependabot and a committed lock file.
 ## Reporting a vulnerability
 
 Use [GitHub private vulnerability reporting](https://github.com/UtshaBasak/Prohori/security/advisories/new). Details are in
-[SECURITY.md](https://github.com/UtshaBasak/Prohori/blob/main/SECURITY.md). A full threat model will be published in
-`docs/THREAT_MODEL.md`.
+[SECURITY.md](https://github.com/UtshaBasak/Prohori/blob/main/SECURITY.md). The full threat model, with the controls for each
+trust boundary and the residual risks, is
+[docs/THREAT_MODEL.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/THREAT_MODEL.md).

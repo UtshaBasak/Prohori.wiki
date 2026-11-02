@@ -6,12 +6,13 @@ reports, with honest machine-learning evaluation and a streaming data pipeline.*
 *Prohori* is Bengali for "guard". It is an open-source, defensive security-operations toolkit
 written in Python that runs on a single laptop using free tools only.
 
-> **Status: alpha (v0.3.0 on [PyPI](https://pypi.org/project/prohori/) and as a
+> **Status: stable (v1.0.0 on [PyPI](https://pypi.org/project/prohori/) and as a
 > [Docker image](https://github.com/UtshaBasak/Prohori/pkgs/container/prohori)).** `prohori demo`
-> and `prohori triage` take a log file to scored incidents and shareable reports; v0.2.0 added
-> anomaly detection ([[Anomaly Detection]]) and evaluated flow models ([[Model Card]]); v0.3.0
-> adds the streaming pipeline ([[Pipeline]]), warehouse models ([[Warehouse]]), dashboards
-> ([[Dashboard]]) and scheduled jobs ([[Orchestration]]).
+> and `prohori triage` take a log file to scored incidents and shareable reports. On top of that
+> core: anomaly detection ([[Anomaly Detection]]), evaluated flow models ([[Model Card]]), the
+> streaming pipeline ([[Pipeline]]), warehouse models ([[Warehouse]]), dashboards
+> ([[Dashboard]]), scheduled jobs ([[Orchestration]]) and an opt-in LLM analyst
+> ([[LLM Analyst]]).
 > See [[Quick Start]] and [[Roadmap]].
 
 ## What Prohori does

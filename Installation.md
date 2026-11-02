@@ -1,12 +1,12 @@
 # Installation
 
 > Prohori is on PyPI: <https://pypi.org/project/prohori/>, and from 0.3.0 also a Docker image:
-> `ghcr.io/utshabasak/prohori`. The latest release is 0.3.0.
+> `ghcr.io/utshabasak/prohori`. The latest release is 1.0.0.
 
 ## Requirements
 
 - Python **3.11, 3.12, 3.13 or 3.14**
-- Linux or Windows (tested in CI); macOS should work but is not tested
+- Linux, Windows or macOS (all tested in CI)
 - [uv](https://docs.astral.sh/uv/) (recommended) or pip
 
 ## From PyPI (recommended)
@@ -33,7 +33,7 @@ docker run --rm -v "$PWD:/data" ghcr.io/utshabasak/prohori triage /data/auth.log
 ```
 
 Each release is tagged `X.Y.Z`, `X.Y` and `latest` and carries a signed provenance attestation
-(`gh attestation verify oci://ghcr.io/utshabasak/prohori:0.3.0 --owner UtshaBasak`).
+(`gh attestation verify oci://ghcr.io/utshabasak/prohori:1.0.0 --owner UtshaBasak`).
 
 ## From source
 
@@ -63,13 +63,12 @@ The base install is deliberately small. Heavy dependencies are opt-in:
 | Extra | Adds | Install |
 |-------|------|---------|
 | `geoip` | Local GeoLite2 lookups (`geoip2`) | `pip install "prohori[geoip]"` |
-| `ml` | scikit-learn, pandas, pyarrow and joblib for the machine-learning track (dataset preparation now, models next) | `pip install "prohori[ml]"` |
+| `ml` | scikit-learn, pandas, pyarrow and joblib for the flow models and the Isolation Forest ([[Model Card]], [[Anomaly Detection]]) | `pip install "prohori[ml]"` |
 | `pipeline` | The streaming pipeline ([[Pipeline]]): DuckDB, the Kafka client (confluent-kafka) and the PostgreSQL client (psycopg) | `pip install "prohori[pipeline]"` |
-| `llm` | Optional LLM incident analyst | `pip install "prohori[llm]"` |
+| `llm` | The Gemini SDK (google-genai) for the optional LLM incident analyst | `pip install "prohori[llm]"` |
 | `all` | All of the above | `pip install "prohori[all]"` |
 
-`llm` is declared now and filled in when that feature is released. The `pipeline` extra is on
-`main` and reaches PyPI with v0.3.0.
+Every extra is on PyPI. `llm` installs the Gemini SDK for [[LLM Analyst]].
 
 ## Configuration and API keys
 
