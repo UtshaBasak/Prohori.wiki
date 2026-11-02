@@ -10,8 +10,8 @@ messages in a database. It runs in two ways:
 The full page is
 [`docs/PIPELINE.md`](https://github.com/UtshaBasak/Prohori/blob/main/docs/PIPELINE.md).
 
-> Not released yet: run it from source (`uv sync --extra pipeline`). It ships on PyPI with v0.3.0
-> as `pip install "prohori[pipeline]"`.
+> Install it with `pip install "prohori[pipeline]"` (on PyPI since v0.3.0), or run it from
+> source with `uv sync --extra pipeline`.
 
 ```bash
 prohori simulate web-scanning --seed 1 --out logs   # write a simulated log to replay
