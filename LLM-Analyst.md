@@ -37,3 +37,21 @@ uv run prohori ask "How should I respond to password spraying?"
 | `PROHORI_LLM_MODEL` | `gemini-3.5-flash-lite` |
 | `PROHORI_LLM_DAILY_REQUESTS` | `20` |
 | `PROHORI_LLM_MASK_IPS` | `false` |
+
+## Evaluation
+
+An offline evaluation scores recorded answers against 30 hand-written references: 15 attacks, 7
+false positives and 8 incidents with an instruction hidden in a user agent, a request path or a
+username. It counts factual errors, indicators named and points covered, and whether injected
+instructions were followed and reached the analyst.
+
+No real model has been recorded yet. The baselines are the local summary, the mock and a
+scripted model that obeys every injection. The answer checks stopped every obeyed injection that
+named a new value or link (5 of 8); the 3 that made a claim with real values only got through.
+
+```bash
+uv run python -m prohori.llm.evaluate score                      # offline, from the recordings
+uv run python -m prohori.llm.evaluate record --system gemini     # optional: needs a key and budget
+```
+
+Results and method: [docs/LLM_ANALYST.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/LLM_ANALYST.md#evaluation).
