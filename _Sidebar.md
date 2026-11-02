@@ -27,6 +27,7 @@
 - [[Warehouse]]
 - [[Dashboard]]
 - [[Orchestration]]
+- [[LLM Analyst]]
 - [[Security Model]]
 - [[FAQ]]
 - [[Glossary]]
