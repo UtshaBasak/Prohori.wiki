@@ -23,6 +23,18 @@ State lives in `.prohori/pipeline/` (`--state`), and results go to
 `.prohori/pipeline/prohori.duckdb` (`--db`). Rule, parser and enrichment options work as for
 `prohori incidents`.
 
+To look at the results, use the Python library that the `pipeline` extra installs:
+
+```bash
+python -c "import duckdb; print(duckdb.connect('.prohori/pipeline/prohori.duckdb', read_only=True).sql('SELECT severity, score, title FROM incidents'))"
+```
+
+The `duckdb` command-line tool works as well, but it must be **version 2.0 or newer**: the files
+are written in DuckDB 2.0's format, and older tools (1.5.x, which some package managers still
+install) fail with "version number 69, but we can only read versions between 64 and 68". Get it
+from [duckdb.org](https://duckdb.org/install/) or the
+[GitHub releases](https://github.com/duckdb/duckdb/releases).
+
 ## How it works
 
 ```
