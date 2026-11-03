@@ -1,7 +1,7 @@
 # Installation
 
 > Prohori is on PyPI: <https://pypi.org/project/prohori/>, and from 0.3.0 also a Docker image:
-> `ghcr.io/utshabasak/prohori`. The latest release is 1.0.0.
+> `ghcr.io/utshabasak/prohori`. The latest release is 1.0.1.
 
 ## Requirements
 
@@ -33,7 +33,9 @@ docker run --rm -v "$PWD:/data" ghcr.io/utshabasak/prohori triage /data/auth.log
 ```
 
 Each release is tagged `X.Y.Z`, `X.Y` and `latest` and carries a signed provenance attestation
-(`gh attestation verify oci://ghcr.io/utshabasak/prohori:1.0.0 --owner UtshaBasak`).
+(`gh attestation verify oci://ghcr.io/utshabasak/prohori:1.0.1 --owner UtshaBasak`). From 1.0.1 the
+wheel and sdist on the [GitHub release](https://github.com/UtshaBasak/Prohori/releases) are attested
+too: `gh attestation verify prohori-1.0.1-py3-none-any.whl --owner UtshaBasak`.
 
 ## From source
 

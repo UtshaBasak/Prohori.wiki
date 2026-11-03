@@ -9,6 +9,7 @@ High-level release milestones. Detailed changes are recorded in the
 | **v0.2.0** | Machine learning | Leakage-controlled data preparation ([[Datasets]]), flow models with SOC metrics and a model card ([[Model Card]]), cross-dataset test, `prohori score`, anomaly detection on your logs ([[Anomaly Detection]]) |
 | **v0.3.0** (released) | Data pipeline | Streaming core and lite mode with DuckDB ([[Pipeline]]), Redpanda and PostgreSQL in Docker, dbt models and data-quality checks ([[Warehouse]]), Grafana dashboards ([[Dashboard]]), Airflow jobs ([[Orchestration]]); Docker image on GitHub Packages |
 | **v1.0.0** (released) | Analyst assistant and polish | Opt-in LLM incident analyst ([[LLM Analyst]]): providers, redaction, `explain` and `ask`, retrieval, output validation, injection tests and an offline evaluation; [threat model](https://github.com/UtshaBasak/Prohori/blob/main/docs/THREAT_MODEL.md); [performance notes](https://github.com/UtshaBasak/Prohori/blob/main/docs/PERFORMANCE.md); macOS in CI |
+| **v1.0.1** (released) | Review fixes | Stricter redaction (enrichment data, any letter case) and LLM answer checks, parser and output-path robustness, no partial incidents on stack shutdown, safe Airflow parameters, signed provenance for the release files |
 
 ## Out of scope
 
