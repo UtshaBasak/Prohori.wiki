@@ -58,6 +58,11 @@ tail / replay -> raw-logs -> normalise -> events -> detect -> alerts -> incident
 - **Nothing lost, nothing doubled.** Delivery is at least once. Every id is a hash of its
   content, and the database ignores ids it already has, so replays, redeliveries and crashes add
   no rows.
+- **A restart changes nothing** (from 1.1). Detect and Incidents rebuild their memory from the
+  topics when they start. The two decisions that depend on the clock (releasing held events when
+  the log goes quiet, closing incidents when alerts stop) are written into the topics as small
+  control markers, so a rebuild makes them at the same points and gives exactly the alerts and
+  incidents of the live run. Details: ADR-0034 and `docs/PIPELINE.md`.
 - **Bad input is set aside.** A line no parser accepts, or a malformed message, goes to the
   `dead_letters` table with the reason, and is counted.
 - **Live logs.** The tailer handles rotation by rename and by truncation, and resumes after a
