@@ -29,6 +29,13 @@ GitGuardian), and GitHub push protection is enabled.
 - Database passwords never appear inside a connection URL, so any password works.
 - The broker syncs to disk, so a host crash loses no message a stage has already committed.
 
+## Model files
+
+Flow models are skops files, read without pickle into an explicit list of types. 1.0 joblib
+models load through an unpickler limited to the classes a model needs, so a file asking for
+`os.system` or `eval` is refused before anything runs. Loading also checks the SHA-256 (and an
+out-of-band `--sha256`) and the library versions the model was made with.
+
 ## Privacy
 
 - Sample data is synthetic and uses documentation IP ranges.

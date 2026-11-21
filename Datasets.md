@@ -43,8 +43,9 @@ data. Prohori's preparation, in order:
 2. Identifier, address, port, timestamp and label-derived columns are dropped.
 3. Infinite values become missing; missing values are filled with training medians.
 4. Duplicates are removed, and so are rows with identical features but different classes.
-5. UNSW-NB15 keeps its official split (with a validation set from the training file);
-   CIC-IDS-2017 gets a seeded split stratified by class.
+5. UNSW-NB15 keeps its official split, with a validation set of time blocks from the training
+   file (in file order); CIC-IDS-2017 gets a seeded split of time blocks in capture order. Whole
+   blocks of each class are held out, so flows captured moments apart stay on one side.
 6. Test rows that also occur in training are removed and counted.
 7. Transforms are fitted on the training split only.
 

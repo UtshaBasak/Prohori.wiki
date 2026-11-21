@@ -65,7 +65,7 @@ The base install is deliberately small. Heavy dependencies are opt-in:
 | Extra | Adds | Install |
 |-------|------|---------|
 | `geoip` | Local GeoLite2 lookups (`geoip2`) | `pip install "prohori[geoip]"` |
-| `ml` | scikit-learn, pandas, pyarrow and joblib for the flow models and the Isolation Forest ([[Model Card]], [[Anomaly Detection]]) | `pip install "prohori[ml]"` |
+| `ml` | scikit-learn, pandas, pyarrow, joblib and skops for the flow models and the Isolation Forest ([[Model Card]], [[Anomaly Detection]]) | `pip install "prohori[ml]"` |
 | `pipeline` | The streaming pipeline ([[Pipeline]]): DuckDB, the Kafka client (confluent-kafka) and the PostgreSQL client (psycopg) | `pip install "prohori[pipeline]"` |
 | `llm` | The Gemini SDK (google-genai) for the optional LLM incident analyst | `pip install "prohori[llm]"` |
 | `all` | All of the above | `pip install "prohori[all]"` |

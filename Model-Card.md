@@ -9,7 +9,9 @@ The full card, with every table, is
 ## How the models are judged
 
 - A threshold is chosen on the **validation** split for a 1 % or 0.1 % false-positive rate, then
-  frozen. The test split is scored once per seed.
+  frozen. The test split is scored once per seed. Since 1.1 validation is made of **time
+  blocks** the training data does not touch, and every run measures how well three ways of
+  choosing thresholds hold on test (the calibration study).
 - Reported: PR-AUC, the false-positive rate actually reached on test, recall, false alerts per
   10,000 flows and recall per attack class with its number of test flows. Mean and standard
   deviation over seeds 0, 1 and 2. Never accuracy.
@@ -19,15 +21,17 @@ The full card, with every table, is
 | | UNSW-NB15 | CIC-IDS-2017 |
 |--|-----------|--------------|
 | Gradient boosting, PR-AUC | 0.95 | 0.999 |
-| Gradient boosting, recall at the 0.1 % threshold | about 46 % | 99.98 % |
+| Gradient boosting, recall at the 1 % threshold | 69 % | 99.98 % |
+| Gradient boosting, recall at the 0.1 % threshold | about 25 % | 99.92 % |
 | Isolation Forest, recall at the 1 % threshold | under 5 % | under 1 % |
 
-- On UNSW-NB15 the threshold chosen for 1 % false positives on validation gave **4.5 %** on the
-  test file: thresholds must be re-checked on the traffic a model is used on.
+- On UNSW-NB15 the 1 % threshold now holds on the test file (0.91 %). In 1.0, with validation
+  rows drawn at random, it gave **4.5 %**, and recall looked higher (82 %) because of it.
+  Thresholds must still be re-checked on the traffic a model is used on.
 - Gradient boosting misses most `Fuzzers` and `Analysis` flows on UNSW-NB15.
 - CIC-IDS-2017's near-perfect scores reflect a lab week with a few scripted attack tools, not
   readiness for a real network.
-- Without the leakage controls the same pipeline reports a PR-AUC of 0.989 instead of 0.952 on
+- Without the leakage controls the same pipeline reports a PR-AUC of 0.988 instead of 0.950 on
   UNSW-NB15.
 
 ## Do they work on another network?
@@ -38,8 +42,8 @@ the other:
 
 | Trained on → tested on | ROC-AUC, same dataset | ROC-AUC, other dataset | PR-AUC (chance), other dataset | Benign flows flagged at the 1 % threshold |
 |------------------------|------:|------:|------:|------:|
-| UNSW-NB15 → CIC-IDS-2017 | 0.95 | 0.64 | 0.32 (0.16) | 42 % |
-| CIC-IDS-2017 → UNSW-NB15 | 1.00 | 0.61 | 0.40 (0.33) | 60 % |
+| UNSW-NB15 → CIC-IDS-2017 | 0.95 | 0.64 | 0.33 (0.16) | 42 % |
+| CIC-IDS-2017 → UNSW-NB15 | 1.00 | 0.59 | 0.40 (0.33) | 61 % |
 
 A flow model trained on one lab's traffic learns that lab: train it and set its threshold on the
 network it will watch.
@@ -64,5 +68,9 @@ uv run python -m prohori.ml.transfer --seeds 0 1 2
 uv run python scripts/generate_results_table.py
 ```
 
-Saved models go to the git-ignored `models/` directory. **Model files are pickles: loading one
-runs code from it.** Load only models you trained yourself.
+Saved models go to the git-ignored `models/` directory as **skops** files (since 1.1), read
+without pickle into an explicit list of types. Loading checks the SHA-256 against the JSON file
+next to the model (and `prohori score --sha256 HASH` when the model came from elsewhere) and
+refuses a model made with other library versions unless `--allow-version-mismatch`. 1.0 pickle
+models still load, through an allowlist. Load only models you trained yourself or got from
+someone you trust.
