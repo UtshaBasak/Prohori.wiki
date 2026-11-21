@@ -17,7 +17,7 @@ prohori triage auth.log --models -o triage/
    touched, the share of 4xx responses, path entropy, user-agent diversity, new clients, night
    activity and the event rate.
 3. Each detector compares the windows of the log with each other:
-   - a **robust z-score** (base install), flagging a window with z of at least 12;
+   - a **robust z-score** (base install), flagging a window with z of at least 10;
    - an **Isolation Forest** (`ml` extra), flagging an anomaly score of at least 0.8.
 4. Flagged windows become `low` alerts with `detector_kind: model`, explained with feature names
    and numbers only, and join the incidents. Such incidents say that unusual is not proof of an
@@ -31,11 +31,12 @@ On the simulator's held-out attacks (cut-offs were chosen on the default variant
 
 | Detector | Attacks caught | False alerts a run | Caught only by it |
 |----------|------:|------:|------:|
-| Detection rules | 36/40 | 6.47 | - |
-| Robust z-score | 15/40 | 0.0 | 0 |
-| Isolation Forest | 17/40 | 0.35 | 0 |
+| Detection rules | 40/40 | 6.92 | - |
+| Robust z-score | 20/40 | 0.05 | 0 |
+| Isolation Forest | 17/40 | 0.03 | 0 |
 
 The detectors catch loud attacks (brute force, scanning, injection) with almost no false alerts,
 but nothing the rules miss: slow or spread-out attacks look ordinary in a five-minute window from
-one address. Their false alerts come from addresses several accounts share, such as a NAT. Use
+one address. Their few false alerts come from an address several customers share (a NAT) and from a busy
+visitor. These numbers are on the simulator's address model 2 (since step 28c). Use
 them as a quiet second signal next to the rules.

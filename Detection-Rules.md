@@ -15,11 +15,11 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-AUTH-003 | critical | 5+ failures then a successful sign-in from the same IP within 15 minutes |
 | PRH-AUTH-004 | high | 3+ different accounts locked out within 15 minutes |
 | PRH-AUTH-005 | high | One account failing to sign in from 4+ different addresses in an hour (from 1.1) |
-| PRH-AUTH-006 | high | 22+ failed sign-ins for one account in 24 hours: slow guessing (from 1.1) |
-| PRH-AUTH-007 | medium | 38+ different accounts failing from one network (a /24 or /48) in an hour (from 1.1) |
-| PRH-AUTH-008 | high | 38+ accounts failing from 36+ addresses in one log in an hour: credential stuffing (from 1.1) |
+| PRH-AUTH-006 | high | 20+ failed sign-ins for one account in 24 hours: slow guessing (from 1.1) |
+| PRH-AUTH-007 | medium | 26+ different accounts failing from one network (a /24 or /48) in an hour (from 1.1) |
+| PRH-AUTH-008 | high | 38+ accounts failing from 38+ addresses in one log in an hour: credential stuffing (from 1.1) |
 | PRH-AUTH-009 | medium | Unknown accounts tried from 10+ addresses in an hour (experimental, from 1.1) |
-| PRH-AUTH-010 | critical | 12+ failures for one account, from any addresses, then a successful sign-in (from 1.1) |
+| PRH-AUTH-010 | critical | 14+ failures for one account, from any addresses, then a successful sign-in (from 1.1) |
 | PRH-SESS-001 | high | A refresh token used twice (probably stolen) |
 | PRH-ACCT-001 | high | Password, payout number or two-step setting changed within 30 minutes of a sign-in |
 | PRH-AUTHZ-001 | medium | Access refused to 5+ different paths from one IP in 10 minutes |

@@ -30,8 +30,18 @@ The same seed always gives exactly the same files.
 | `admin-misuse` | app JSON | A hijacked admin session at night grants admin rights to another account |
 
 Each attack is hidden in normal activity: staff and customers signing in, mistyped passwords,
-many customers behind one office network, a search-engine crawler, owners changing their own
-settings, and planned admin work. These are the cases that cause false alarms.
+a few customers behind one shared office or carrier address, a search-engine crawler, owners
+changing their own settings, and planned admin work. These are the cases that cause false
+alarms.
+
+## Where the addresses come from
+
+Since step 28c the simulator spreads its customers over many networks, as on a real site
+(address model 2): each has one home address, 18 % on IPv6 in a network of their own (the share
+APNIC measured for Bangladesh, where the simulated shop is) and the rest on IPv4. Attackers use
+a network of their own. Some careful attackers stay inside one provider's network; others spread
+over many. Every output records the model it was made with. Before, every customer shared one
+network, which made the per-network rule look worse than it is.
 
 ## Three versions of each attack
 
@@ -54,7 +64,9 @@ file fingerprints and the rules expected to catch each attack.
 alerts against the labels. All 40 default attacks are caught. With the 1.1 rules, 40 of 40
 `heldout` attacks (35 with the 1.0 rules) and 35 of 40 `heldout2` attacks (30 before) are caught
 by at least one expected rule, with no new false positive; credential stuffing went from never
-caught to always caught. Password spraying spread over many networks is still missed. The
+caught to always caught. On the step-28c simulator the per-network rule also catches spraying
+from one provider network in every run. Password spraying spread over many networks is still
+missed. The
 before-and-after table is in
 [docs/RULES.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/RULES.md#evasion-resistant-rules-before-and-after),
 the per-rule numbers in
