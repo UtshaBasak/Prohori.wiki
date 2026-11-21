@@ -35,7 +35,9 @@ docker run --rm -v "$PWD:/data" ghcr.io/utshabasak/prohori triage /data/auth.log
 Each release is tagged `X.Y.Z`, `X.Y` and `latest` and carries a signed provenance attestation
 (`gh attestation verify oci://ghcr.io/utshabasak/prohori:1.0.1 --owner UtshaBasak`). From 1.0.1 the
 wheel and sdist on the [GitHub release](https://github.com/UtshaBasak/Prohori/releases) are attested
-too: `gh attestation verify prohori-1.0.1-py3-none-any.whl --owner UtshaBasak`.
+too: `gh attestation verify prohori-1.0.1-py3-none-any.whl --owner UtshaBasak`. From 1.1 each
+release also has signed CycloneDX SBOMs of the package and the image; add
+`--predicate-type https://cyclonedx.org/bom` to check them.
 
 ## From source
 

@@ -102,13 +102,19 @@ uv run prohori pipeline down                  # --volumes also deletes the data
 | `grafana` | Provisioned dashboards on 127.0.0.1:13000 ([[Dashboard]]) | 512 MB |
 | `airflow` (with `--orchestration`) | Scheduled jobs on 127.0.0.1:18080 ([[Orchestration]]) | 3 GB |
 | `warehouse-init` | Runs once per start: the `prohori_app` role and its schemas, Grafana's read-only role | 64 MB |
-| `redpanda-init` | Runs once per start: turns write caching off on an older broker | 128 MB |
+| `redpanda-init` | Runs once per start: write caching off, the three Kafka users, their ACLs and SASL | 128 MB |
 
 - **Footprint.** Replaying a 50,700-line log, the stack peaked at about 700 MB of its limits
   (about 3.9 GB with Grafana).
 - **Local only.** Ports are bound to 127.0.0.1: the broker on 19092, PostgreSQL on 15432 and Grafana on 13000.
   Passwords default to local-only values; set `PROHORI_APP_DB_PASSWORD` (the stages' role) and
   `PROHORI_POSTGRES_PASSWORD` (the database administrator) to change them. Any characters work.
+- **Logins (since 1.1).** The first `pipeline up` generates every stack password into
+  `pipeline/.env` (git-ignored, never rewritten). Grafana (user `admin`) and Airflow (user
+  `prohori`) ask for a login, and Redpanda accepts only SASL/SCRAM clients: `prohori-stage` for
+  the stages, `prohori-producer` for `replay`, `tail` and Airflow's jobs (it may only publish raw
+  logs). Outside clients set `PROHORI_KAFKA_USER` and `PROHORI_KAFKA_PASSWORD`; `replay
+  --bootstrap` finds the producer login in `pipeline/.env` by itself.
 - **Least privilege (since 1.1).** The stages, dbt and Airflow's jobs connect as `prohori_app`,
   which owns the warehouse and cannot create roles, run programs on the server or read other
   databases. An older stack is moved to it on the first start.

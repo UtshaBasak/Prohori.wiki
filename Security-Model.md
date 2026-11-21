@@ -28,6 +28,13 @@ GitGuardian), and GitHub push protection is enabled.
   Airflow's database. Grafana reads with its own read-only role, with a query time limit.
 - Database passwords never appear inside a connection URL, so any password works.
 - The broker syncs to disk, so a host crash loses no message a stage has already committed.
+- **Logins (since 1.1).** Grafana and Airflow ask for a login, and Redpanda accepts only
+  SASL/SCRAM clients with per-user permissions: the stages may use the Prohori topics, while
+  `replay`, `tail` and Airflow's jobs may only publish raw logs. The first `prohori pipeline up`
+  generates every password into git-ignored `pipeline/.env` and never changes them. Not
+  covered: TLS, and Redpanda's unpublished admin API.
+- **SBOMs (since 1.1).** Each release carries signed CycloneDX SBOMs of the Python package's
+  dependencies and of the container image.
 
 ## Model files
 

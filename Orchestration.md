@@ -16,7 +16,8 @@ that keep the warehouse and models current. Open http://127.0.0.1:18080. The ful
   `prohori pipeline check-recall`, `prohori pipeline refresh-enrichment`, or dbt.
 - **Separate profile.** Airflow adds a 3 GB memory limit (about 1.2 GB used when idle), so the
   default stack leaves it out. `prohori pipeline down` always stops it.
-- **Local only.** 127.0.0.1:18080, no login. Do not expose the port.
+- **Local only.** 127.0.0.1:18080. Since 1.1 Airflow asks for a login: user `prohori`, password
+  `PROHORI_AIRFLOW_PASSWORD` from `pipeline/.env`. Do not expose the port (plain HTTP).
 - **Least privilege.** The jobs reach the warehouse as `prohori_app`; Airflow's own database is
   readable only by Airflow. Any password works (`PROHORI_AIRFLOW_DB_PASSWORD`).
 - **Datasets stay local.** The nightly evaluation reads `data/` read-only and skips itself when
