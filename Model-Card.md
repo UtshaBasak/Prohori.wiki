@@ -48,6 +48,29 @@ the other:
 A flow model trained on one lab's traffic learns that lab: train it and set its threshold on the
 network it will watch.
 
+## Can the gap be closed without target labels?
+
+A pre-registered study (ADR-0041; questions, methods, settings and decision rule pushed before
+any run) tried six low-compute methods using only unlabelled target flows, and 10, 50 and 100
+labelled target flows as an upper bound, in both directions over three seeds:
+
+| Arm | UNSW-NB15 → CIC-IDS-2017 | CIC-IDS-2017 → UNSW-NB15 |
+|-----|------:|------:|
+| Baseline | 0.636 | 0.590 |
+| Per-domain quantile map (helps in both directions) | 0.824 | 0.624 |
+| Importance weighting (one direction only) | 0.549 | 0.638 |
+| CORAL | 0.511 | 0.576 |
+| 10 labelled target flows | 0.810 | 0.626 |
+| 100 labelled target flows | 0.966 | 0.758 |
+| Trained on the target (reference) | 1.000 | 0.950 |
+
+Target-test ROC-AUC, means over seeds 0-2. Only the per-domain quantile map helps in both
+directions, and even then the frozen threshold flags 22 to 30 % of benign flows. A domain
+classifier tells the datasets apart perfectly, so importance weighting has almost nothing to
+work with. Labelling a hundred flows of the target network beats every unsupervised method.
+Full tables:
+[model card](https://github.com/UtshaBasak/Prohori/blob/main/docs/MODEL_CARD.md#cross-dataset-study).
+
 ## Score your own flows
 
 ```bash
