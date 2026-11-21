@@ -14,6 +14,10 @@ uv run python scripts/build_lite_warehouse.py --db .prohori/pipeline/prohori.duc
 uv run dbt build --project-dir pipeline/dbt --profiles-dir pipeline/dbt     # add --target postgres for the stack
 ```
 
+On the stack, dbt connects as `prohori_app` (password `PROHORI_APP_DB_PASSWORD`), the role that
+owns the warehouse, never as the database administrator. The time columns the dashboards filter
+on are indexed.
+
 ## What you get
 
 | Model | Answers |

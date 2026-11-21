@@ -17,8 +17,17 @@ Everything Prohori reads may have been written by an attacker. The design theref
 ## Secrets
 
 API keys come only from environment variables or a git-ignored `.env` file. Secrets are never
-written to logs, reports or caches. Secret scanning runs in pre-commit and CI (gitleaks), and
-GitHub push protection is enabled.
+written to logs, reports or caches. Secret scanning runs in pre-commit and CI (gitleaks and
+GitGuardian), and GitHub push protection is enabled.
+
+## The Docker stack
+
+- Ports are bound to 127.0.0.1 only, and every image is pinned by digest.
+- The stages, dbt and Airflow's jobs use `prohori_app`, a database role that owns the warehouse
+  and nothing else: no superuser, no new roles or databases, no server programs, no access to
+  Airflow's database. Grafana reads with its own read-only role, with a query time limit.
+- Database passwords never appear inside a connection URL, so any password works.
+- The broker syncs to disk, so a host crash loses no message a stage has already committed.
 
 ## Privacy
 

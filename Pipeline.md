@@ -101,13 +101,20 @@ uv run prohori pipeline down                  # --volumes also deletes the data
 | `normalise`, `detect`, `incidents`, `sink` | One Prohori container per stage | 256-384 MB each |
 | `grafana` | Provisioned dashboards on 127.0.0.1:13000 ([[Dashboard]]) | 512 MB |
 | `airflow` (with `--orchestration`) | Scheduled jobs on 127.0.0.1:18080 ([[Orchestration]]) | 3 GB |
-| `warehouse-init` | Runs once per start: schemas and Grafana's read-only role | 64 MB |
+| `warehouse-init` | Runs once per start: the `prohori_app` role and its schemas, Grafana's read-only role | 64 MB |
+| `redpanda-init` | Runs once per start: turns write caching off on an older broker | 128 MB |
 
 - **Footprint.** Replaying a 50,700-line log, the stack peaked at about 700 MB of its limits
   (about 3.9 GB with Grafana).
 - **Local only.** Ports are bound to 127.0.0.1: the broker on 19092, PostgreSQL on 15432 and Grafana on 13000.
-  The PostgreSQL password defaults to a local-only value; set `PROHORI_POSTGRES_PASSWORD` to
-  change it.
+  Passwords default to local-only values; set `PROHORI_APP_DB_PASSWORD` (the stages' role) and
+  `PROHORI_POSTGRES_PASSWORD` (the database administrator) to change them. Any characters work.
+- **Least privilege (since 1.1).** The stages, dbt and Airflow's jobs connect as `prohori_app`,
+  which owns the warehouse and cannot create roles, run programs on the server or read other
+  databases. An older stack is moved to it on the first start.
+- **Nothing lost in a crash (since 1.1).** Redpanda writes every message to disk before
+  acknowledging it (it no longer runs in its developer mode). A message the broker refuses as
+  too large becomes a dead letter instead of stopping the stage.
 - **Same answers as batch.** A CI smoke test replays a simulated attack twice into the stack and
   checks that each event is stored once and that the incidents equal the batch command's.
 - **Incidents are written after a quiet minute**, so a replay's last incident appears quickly.
@@ -116,7 +123,7 @@ uv run prohori pipeline down                  # --volumes also deletes the data
 Query the warehouse:
 
 ```bash
-docker exec -it prohori-postgres-1 psql -U prohori -d prohori -c "SELECT severity, score, title FROM raw.incidents"
+docker exec -it prohori-postgres-1 psql -U prohori_app -d prohori -c "SELECT severity, score, title FROM raw.incidents"
 ```
 
 ## Limits
