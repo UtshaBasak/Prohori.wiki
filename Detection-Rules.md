@@ -59,7 +59,7 @@ response: runbooks/brute-force.md
 | Selections | Named groups of field conditions, such as `http.path\|startswith: /admin` |
 | Modifiers | `contains`, `startswith`, `endswith`, `re`, `cidr`, `gt`/`gte`/`lt`/`lte`, `exists`, plus `all`, `cased` and `urldecode` |
 | Condition | Combines selections with `and`, `or`, `not`, parentheses and `1 of probe_*` |
-| `aggregate` | Thresholds per group and time window: a count, distinct values, or a ratio |
+| `aggregate` | Thresholds per group and time window: a count, distinct values, or a ratio. A group can name alternatives, such as `[[source.ip, source.host]]`: the address, or the host name when sshd logged one instead (from 1.1) |
 | `sequence` | Ordered steps for the same entity, such as many failures followed by a success |
 
 Strings match case-insensitively, `*` and `?` are wildcards, and `null` means the field is
@@ -84,6 +84,8 @@ prohori detect app.log --rules path/to/rules/   # run built-in and your rules ov
   alert.
 - State is bounded: limits on buffered events and tracked groups, with counters when anything is
   evicted.
+- Output is bounded too (from 1.1): `prohori detect` shows the first 100 alerts in its table
+  (`--limit`) and counts the rest by severity, and `-f json` writes every alert as it is raised.
 
 ## Testing a rule
 

@@ -30,11 +30,16 @@ incidents found (`--exit-zero` gives `0`), `1` nothing could be parsed or a rule
 
 ## How alerts are grouped
 
-Alerts join one incident when they share an **IP address, account, request id or session id**
+Alerts join one incident when they share an **IP address (or the host name logged instead of one),
+account, request id or session id**
 and are at most 30 minutes apart (`--gap`). Prohori also follows the account behind an alert,
 so a password-guessing burst, the sign-in that worked and an account change made afterwards from
 another address end up together. The server name never groups alerts. An IP shared by more than
 10 accounts (an office network, a proxy or a VPN) stops grouping alerts, and the incident says so.
+
+A log that raises millions of alerts does not fill memory (from 1.1): a run keeps at most 1,000
+alerts per rule and entities and 10,000 of each severity, and an incident says how many more
+there were.
 
 ## How the score works
 

@@ -47,7 +47,8 @@ uv run prohori report INCIDENT.json --redact-ips -f html -o shareable.html   # h
 ```
 
 - Account names, user ids, email hashes and email addresses become stand-ins such as
-  `[user:fb05937cd0]`. `--redact-ips` also hides IP addresses.
+  `[user:fb05937cd0]`. `--redact-ips` also hides IP addresses and the host names logged instead
+  of them (`[host:...]`), since names such as `203-0-113-9.dyn.example` contain the address.
 - The stand-ins use a new random key each run, so nobody can work out the real values, and two
   redacted reports cannot be matched up.
 - Before writing, Prohori checks that no original value is left anywhere. If one is, it writes

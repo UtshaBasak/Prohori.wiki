@@ -28,6 +28,12 @@ Lines like `Oct 24 13:50:12 web01 sshd[1]: ...` carry no year or timezone.
 - `--year` is the year of the first line; without it, Prohori uses the file's modification date.
 - The year advances automatically at New Year (December to January).
 - `--timezone` (for example `Asia/Dhaka`) defaults to `UTC`.
+- When daylight saving time ends and an hour repeats (01:00-01:59 in New York on the first
+  Sunday of November), lines from the second pass are placed after the first pass, so none are
+  dropped as late (from 1.1). `prohori parse` counts them as "times in the repeated DST hour".
+
+When sshd logs a host name instead of an address (`UseDNS yes`), the name goes into
+`source.host` (from 1.1), and the SSH and brute-force rules count attacks by it.
 
 Recent distributions write ISO timestamps with offsets, which need neither option.
 
