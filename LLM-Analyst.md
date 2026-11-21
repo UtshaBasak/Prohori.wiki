@@ -25,9 +25,9 @@ matters, evidence, next steps and caveats. The full page is
 
 ```bash
 uv sync --extra llm
-uv run prohori explain samples/incidents/INC-ee7c8818fbb34989.json --show-payload
+uv run prohori explain samples/incidents/INC-14756953ade54922.json --show-payload
 # with PROHORI_LLM_PROVIDER=gemini and GEMINI_API_KEY in .env:
-uv run prohori explain samples/incidents/INC-ee7c8818fbb34989.json
+uv run prohori explain samples/incidents/INC-14756953ade54922.json
 uv run prohori ask "How should I respond to password spraying?"
 ```
 

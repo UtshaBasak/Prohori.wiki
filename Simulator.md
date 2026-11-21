@@ -33,11 +33,14 @@ Each attack is hidden in normal activity: staff and customers signing in, mistyp
 many customers behind one office network, a search-engine crawler, owners changing their own
 settings, and planned admin work. These are the cases that cause false alarms.
 
-## Two versions of each attack
+## Three versions of each attack
 
 - **default:** the attack as the rules were designed to catch it.
 - **heldout:** the same attack done the way a careful attacker would: slower, from more
   addresses, with a normal browser's name, disguised, or at a different hour.
+- **heldout2** (from 1.1): slower still, from twice the addresses spread over several networks.
+  It was added after the 1.1 sign-in rules were written, to check they were not tuned to
+  `heldout`.
 
 ## What you get
 
@@ -47,11 +50,17 @@ file fingerprints and the rules expected to catch each attack.
 
 ## How well the rules work
 
-`scripts/evaluate_rules.py` runs every scenario five times in both versions and scores the
-alerts against the labels. All 40 default attacks are caught; 35 of 40 held-out attacks are
-caught by at least one expected rule. The misses (slow guessing, credential stuffing from 30
-addresses, a disguised scanner, admin activity at 21:30) and the per-rule precision and recall
-are in [docs/SIMULATOR.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/SIMULATOR.md#results).
+`scripts/evaluate_rules.py` runs every scenario five times in each version and scores the
+alerts against the labels. All 40 default attacks are caught. With the 1.1 rules, 40 of 40
+`heldout` attacks (35 with the 1.0 rules) and 35 of 40 `heldout2` attacks (30 before) are caught
+by at least one expected rule, with no new false positive; credential stuffing went from never
+caught to always caught. Password spraying spread over many networks is still missed. The
+before-and-after table is in
+[docs/RULES.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/RULES.md#evasion-resistant-rules-before-and-after),
+the per-rule numbers in
+[docs/SIMULATOR.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/SIMULATOR.md#results)
+and the method in the
+[case study](https://github.com/UtshaBasak/Prohori/blob/main/docs/case-studies/evasion-resistant-rules.md).
 
 These are synthetic results, and the same person wrote the rules and the attacks; test the rules
 on your own logs before relying on them.

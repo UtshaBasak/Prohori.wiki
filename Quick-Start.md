@@ -113,8 +113,8 @@ See [[Incidents]] for how grouping and scoring work.
 ## Write a report
 
 ```bash
-uv run prohori report samples/incidents/INC-ee7c8818fbb34989.json -f html -o report.html
-uv run prohori report samples/incidents/INC-ee7c8818fbb34989.json --redact-ips -o shareable.md
+uv run prohori report samples/incidents/INC-14756953ade54922.json -f html -o report.html
+uv run prohori report samples/incidents/INC-14756953ade54922.json --redact-ips -o shareable.md
 ```
 
 `prohori report` renders an incident as Markdown (default), a self-contained HTML page, JSON or a
