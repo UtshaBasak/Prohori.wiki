@@ -33,6 +33,10 @@ on are indexed.
 Precision and time to detect need the simulator's labels (`prohori pipeline load-labels LOG`).
 Model results come from `prohori pipeline load-results results/ml_*.json`.
 
+From 1.1, alerts a suppression silenced are stored too: `stg_alerts.suppression_id` names the
+entry, and the marts count only the alerts an analyst sees, with suppressed ones counted apart
+(`suppressed_alerts`). See [[Detection Rules]].
+
 ## Checks
 
 `dbt build` runs 68 data-quality checks: unique and non-null ids, accepted values, ranges,

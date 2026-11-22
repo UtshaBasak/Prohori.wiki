@@ -10,6 +10,7 @@ High-level release milestones. Detailed changes are recorded in the
 | **v0.3.0** (released) | Data pipeline | Streaming core and lite mode with DuckDB ([[Pipeline]]), Redpanda and PostgreSQL in Docker, dbt models and data-quality checks ([[Warehouse]]), Grafana dashboards ([[Dashboard]]), Airflow jobs ([[Orchestration]]); Docker image on GitHub Packages |
 | **v1.0.0** (released) | Analyst assistant and polish | Opt-in LLM incident analyst ([[LLM Analyst]]): providers, redaction, `explain` and `ask`, retrieval, output validation, injection tests and an offline evaluation; [threat model](https://github.com/UtshaBasak/Prohori/blob/main/docs/THREAT_MODEL.md); [performance notes](https://github.com/UtshaBasak/Prohori/blob/main/docs/PERFORMANCE.md); macOS in CI |
 | **v1.0.1** (released) | Review fixes | Stricter redaction (enrichment data, any letter case) and LLM answer checks, parser and output-path robustness, no partial incidents on stack shutdown, safe Airflow parameters, signed provenance for the release files |
+| **v1.1.0** (in preparation) | Hardening | New licence (PolyForm Strict); evasion-resistant per-account sign-in rules with a before-and-after score; deterministic stream rebuilds; warehouse and broker hardening; model files without pickle and a stricter validation split; a cross-dataset generalisation study; logins for the Docker stack and SBOMs; suppressions and allow-lists ([[Detection Rules]]) |
 
 ## Out of scope
 

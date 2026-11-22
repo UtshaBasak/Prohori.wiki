@@ -14,6 +14,15 @@ Everything Prohori reads may have been written by an attacker. The design theref
 - Usernames, user agents and paths treated as data, never as instructions, including by the
   optional LLM analyst.
 
+## Suppressions cannot hide attacks quietly
+
+A suppressions file (1.1) can silence known-benign alerts, so it is treated like the rules: safe
+YAML with limits, refused whole if anything is wrong, and every entry needs a reason, an owner
+and an expiry date. An entry only silences an alert whose every event it matches, never another
+alert of the same incident. Suppressed alerts are still written, counted per entry in every
+output and stored in the warehouse, and expired entries warn on every run. Review the file like
+code: whoever can edit it decides what the analysts do not see.
+
 ## Secrets
 
 API keys come only from environment variables or a git-ignored `.env` file. Secrets are never

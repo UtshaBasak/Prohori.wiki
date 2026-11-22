@@ -58,6 +58,11 @@ The total is capped at 100, shown as a negative line so the breakdown still adds
 account has no earlier sign-in in the log, Prohori cannot tell whether an address is new: that
 gives no points and a limitation instead of a guess.
 
+From 1.1, addresses allow-listed in a suppressions file (`allow_ips`) get no reputation points;
+the breakdown keeps a 0-point line naming the entry, so the exception stays visible. Alerts a
+suppression silenced never join an incident, but the other alerts about the same account or
+address still do (see [[Detection Rules]]).
+
 ## Privacy
 
 Enrichment is **offline by default** for incidents: bundled demo data, local GeoLite2 files and

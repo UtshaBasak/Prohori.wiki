@@ -93,6 +93,41 @@ prohori detect app.log --rules path/to/rules/   # run built-in and your rules ov
 - Output is bounded too (from 1.1): `prohori detect` shows the first 100 alerts in its table
   (`--limit`) and counts the rest by severity, and `-f json` writes every alert as it is raised.
 
+## Suppressions and allow-lists (1.1)
+
+Exceptions for one site, such as a planned admin change or your own scanner, go in a
+**suppressions file**, not in the rules. Every entry says which rule it silences (or `*`), what
+it matches (the same field syntax as rules), why, who owns it and when it expires:
+
+```yaml
+suppressions:
+  - id: planned-admin-onboarding
+    rule: PRH-ADMIN-001
+    match: {user.id: u-0001, time.hour|gte: 10, time.hour|lt: 18}
+    timezone: Asia/Dhaka
+    reason: Planned onboarding during office hours (change tickets)
+    owner: security-team
+    expires: 2027-06-30
+allow_ips:
+  - {id: vuln-scanner, addresses: [192.0.2.50], reason: Weekly scan, owner: it-ops, expires: 2026-12-31}
+```
+
+```bash
+prohori rules validate --suppressions suppressions.yml
+prohori incidents app.jsonl --suppressions suppressions.yml
+```
+
+- An alert is suppressed only when **every** event it lists matches an entry in force on the
+  alert's day, so a suppression never hides another alert of the same incident.
+- Suppressed alerts are never dropped: they are marked, counted per entry in every output, kept
+  out of incidents and stored by the pipeline (the warehouse counts them apart).
+- Allow-listed addresses also get no reputation points; the score breakdown says so.
+- Expired entries warn on every run; an invalid file stops the command (exit 2).
+
+On the simulator, the example file lifts PRH-ADMIN-001's precision from 0.5 to 1.0 without
+losing a true positive. See
+[Suppressions in `docs/RULES.md`](https://github.com/UtshaBasak/Prohori/blob/main/docs/RULES.md#suppressions-and-allow-lists).
+
 ## Testing a rule
 
 Every rule `<name>.yml` needs a test file `<name>.tests.yml` beside it, with at least one case that
@@ -128,7 +163,8 @@ through a parser. See
 1. Use a unique `id`, a clear `title`, a `status` and a `severity`.
 2. Tag ATT&CK techniques and tactics.
 3. Prefer exact values and `contains` / `startswith` / `endswith` over regular expressions.
-4. Exclude known benign sources with a `filter` selection and `and not filter`.
+4. Exclude activity that is benign everywhere with a `filter` selection and `and not filter`;
+   put exceptions for one site in a suppressions file.
 5. List false positives and link a response runbook.
 6. Run `prohori rules validate` until it is clean.
 7. Write `<name>.tests.yml` with cases that should and should not alert, and run
