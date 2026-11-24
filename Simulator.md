@@ -28,6 +28,7 @@ The same seed always gives exactly the same files.
 | `web-scanning` | access log | A scan for admin tools, backups and leaked files |
 | `injection` | access log | SQL injection, cross-site scripting and path traversal attempts |
 | `admin-misuse` | app JSON | A hijacked admin session at night grants admin rights to another account |
+| `windows-intrusion` | Sysmon and Windows Security (Winlogbeat JSON) | A macro document runs encoded PowerShell, installs a service, reads lsass and signs in to a server; defanged (from 1.2) |
 | `windows-signin` | Windows Security (Winlogbeat JSON) | Remote-desktop password spraying and guessing on a server, a sign-in, then a new account added to Administrators (from 1.2) |
 
 Each attack is hidden in normal activity: staff and customers signing in, mistyped passwords,

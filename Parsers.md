@@ -12,6 +12,7 @@ Parsers turn raw log lines into [[Event Schema]] events. The full reference is
 | `suricata_eve` | Suricata `eve.json` (from 1.2) | Alert, http, dns, tls, ssh and flow records. Alert severity 1/2/3+ becomes high/medium/low; http records become web requests, so the web rules apply |
 | `zeek_conn` | Zeek `conn.log` (from 1.2) | Tab-separated with a `#fields` header, or Zeek JSON. Outcome from `conn_state`, direction from `local_orig`/`local_resp` |
 | `windows_security` | Windows Security events (from 1.2) | Winlogbeat, NXLog or PowerShell JSON, evtx_dump JSON, event XML; native `.evtx` with the `evtx` extra. Sign-ins (4624, 4625), logoffs, special privileges, account and group changes, lockouts, a cleared log |
+| `sysmon` | Sysmon (from 1.2) | The same layouts as `windows_security`, which reads Sysmon events too: process creation, network connections, image loads, remote threads, process access, files, registry, DNS |
 | `journald` | The systemd journal (from 1.2) | `journalctl -o json`; sshd, sudo and PAM messages read exactly as in `auth.log`, so they give the same alerts |
 
 Both network parsers keep a connection in the same `extra` fields (`destination_ip`,

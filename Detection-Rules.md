@@ -41,6 +41,10 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-WIN-004 | high | An account added to Administrators, Domain, Schema or Enterprise Admins, matched by SID (from 1.2) |
 | PRH-WIN-005 | high | The Windows Security log cleared (experimental, from 1.2) |
 | PRH-WIN-006 | high | 3+ Windows accounts locked out in 15 minutes (experimental, from 1.2) |
+| PRH-PROC-001 | high | PowerShell started with an encoded command (from 1.2) |
+| PRH-PROC-002 | high | Word, Excel, Outlook or a browser starting a shell or script host (from 1.2) |
+| PRH-PROC-003 | medium | A new Windows service (from 1.2) |
+| PRH-PROC-004 | critical | lsass memory read by an unusual process, or the SAM hive saved (from 1.2) |
 
 Every built-in rule has test cases (including real log lines), a runbook with recommended actions,
 and ATT&CK tags verified against ATT&CK Enterprise v20.0 (the Suricata passthrough rules have
