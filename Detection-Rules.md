@@ -31,9 +31,14 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-WEB-003 | medium | 30+ requests a minute with a scanning-tool or empty user agent |
 | PRH-WEB-004 | medium | Probes for `/.env`, `/.git/`, `/wp-login.php`, `/phpmyadmin` and similar |
 | PRH-SSH-001 | high | 5+ SSH attempts for nonexistent users or MaxAuthTries disconnects in 10 minutes |
+| PRH-IDS-001 to 003 | high / medium / low | A Suricata alert of severity 1, 2, or 3 and above, passed through (experimental, from 1.2) |
+| PRH-NET-001 | medium | Unestablished TCP connections to 25+ different ports from one address in 5 minutes: a port scan (experimental, from 1.2) |
+| PRH-NET-002 | medium | One outbound connection that sent 500 MB or more (experimental, from 1.2) |
+| PRH-NET-003 | low | One outbound connection open for 8 hours or more (experimental, from 1.2) |
 
 Every built-in rule has test cases (including real log lines), a runbook with recommended actions,
-and ATT&CK tags verified against ATT&CK Enterprise v20.0. Their measured precision and recall on
+and ATT&CK tags verified against ATT&CK Enterprise v20.0 (the Suricata passthrough rules have
+none: the technique depends on the signature, whose own MITRE metadata stays in the event). Their measured precision and recall on
 simulated attacks are on the [[Simulator]] page. Known limits of each rule are listed in
 [`docs/RULES.md`](https://github.com/UtshaBasak/Prohori/blob/main/docs/RULES.md#built-in-rules).
 

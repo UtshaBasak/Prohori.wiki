@@ -9,6 +9,13 @@ Parsers turn raw log lines into [[Event Schema]] events. The full reference is
 | `access_log` | nginx and Apache access logs | Combined or common format, or a custom regular expression. Query strings go to `extra.query` |
 | `app_json` | Application security events (JSON Lines) | `time`, `event.action`, `source.ip`, `user`, `http.route` and so on |
 | `generic_json` | Any other JSON Lines | Needs a YAML mapping file (`--mapping`) |
+| `suricata_eve` | Suricata `eve.json` (from 1.2) | Alert, http, dns, tls, ssh and flow records. Alert severity 1/2/3+ becomes high/medium/low; http records become web requests, so the web rules apply |
+| `zeek_conn` | Zeek `conn.log` (from 1.2) | Tab-separated with a `#fields` header, or Zeek JSON. Outcome from `conn_state`, direction from `local_orig`/`local_resp` |
+
+Both network parsers keep a connection in the same `extra` fields (`destination_ip`,
+`destination_port`, `bytes_out`, `bytes_in`, `duration`, ...) and date it at its last packet.
+Sensors write a connection only after its idle timeout, so run `detect` on sensor logs with
+`--lateness 15m`.
 
 ## Choosing a parser
 
