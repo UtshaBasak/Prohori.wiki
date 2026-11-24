@@ -35,6 +35,12 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-NET-001 | medium | Unestablished TCP connections to 25+ different ports from one address in 5 minutes: a port scan (experimental, from 1.2) |
 | PRH-NET-002 | medium | One outbound connection that sent 500 MB or more (experimental, from 1.2) |
 | PRH-NET-003 | low | One outbound connection open for 8 hours or more (experimental, from 1.2) |
+| PRH-WIN-001 | high | 10+ failed Windows sign-ins (4625) from one source in 5 minutes (from 1.2) |
+| PRH-WIN-002 | high | Failed Windows sign-ins for 5+ accounts from one source in 10 minutes (from 1.2) |
+| PRH-WIN-003 | critical | 5+ failed Windows sign-ins, then a successful one from the same source, within 15 minutes (from 1.2) |
+| PRH-WIN-004 | high | An account added to Administrators, Domain, Schema or Enterprise Admins, matched by SID (from 1.2) |
+| PRH-WIN-005 | high | The Windows Security log cleared (experimental, from 1.2) |
+| PRH-WIN-006 | high | 3+ Windows accounts locked out in 15 minutes (experimental, from 1.2) |
 
 Every built-in rule has test cases (including real log lines), a runbook with recommended actions,
 and ATT&CK tags verified against ATT&CK Enterprise v20.0 (the Suricata passthrough rules have

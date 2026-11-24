@@ -70,6 +70,7 @@ The base install is deliberately small. Heavy dependencies are opt-in:
 | `ml` | scikit-learn, pandas, pyarrow, joblib and skops for the flow models and the Isolation Forest ([[Model Card]], [[Anomaly Detection]]) | `pip install "prohori[ml]"` |
 | `pipeline` | The streaming pipeline ([[Pipeline]]): DuckDB, the Kafka client (confluent-kafka) and the PostgreSQL client (psycopg) | `pip install "prohori[pipeline]"` |
 | `llm` | The Gemini SDK (google-genai) for the optional LLM incident analyst | `pip install "prohori[llm]"` |
+| `evtx` | Reading native Windows `.evtx` files (the `evtx` package, MIT; from 1.2) | `pip install "prohori[evtx]"` |
 | `all` | All of the above | `pip install "prohori[all]"` |
 
 Every extra is on PyPI. `llm` installs the Gemini SDK for [[LLM Analyst]].
