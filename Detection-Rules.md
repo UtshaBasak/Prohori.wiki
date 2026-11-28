@@ -4,7 +4,8 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 [`docs/RULES.md`](https://github.com/UtshaBasak/Prohori/blob/main/docs/RULES.md).
 
 > The format is inspired by [Sigma](https://github.com/SigmaHQ/sigma) but is smaller and adds
-> thresholds and sequences. It is not Sigma-compatible.
+> thresholds and sequences. It is not Sigma-compatible, but from 1.2 `prohori rules import-sigma`
+> converts Sigma rules (see [Importing Sigma rules](#importing-sigma-rules-from-12)).
 
 ## Built-in rules
 
@@ -102,6 +103,22 @@ prohori rules list path/to/rules/       # valid rules with severity and ATT&CK t
 prohori rules test path/to/rules/       # run each rule against its test cases
 prohori detect app.log --rules path/to/rules/   # run built-in and your rules over a log
 ```
+
+## Importing Sigma rules (from 1.2)
+
+```bash
+prohori rules import-sigma ~/sigma/rules --out my-sigma-rules   # your own copy of Sigma rules
+prohori detect Security.evtx --rules my-sigma-rules
+```
+
+The importer converts the subset Prohori's engine can express: field names and logsources from
+a mapping table (Linux auth logs, web servers, Windows Security, Sysmon, CloudTrail, Zeek,
+Suricata), the usual modifiers, `1 of` / `all of`, keyword searches and `count() by`. Every rule
+it cannot convert faithfully is listed with the reason; nothing is translated loosely. Of
+SigmaHQ's 3,164 rules in November 2026, 1,815 convert. Prohori ships no Sigma rules: they are
+under the Detection Rule License 1.1, and a converted rule keeps the author (also in its title),
+the Sigma id, references and the licence link. Details in
+[`docs/RULES.md`](https://github.com/UtshaBasak/Prohori/blob/main/docs/RULES.md#importing-sigma-rules).
 
 ## How rules are evaluated
 
