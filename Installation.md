@@ -1,7 +1,7 @@
 # Installation
 
 > Prohori is on PyPI: <https://pypi.org/project/prohori/>, and from 0.3.0 also a Docker image:
-> `ghcr.io/utshabasak/prohori`. The latest release is 1.1.0, the first under the PolyForm Strict License 1.0.0 (1.0.1 and earlier stay MIT).
+> `ghcr.io/utshabasak/prohori`. The latest release is 1.2.0 (PolyForm Strict License 1.0.0 since 1.1.0; 1.0.1 and earlier stay MIT).
 
 ## Requirements
 
@@ -33,9 +33,9 @@ docker run --rm -v "$PWD:/data" ghcr.io/utshabasak/prohori triage /data/auth.log
 ```
 
 Each release is tagged `X.Y.Z`, `X.Y` and `latest` and carries a signed provenance attestation
-(`gh attestation verify oci://ghcr.io/utshabasak/prohori:1.1.0 --owner UtshaBasak`). From 1.0.1 the
+(`gh attestation verify oci://ghcr.io/utshabasak/prohori:1.2.0 --owner UtshaBasak`). From 1.0.1 the
 wheel and sdist on the [GitHub release](https://github.com/UtshaBasak/Prohori/releases) are attested
-too: `gh attestation verify prohori-1.1.0-py3-none-any.whl --owner UtshaBasak`. From 1.1 each
+too: `gh attestation verify prohori-1.2.0-py3-none-any.whl --owner UtshaBasak`. From 1.1 each
 release also has signed CycloneDX SBOMs of the package and the image; add
 `--predicate-type https://cyclonedx.org/bom` to check them.
 
