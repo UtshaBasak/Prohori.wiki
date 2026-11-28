@@ -25,6 +25,7 @@ the short version for rule authors.
 | `process.*` (`pid`, `name`, `executable`, `command_line`, `hash`, `signer`, `integrity_level`, `parent.*`) | from 1.2: the process that acted (Sysmon, Windows 4688) |
 | `file.*` (`path`, `name`, `extension`, `size`, `zone`), `registry.*` (`path`, `value`, `data`) | from 1.2: files and registry changes |
 | `destination.*` (`ip`, `port`, `domain`), `dns.question` | from 1.2: where a connection went, the name looked up |
+| `cloud.*` (`provider`, `account_id`, `region`, `service`) | from 1.2: where a cloud API call was made (`aws`, `111122223333`, `ap-southeast-1`, `iam.amazonaws.com`) |
 | `raw` | the original line (up to 8,192 characters) |
 | `extra.<key>` | source-specific values, for example `extra.source_port` |
 

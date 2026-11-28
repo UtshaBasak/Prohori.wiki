@@ -14,6 +14,11 @@ Parsers turn raw log lines into [[Event Schema]] events. The full reference is
 | `windows_security` | Windows Security events (from 1.2) | Winlogbeat, NXLog or PowerShell JSON, evtx_dump JSON, event XML; native `.evtx` with the `evtx` extra. Sign-ins (4624, 4625), logoffs, special privileges, account and group changes, lockouts, a cleared log |
 | `sysmon` | Sysmon (from 1.2) | The same layouts as `windows_security`, which reads Sysmon events too: process creation, network connections, image loads, remote threads, process access, files, registry, DNS |
 | `journald` | The systemd journal (from 1.2) | `journalctl -o json`; sshd, sudo and PAM messages read exactly as in `auth.log`, so they give the same alerts |
+| `cloudtrail` | AWS CloudTrail (from 1.2) | Trail files as CloudTrail writes them to S3 (`{"Records": [...]}`, gzip), Event history from `aws cloudtrail lookup-events`, CloudWatch Logs or EventBridge. Caller, address, user agent, service and call (`aws.iam.create_access_key`), error code (every denial as `access_denied`), region and account |
+
+From 1.2 every log command also reads **gzip-compressed** files and standard input as they are
+(recognised by content, not the file name), and reads CloudTrail files record by record with
+bounded memory; a record longer than a line is shortened, keeping what the rules read.
 
 Both network parsers keep a connection in the same `extra` fields (`destination_ip`,
 `destination_port`, `bytes_out`, `bytes_in`, `duration`, ...) and date it at its last packet.

@@ -45,6 +45,14 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-PROC-002 | high | Word, Excel, Outlook or a browser starting a shell or script host (from 1.2) |
 | PRH-PROC-003 | medium | A new Windows service (from 1.2) |
 | PRH-PROC-004 | critical | lsass memory read by an unusual process, or the SAM hive saved (from 1.2) |
+| PRH-AWS-001 | high | 5+ failed AWS console sign-ins from one address in 10 minutes (experimental, from 1.2) |
+| PRH-AWS-002 | critical | 3+ failed AWS console sign-ins, then a successful one from the same address, within 30 minutes (experimental, from 1.2) |
+| PRH-AWS-003 | high | The AWS root user signed in or used an access key (experimental, from 1.2) |
+| PRH-AWS-004 | high | MFA removed from an AWS IAM user (experimental, from 1.2) |
+| PRH-AWS-005 | high | An AWS access key created for another user (experimental, from 1.2) |
+| PRH-AWS-006 | high | CloudTrail logging stopped or a trail deleted (experimental, from 1.2) |
+| PRH-AWS-007 | medium | 8+ different AWS calls denied for one identity in 10 minutes (experimental, from 1.2) |
+| PRH-AWS-008 | high | An AWS security group opened to the whole internet on ports other than 80 and 443 (experimental, from 1.2) |
 
 Every built-in rule has test cases (including real log lines), a runbook with recommended actions,
 and ATT&CK tags verified against ATT&CK Enterprise v20.0 (the Suricata passthrough rules have
