@@ -49,7 +49,7 @@ there were.
 | Each further rule | +10, at most +30 |
 | A sign-in succeeded after failed attempts | +20 |
 | Password, payout number, two-step verification or admin role change | +15 |
-| Bad reputation of the worst IP | up to +20 |
+| Bad reputation of the worst IP (including a stored blocklist listing, from the next release) | up to +20 |
 | More IPs or accounts involved | +5 each, at most +15 |
 | Sign-in from an IP new to the account | +10 |
 | Sign-in with an app or client new to the account | +5 |

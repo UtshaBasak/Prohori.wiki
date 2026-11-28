@@ -18,12 +18,34 @@ for example) is rejected with exit code `2` and nothing is sent.
 | Source | What it gives | What you need | Free-tier limits (checked 2026-10-26) |
 |--------|---------------|---------------|----------------------------------------|
 | Bundled demo data | Synthetic data for the documentation addresses in Prohori's samples | Nothing; used with `--offline` | None |
+| Threat-intel blocklists (from the next release) | Whether the address is on abuse.ch Feodo Tracker (botnet C2), Spamhaus DROP (hijacked networks) or a list you import | `prohori intel update` once (downloads); then offline | None (local files) |
 | MaxMind GeoLite2 | Country, city, ASN, from database files on your computer | A free MaxMind account and `uv sync --extra geoip` | None (local files) |
 | AbuseIPDB | Abuse confidence score, reports, Tor, network type | `ABUSEIPDB_API_KEY` | 1,000 checks per day |
 | VirusTotal | Security vendors flagging the address | `VIRUSTOTAL_API_KEY` | 4 requests per minute, 500 per day |
 
 Both API free tiers are for **non-commercial use only**. The terms are summarised in
 [docs/LICENSES.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/LICENSES.md).
+
+## Threat-intel blocklists (from the next release)
+
+```bash
+uv run prohori intel update                     # download Feodo Tracker and Spamhaus DROP
+uv run prohori intel update phishing-database   # phishing domains (about 11 MB), by name only
+uv run prohori intel list                       # what is stored, how old, under which terms
+uv run prohori intel lookup 203.0.113.7 login-bank.example
+```
+
+`prohori intel update` is the only command that downloads, and only when you run it. After that,
+`enrich`, `incidents`, `triage` and the pipeline read the stored lists offline. Each list comes
+from its publisher's fixed address, redirects are refused, a broken download never replaces a
+good list, and Spamhaus is fetched at most once a day, as its terms ask. You can also add your
+own lists of IP addresses, domains or URLs with `prohori intel import FILE --name NAME --type
+ip|domain|url`.
+
+A listing is **evidence, not proof**: it adds 15 points to an incident (8 when the list's data is
+more than a week from the activity), and the incident says how old the list was. Details and
+each list's terms:
+[docs/ENRICHMENT.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENRICHMENT.md#threat-intel-blocklists).
 
 ## Privacy
 
@@ -38,7 +60,7 @@ Both API free tiers are for **non-commercial use only**. The terms are summarise
 ## Offline mode
 
 `--offline` never opens a network connection. Answers come from the bundled demo data (marked
-"not real data"), local GeoLite2 databases and earlier cached answers.
+"not real data"), local GeoLite2 databases, stored blocklists and earlier cached answers.
 
 ## Cache and limits
 
