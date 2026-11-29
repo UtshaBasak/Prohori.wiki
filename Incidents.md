@@ -53,6 +53,9 @@ there were.
 | More IPs or accounts involved | +5 each, at most +15 |
 | Sign-in from an IP new to the account | +10 |
 | Sign-in with an app or client new to the account | +5 |
+| Impossible travel: two sign-ins too far apart for the time between them (from the next release) | +15 |
+| Sign-in from a country new to the account (+8), or a new network in a known country (+5) (from the next release) | +8 or +5 |
+| Sign-in at an hour the account never used before (from the next release) | +5 |
 
 The total is capped at 100, shown as a negative line so the breakdown still adds up. When an
 account has no earlier sign-in in the log, Prohori cannot tell whether an address is new: that
@@ -62,6 +65,24 @@ From 1.1, addresses allow-listed in a suppressions file (`allow_ips`) get no rep
 the breakdown keeps a 0-point line naming the entry, so the exception stays visible. Alerts a
 suppression silenced never join an incident, but the other alerts about the same account or
 address still do (see [[Detection Rules]]).
+
+## Account history: impossible travel and baselines (from the next release)
+
+Each sign-in to the accounts an incident is about is compared with the same account's
+**earlier** sign-ins in the log:
+
+- **Impossible travel:** at least 500 km apart after allowing for location error, at more than
+  1,000 km/h. The reason gives the numbers, for example "26 min after a sign-in 7,638 km away
+  (BD) ... 16,945 km/h (threshold 1,000 km/h)".
+- **New country**, or **new network** in a country the account already used.
+- **Unusual hour:** none of at least 10 earlier sign-ins within an hour of this one (UTC).
+
+The three together add at most 20 points. Locations come only from local GeoLite2 files or the
+bundled demo data, never an online service, and reasons name countries only (no city, no
+coordinates). A company VPN with exits abroad can be listed under `allow_asns` in a suppressions
+file so it never counts. Same-city or same-country sign-ins are never travel; a proxy on the
+victim's own network cannot be seen. Details:
+[docs/INCIDENTS.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/INCIDENTS.md#account-baselines).
 
 ## Privacy
 

@@ -150,6 +150,8 @@ suppressions:
     expires: 2027-06-30
 allow_ips:
   - {id: vuln-scanner, addresses: [192.0.2.50], reason: Weekly scan, owner: it-ops, expires: 2026-12-31}
+allow_asns:   # from the next release: networks left out of travel and new-country checks
+  - {id: company-vpn, asns: [64510], reason: VPN exits abroad, owner: it-ops, expires: 2027-06-30}
 ```
 
 ```bash

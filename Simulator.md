@@ -25,6 +25,7 @@ The same seed always gives exactly the same files.
 | `credential-stuffing` | app JSON | Stolen logins replayed; a few still work |
 | `token-reuse` | app JSON | Stolen session tokens replayed |
 | `account-takeover` | app JSON | One account's password guessed, then 2FA disabled and the payout number changed |
+| `impossible-travel` | app JSON | A phished password used from another continent half an hour after the owner signed in at home, then the payout number changed (from the next release; measures the account-history checks) |
 | `web-scanning` | access log | A scan for admin tools, backups and leaked files |
 | `injection` | access log | SQL injection, cross-site scripting and path traversal attempts |
 | `admin-misuse` | app JSON | A hijacked admin session at night grants admin rights to another account |
