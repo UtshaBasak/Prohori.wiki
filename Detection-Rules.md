@@ -128,6 +128,9 @@ the Sigma id, references and the licence link. Details in
   minute.
 - When a threshold or sequence fires, that group starts again from zero, so one burst gives one
   alert.
+- A sequence waiting for its next step follows the latest first step (from the next release): a
+  second sign-in restarts the 30-minute window of PRH-ACCT-001, so an attacker who signs in while
+  the owner's window is still open is matched too.
 - State is bounded: limits on buffered events and tracked groups, with counters when anything is
   evicted.
 - Output is bounded too (from 1.1): `prohori detect` shows the first 100 alerts in its table
