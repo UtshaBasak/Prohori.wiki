@@ -52,7 +52,7 @@ there were.
 | Bad reputation of the worst IP (including a stored blocklist listing, from the next release) | up to +20 |
 | More IPs or accounts involved | +5 each, at most +15 |
 | Sign-in from an IP new to the account | +10 |
-| Sign-in with an app or client new to the account | +5 |
+| Sign-in with an app or client, or (from the next release) a browser and system, new to the account | +5 |
 | Impossible travel: two sign-ins too far apart for the time between them (from the next release) | +15 |
 | Sign-in from a country new to the account (+8), or a new network in a known country (+5) (from the next release) | +8 or +5 |
 | Sign-in at an hour the account never used before (from the next release) | +5 |
