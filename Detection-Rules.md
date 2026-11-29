@@ -57,7 +57,7 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-AWS-009 | medium | CloudTrail event selectors changed (experimental, from the next release) |
 | PRH-AWS-010 | medium | An S3 bucket deleted (experimental, from the next release) |
 | PRH-AWS-011 | medium | 100+ different S3 objects read by one identity in 10 minutes (experimental, from the next release) |
-| PRH-AWS-012 | low | A Lambda function created or its code or configuration changed (experimental, from the next release) |
+| PRH-AWS-012 | low | A Lambda function created or its code or configuration changed, except by a CI/CD pipeline's OpenID Connect session or CloudFormation (experimental, from the next release) |
 | PRH-AZ-001 | medium | An Azure role assigned (experimental, from the next release) |
 | PRH-AZ-002 | high | An Azure diagnostic setting or activity log alert deleted (experimental, from the next release) |
 | PRH-GCP-001 | medium | A Google Cloud IAM policy changed (experimental, from the next release) |
@@ -129,7 +129,7 @@ Azure Activity and Google Cloud audit logs), the usual modifiers (from the next 
 base64, base64offset and `fieldref`), `1 of` / `all of`, keyword searches, `count() by` and,
 from the next release, correlation rules kept in the same file. Every rule it cannot convert
 faithfully is listed with the reason; nothing is translated loosely. Of SigmaHQ's 3,164 rules
-in November 2026, 1,815 convert in 1.2 and 2,225 from the next release. Prohori ships no Sigma rules: they are
+in November 2026, 1,815 convert in 1.2 and 2,344 from the next release (with auditd, Entra ID and correlation rules across files). Prohori ships no Sigma rules: they are
 under the Detection Rule License 1.1, and a converted rule keeps the author (also in its title),
 the Sigma id, references and the licence link. Details in
 [`docs/RULES.md`](https://github.com/UtshaBasak/Prohori/blob/main/docs/RULES.md#importing-sigma-rules).
