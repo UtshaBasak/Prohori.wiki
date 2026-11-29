@@ -69,8 +69,10 @@ alerts against the labels. All 40 default attacks are caught. With the 1.1 rules
 `heldout` attacks (35 with the 1.0 rules) and 35 of 40 `heldout2` attacks (30 before) are caught
 by at least one expected rule, with no new false positive; credential stuffing went from never
 caught to always caught. On the step-28c simulator the per-network rule also catches spraying
-from one provider network in every run. Password spraying spread over many networks is still
-missed. The
+from one provider network in every run. Password spraying spread over many networks was
+missed until PRH-AUTH-012 (next release), which counts failures no success follows; scored once
+on fresh held-out runs after its threshold was committed, it caught 5 of 5 with no false alert
+(ADR-0055). The
 before-and-after table is in
 [docs/RULES.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/RULES.md#evasion-resistant-rules-before-and-after),
 the per-rule numbers in

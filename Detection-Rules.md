@@ -64,6 +64,7 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-GCP-002 | medium | A Google Cloud service account key created (experimental, from the next release) |
 | PRH-GCP-003 | high | A Google Cloud log sink deleted or changed (experimental, from the next release) |
 | PRH-AUTH-011 | medium | Failed sign-ins for 38+ accounts across the whole site in an hour (experimental, from the next release) |
+| PRH-AUTH-012 | medium | Failed sign-ins for 12+ accounts in an hour that no success from the same address follows within 30 minutes (experimental, from the next release) |
 
 Every built-in rule has test cases (including real log lines), a runbook with recommended actions,
 and ATT&CK tags verified against ATT&CK Enterprise v20.0 (the Suricata passthrough rules have
