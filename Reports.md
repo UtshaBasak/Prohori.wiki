@@ -6,6 +6,7 @@
 uv run prohori report samples/incidents/INC-14756953ade54922.json                  # Markdown
 uv run prohori report samples/incidents/INC-14756953ade54922.json -f html -o report.html
 uv run prohori report samples/incidents/INC-14756953ade54922.json -f csv -o timeline.csv
+uv run prohori report samples/incidents/INC-14756953ade54922.json -f pdf -o report.pdf   # pdf extra
 uv run prohori report incidents.jsonl --incident INC-597217faa07b7dc8              # pick one
 ```
 
@@ -21,6 +22,21 @@ PowerShell would save the file in a different text encoding.
 | `html` | Sharing: one file that opens offline, with no scripts and nothing loaded from the internet |
 | `json` | Feeding other tools |
 | `csv` | The timeline in a spreadsheet |
+| `pdf` | Printing and archiving: every section on A4 pages; needs the `pdf` extra |
+
+## PDF
+
+```bash
+pip install "prohori[pdf]"           # or: uv sync --extra pdf
+```
+
+- Drawn from the same content as the other formats, so `--redact` works the same way.
+- Bangla text is shaped correctly with the bundled Hind Siliguri font (SIL Open Font
+  License). Other scripts and symbols such as arrows show as empty boxes.
+- The timeline stops at 1,000 entries and says how many more there are.
+- `prohori triage -f pdf` and `prohori demo -f pdf` write one PDF per incident. A PDF is
+  never written to a terminal: give `-o FILE`.
+- The same incident gives the same bytes (no creation time or random id).
 
 ## What a report contains
 
@@ -61,6 +77,7 @@ uv run prohori report INCIDENT.json --redact-ips -f html -o shareable.html   # h
 Log lines come from attackers. A report never runs their content: HTML is escaped and carries a
 strict Content-Security-Policy, Markdown cannot gain links or HTML, CSV cells cannot become
 spreadsheet formulas, and terminal escape codes are removed. Tests feed hostile content through
-every format.
+every format. In the PDF, text is escaped before ReportLab reads it, so tags such as
+`<img>` appear as text and the PDF has no links, images or scripts.
 
 Details: [docs/REPORTS.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/REPORTS.md).

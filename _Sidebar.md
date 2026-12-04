@@ -19,6 +19,7 @@
 - [[Enrichment]]
 - [[Incidents]]
 - [[Reports]]
+- [[Notifications]]
 - [[Simulator]]
 - [[Datasets]]
 - [[Model Card]]

@@ -21,7 +21,8 @@ prohori pipeline tail /var/log/auth.log --year 2026       # follow a live log un
 
 State lives in `.prohori/pipeline/` (`--state`), and results go to
 `.prohori/pipeline/prohori.duckdb` (`--db`). Rule, parser and enrichment options work as for
-`prohori incidents`.
+`prohori incidents`. `--notify` sends each new incident to a webhook, Slack or email
+([[Notifications]]); a failed notification never stops the pipeline.
 
 To look at the results, use the Python library that the `pipeline` extra installs:
 
