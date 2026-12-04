@@ -13,6 +13,11 @@ matters, evidence, next steps and caveats. The full page is
 - **Redacted.** Account names, ids and emails become pseudonyms; `--mask-ips` hides addresses
   too. Event descriptions from the logs are never sent. If a replaced value would still be
   sent, nothing is sent.
+- **Fully local if you want.** `PROHORI_LLM_PROVIDER=ollama` with a model you pulled
+  (`PROHORI_LLM_MODEL=llama3.2`) runs the analyst on your own machine, and nothing leaves it.
+  `openai-compatible` works with any server that has the OpenAI chat-completions interface
+  (`PROHORI_LLM_BASE_URL`, optional `PROHORI_LLM_API_KEY`). Another machine needs https, or
+  `PROHORI_LLM_ALLOW_REMOTE=true`.
 - **Free-tier terms.** On Gemini's free tier, Google may use what is sent to improve its
   products. Prohori reminds you on every free-tier request.
 - **Ask questions.** `prohori ask "..."` answers from ATT&CK (all 706 active techniques) and the
@@ -33,8 +38,9 @@ uv run prohori ask "How should I respond to password spraying?"
 
 | Setting | Default |
 |---------|---------|
-| `PROHORI_LLM_PROVIDER` | `none` (`mock`, `gemini`) |
-| `PROHORI_LLM_MODEL` | `gemini-3.5-flash-lite` |
+| `PROHORI_LLM_PROVIDER` | `none` (`mock`, `gemini`, `ollama`, `openai-compatible`) |
+| `PROHORI_LLM_MODEL` | `gemini-3.5-flash-lite` for `gemini`; required for the others |
+| `PROHORI_LLM_BASE_URL` | `http://127.0.0.1:11434` for `ollama` |
 | `PROHORI_LLM_DAILY_REQUESTS` | `20` |
 | `PROHORI_LLM_MASK_IPS` | `false` |
 
