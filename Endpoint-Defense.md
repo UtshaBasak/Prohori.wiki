@@ -1,0 +1,45 @@
+# Endpoint Defense
+
+Prohori is growing into a real-time defender for your own Windows PC: it will watch processes,
+files, the network and devices, and contain a threat early enough to keep its blast radius
+small. It adds to Windows Security; Microsoft Defender stays on.
+
+> **Status:** design and policy only. Prohori can check a policy file and show what it would
+> decide for an alert. Nothing watches or acts on your PC yet; the sensors, the response engine
+> and the service arrive in v1.3.0 to v1.7.0.
+
+## Safety first
+
+- **Observe first.** Every mode defaults to `observe` (alerts only). `ask` (Prohori proposes,
+  you approve) and `enforce` (Prohori acts, then tells you) are turned on per playbook, under a
+  global ceiling.
+- **Never-touch list.** Windows' critical processes, Microsoft Defender and Prohori itself are
+  never acted on. The list is built in; no policy can change it.
+- **Everything can be undone.** Suspend rather than kill, disable rather than delete,
+  quarantine by moving, firewall rules that expire.
+- **Recovery works without Prohori**, by hand or with a plain PowerShell script.
+
+## The policy file
+
+```yaml
+version: 1
+mode: observe                 # global ceiling: observe | ask | enforce
+playbooks:
+  - id: credential-theft
+    when: {rule: 'PRH-PROC-*', severity: '>=high'}
+    do: [suspend_process, block_process_network]
+    mode: ask
+    ttl: 30m
+```
+
+```bash
+uv run prohori policy validate samples/policy.yml
+uv run prohori policy explain samples/alerts/endpoint-alerts.jsonl --policy samples/policy.yml
+```
+
+`explain` shows, for each alert, which playbook would fire, at which mode, which actions, and
+why. It never acts.
+
+Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
+format and recovery are in
+[docs/ENDPOINT.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md).

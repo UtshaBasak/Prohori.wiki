@@ -29,6 +29,7 @@
 - [[Dashboard]]
 - [[Orchestration]]
 - [[LLM Analyst]]
+- [[Endpoint Defense]]
 - [[Security Model]]
 - [[FAQ]]
 - [[Glossary]]
