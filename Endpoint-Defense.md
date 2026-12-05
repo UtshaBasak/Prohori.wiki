@@ -76,8 +76,16 @@ why. It never acts.
   and files in folders you can write to, takes over its folders in `C:\ProgramData\Prohori` at
   every start (anything a normal user planted there is deleted, never used), and signs its audit
   log with a key only SYSTEM and administrators can read. A shutdown, restart or sleep is
-  recorded, so only a kill or a power cut shows as "stopped without notice". The command that
-  installs it on your PC comes next.
+  recorded, so only a kill or a power cut shows as "stopped without notice".
+- **Commands to install, start, stop and remove it** (`prohori service install --from FOLDER`,
+  `start`, `stop`, `uninstall`): each shows the Windows administrator prompt, and only Prohori's
+  own installed program runs behind it, never your Python, which any program running as you
+  could change. Uninstall first undoes temporary measures (frozen processes, network blocks,
+  isolation) and removes nothing if that fails; quarantined files and disabled startup entries
+  stay as they are, and your data folder is kept unless you ask. Each install has its own
+  folder, so a reinstall is never touched by what an earlier uninstall left behind. Installing
+  it on your own PC is a guided step for later: it watches nothing until live Windows events
+  arrive.
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
