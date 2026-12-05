@@ -40,6 +40,18 @@ uv run prohori policy explain samples/alerts/endpoint-alerts.jsonl --policy samp
 `explain` shows, for each alert, which playbook would fire, at which mode, which actions, and
 why. It never acts.
 
+## Built so far
+
+- **Endpoint event fields:** `file.entropy`, `device.*` and `power.state` ([[Event Schema]]).
+- **A fake PC for tests (`FakeOS`):** every endpoint feature is tested on an in-memory Windows
+  machine, never on a real one.
+- **A low-latency path:** endpoint events are checked by the rules the moment they arrive, and
+  each alert gets its policy decision at once. Prohori's own share of the time from event to
+  decision is about a quarter of a millisecond at the 95th percentile, measured with every
+  built-in rule loaded. The target is 50 ms.
+- **Scenarios:** scripted attacks replayed on the fake PC, with the alerts and decisions they
+  should lead to.
+
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
 [docs/ENDPOINT.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md).
