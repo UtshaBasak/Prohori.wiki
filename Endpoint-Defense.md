@@ -83,9 +83,14 @@ why. It never acts.
   could change. Uninstall first undoes temporary measures (frozen processes, network blocks,
   isolation) and removes nothing if that fails; quarantined files and disabled startup entries
   stay as they are, and your data folder is kept unless you ask. Each install has its own
-  folder, so a reinstall is never touched by what an earlier uninstall left behind. Installing
-  it on your own PC is a guided step for later: it watches nothing until live Windows events
-  arrive.
+  folder, so a reinstall is never touched by what an earlier uninstall left behind.
+- **Live Windows events:** the service reads Windows' own logs as they are written (Security,
+  PowerShell, Task Scheduler, Microsoft Defender, System, and Sysmon when it is installed) and
+  checks every event at once. On a GitHub test machine an alert follows the event in under a
+  second (0.8 s at the 95th percentile). It ignores what Prohori itself does, keeps its place in
+  each log across restarts, and `prohori service status` lists what it cannot see: no Sysmon,
+  or a Windows logging setting that is off. Setting up Sysmon comes next; wait for it before
+  installing Prohori on your own PC.
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
