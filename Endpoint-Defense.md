@@ -4,9 +4,10 @@ Prohori is growing into a real-time defender for your own Windows PC: it will wa
 files, the network and devices, and contain a threat early enough to keep its blast radius
 small. It adds to Windows Security; Microsoft Defender stays on.
 
-> **Status:** design and policy only. Prohori can check a policy file and show what it would
-> decide for an alert. Nothing watches or acts on your PC yet; the sensors, the response engine
-> and the service arrive in v1.3.0 to v1.7.0.
+> **Status:** in progress. The policy, the audit log, the response engine and the core of the
+> background service are built and tested; nothing watches or acts on your PC yet. The service
+> is installed with v1.3.0, the guard for AI coding agents and MCP tools comes in v1.4.0, and
+> the rest of the defenses in v1.5.0 to v1.8.0.
 
 ## Safety first
 
@@ -61,7 +62,15 @@ why. It never acts.
   blocks and isolation end by themselves; more than 10 automatic actions a minute make Prohori
   ask first. `prohori respond list` shows what is in effect; `prohori respond undo` and
   `release --all` undo actions, and `prohori-recover.ps1` (plain PowerShell, no Python) undoes
-  them without Prohori. Nothing starts the engine on your PC until the service (step 45).
+  them without Prohori.
+- **The core of the background service** (`prohori service status`): it runs the response
+  engine and the audit log, writes a heartbeat every minute, and reports when Prohori was
+  stopped without notice (a shutdown, restart or sleep records itself first, so it never raises
+  a false alarm). Programs talk to it over a protected named pipe: only SYSTEM, administrators
+  and you may connect, other computers never; undoing actions, resetting the self-limit,
+  reloading the policy or stopping it needs an administrator prompt. Before sending anything,
+  the command line checks that the program answering is the real installed Prohori, so a fake
+  one cannot show a false "protected". Installing it as a Windows service comes next.
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
