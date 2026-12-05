@@ -51,6 +51,10 @@ why. It never acts.
   built-in rule loaded. The target is 50 ms.
 - **Scenarios:** scripted attacks replayed on the fake PC, with the alerts and decisions they
   should lead to.
+- **A tamper-evident audit log:** every alert and decision can be recorded so that any
+  changed, removed, reordered or cut-off record is caught (`prohori audit verify`, which names
+  the first broken record). It survives crashes and can keep a copy of its checkpoints on a
+  second drive. Its signing key is kept in Windows Credential Manager.
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
