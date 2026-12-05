@@ -55,6 +55,11 @@ why. It never acts.
   changed, removed, reordered or cut-off record is caught (`prohori audit verify`, which names
   the first broken record). It survives crashes and can keep a copy of its checkpoints on a
   second drive. Its signing key is kept in Windows Credential Manager.
+- **A response engine (tested on the fake PC only so far):** every policy action can be
+  carried out and undone. Each action is checked again on the live machine, written to the
+  audit log before it runs, and undone at the next start if Prohori stopped part-way. Network
+  blocks and isolation end by themselves; more than 10 automatic actions a minute make Prohori
+  ask first. `prohori respond list` shows what is in effect.
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
