@@ -70,7 +70,14 @@ why. It never acts.
   and you may connect, other computers never; undoing actions, resetting the self-limit,
   reloading the policy or stopping it needs an administrator prompt. Before sending anything,
   the command line checks that the program answering is the real installed Prohori, so a fake
-  one cannot show a false "protected". Installing it as a Windows service comes next.
+  one cannot show a false "protected".
+- **The service, built as a real Windows service with its own Python:** a GitHub test machine
+  installs it, queries it, stops it and removes it on every change. It ignores Python settings
+  and files in folders you can write to, takes over its folders in `C:\ProgramData\Prohori` at
+  every start (anything a normal user planted there is deleted, never used), and signs its audit
+  log with a key only SYSTEM and administrators can read. A shutdown, restart or sleep is
+  recorded, so only a kill or a power cut shows as "stopped without notice". The command that
+  installs it on your PC comes next.
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
