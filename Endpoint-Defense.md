@@ -104,8 +104,14 @@ why. It never acts.
   (antivirus, SmartScreen and Smart App Control, firewall, memory integrity, Secure Boot, drive
   encryption, updates, UAC, SMBv1, Remote Desktop, logging and more), what each one is for, and
   what to do about those that are not, most important first. It only reads; anything it cannot
-  read says so instead of guessing. Fixes with an undo come next. Wait for v1.3.0 before
-  installing Prohori on your own PC.
+  read says so instead of guessing.
+- **Fixes:** for 21 of the findings, `prohori checkup fix ID` asks the service to change the
+  setting, and `prohori checkup fix --undo ID` puts it back. Each fix writes the old values to
+  the audit log before it changes anything, reads the setting back, runs the check again, and
+  puts everything back if the check still fails. A setting held by a group policy, or one the
+  Windows edition lacks, is refused. Fixes are not containment: releasing or recovering leaves
+  them alone, and removing Prohori's data is refused while one is in effect. Wait for v1.3.0
+  before installing Prohori on your own PC.
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
