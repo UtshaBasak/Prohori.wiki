@@ -4,10 +4,10 @@ Prohori is growing into a real-time defender for your own Windows PC: it will wa
 files, the network and devices, and contain a threat early enough to keep its blast radius
 small. It adds to Windows Security; Microsoft Defender stays on.
 
-> **Status:** in progress. The policy, the audit log, the response engine and the core of the
-> background service are built and tested; nothing watches or acts on your PC yet. The service
-> is installed with v1.3.0, the guard for AI coding agents and MCP tools comes in v1.4.0, and
-> the rest of the defenses in v1.5.0 to v1.8.0.
+> **Status:** v1.3.0 released, the first endpoint release. The background service watches live
+> Windows events in observe mode, keeps a tamper-evident audit log and runs the security checkup
+> daily; it acts only when your policy says so, and every action has an undo. The guard for AI
+> coding agents and MCP tools comes in v1.4.0, and the rest of the defenses in v1.5.0 to v1.8.0.
 
 ## Safety first
 
@@ -118,7 +118,11 @@ why. It never acts.
   log every day (PRH-WIN-010). Checks that only go out of date and changes made with
   `prohori checkup fix` do not alert. While the service runs, `prohori checkup` shows its
   answer, read as SYSTEM, so every check has one even from an ordinary prompt (`--local` reads
-  from your prompt instead). Wait for v1.3.0 before installing Prohori on your own PC.
+  from your prompt instead).
+- **Installing it:** the service build, `prohori-service-windows-x64.zip`, is attached to the
+  [v1.3.0 release](https://github.com/UtshaBasak/Prohori/releases/tag/v1.3.0); the steps (a
+  restore point first) are in
+  [docs/ENDPOINT.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#installing-it-on-your-pc).
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
