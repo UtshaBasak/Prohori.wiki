@@ -110,8 +110,13 @@ why. It never acts.
   the audit log before it changes anything, reads the setting back, runs the check again, and
   puts everything back if the check still fails. A setting held by a group policy, or one the
   Windows edition lacks, is refused. Fixes are not containment: releasing or recovering leaves
-  them alone, and removing Prohori's data is refused while one is in effect. Wait for v1.3.0
-  before installing Prohori on your own PC.
+  them alone, and removing Prohori's data is refused while one is in effect.
+- **Daily checkup in the service:** a few minutes after each start and once a day, the service
+  runs the checkup as SYSTEM and alerts when a protection got weaker since the run before
+  (PRH-WIN-008 for high-risk protections, PRH-WIN-009 for the rest). Defender switching off
+  real-time protection is alerted at once (PRH-WIN-007), and the service checks its own audit
+  log every day (PRH-WIN-010). Checks that only go out of date and changes made with
+  `prohori checkup fix` do not alert. Wait for v1.3.0 before installing Prohori on your own PC.
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
