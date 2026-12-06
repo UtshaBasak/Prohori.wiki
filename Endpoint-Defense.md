@@ -99,8 +99,13 @@ why. It never acts.
   GitHub test machine an alert on a Sysmon event follows it in about a second (1.04 s at the
   95th percentile), almost all of it Sysmon's own delay; Prohori adds about 6 ms.
 - **Without Sysmon or process logging,** Prohori lists running processes once a second, and the
-  status warns that programs running for less than a second are missed. Wait for the security
-  checkup and v1.3.0 before installing Prohori on your own PC.
+  status warns that programs running for less than a second are missed.
+- **Security checkup:** `prohori checkup` shows which of 30 Windows protections are on
+  (antivirus, SmartScreen and Smart App Control, firewall, memory integrity, Secure Boot, drive
+  encryption, updates, UAC, SMBv1, Remote Desktop, logging and more), what each one is for, and
+  what to do about those that are not, most important first. It only reads; anything it cannot
+  read says so instead of guessing. Fixes with an undo come next. Wait for v1.3.0 before
+  installing Prohori on your own PC.
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
