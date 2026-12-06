@@ -116,7 +116,9 @@ why. It never acts.
   (PRH-WIN-008 for high-risk protections, PRH-WIN-009 for the rest). Defender switching off
   real-time protection is alerted at once (PRH-WIN-007), and the service checks its own audit
   log every day (PRH-WIN-010). Checks that only go out of date and changes made with
-  `prohori checkup fix` do not alert. Wait for v1.3.0 before installing Prohori on your own PC.
+  `prohori checkup fix` do not alert. While the service runs, `prohori checkup` shows its
+  answer, read as SYSTEM, so every check has one even from an ordinary prompt (`--local` reads
+  from your prompt instead). Wait for v1.3.0 before installing Prohori on your own PC.
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
