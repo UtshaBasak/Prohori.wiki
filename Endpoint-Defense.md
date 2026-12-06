@@ -89,8 +89,18 @@ why. It never acts.
   checks every event at once. On a GitHub test machine an alert follows the event in under a
   second (0.8 s at the 95th percentile). It ignores what Prohori itself does, keeps its place in
   each log across restarts, and `prohori service status` lists what it cannot see: no Sysmon,
-  or a Windows logging setting that is off. Setting up Sysmon comes next; wait for it before
-  installing Prohori on your own PC.
+  or a Windows logging setting that is off.
+- **Sysmon set-up:** `prohori service sysmon` says whether this PC has Sysmon (installed, or
+  built into Windows 11 24H2/25H2 from the March 2026 update and Windows Server 2025) and
+  whether Prohori reads it. `--install` sets it up behind the administrator prompt with
+  Prohori's configuration: it turns the built-in feature on, or saves the configuration of a
+  Sysmon you installed before replacing it. Prohori never downloads Sysmon itself. While Sysmon
+  is read, Windows' own process-start events are skipped so nothing is counted twice. On a
+  GitHub test machine an alert on a Sysmon event follows it in about a second (1.04 s at the
+  95th percentile), almost all of it Sysmon's own delay; Prohori adds about 6 ms.
+- **Without Sysmon or process logging,** Prohori lists running processes once a second, and the
+  status warns that programs running for less than a second are missed. Wait for the security
+  checkup and v1.3.0 before installing Prohori on your own PC.
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
