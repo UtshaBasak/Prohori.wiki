@@ -3,7 +3,7 @@
 **A laptop-sized mini-SOC: from raw logs to detections, enriched incidents and analyst-ready
 reports, with honest machine-learning evaluation and a streaming data pipeline.**
 
-*Prohori* is Bengali for "guard". It is an open-source, defensive security-operations toolkit
+*Prohori* is Bengali for "guard". It is a defensive security-operations toolkit
 written in Python that runs on a single laptop using free tools only.
 
 > **Status: stable (v1.3.0 on [PyPI](https://pypi.org/project/prohori/) and as a

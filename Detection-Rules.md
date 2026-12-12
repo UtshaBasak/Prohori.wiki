@@ -42,6 +42,11 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-WIN-004 | high | An account added to Administrators, Domain, Schema or Enterprise Admins, matched by SID (from 1.2) |
 | PRH-WIN-005 | high | The Windows Security log cleared (experimental, from 1.2) |
 | PRH-WIN-006 | high | 3+ Windows accounts locked out in 15 minutes (experimental, from 1.2) |
+| PRH-WIN-007 | high | Microsoft Defender's real-time protection turned off (event 5001, from 1.3) |
+| PRH-WIN-008 | high | A high-risk Windows protection switched off, found by the service's daily checkup (experimental, from 1.3) |
+| PRH-WIN-009 | medium | A Windows protection weakened, found by the daily checkup (experimental, from 1.3) |
+| PRH-WIN-010 | high | Prohori's own audit log no longer verifies (experimental, from 1.3) |
+| PRH-WIN-011 | high | An AI agent's instruction or settings file tampered with: Prohori's hook removed, settings broken, or hidden instructions (experimental, on `main`) |
 | PRH-PROC-001 | high | PowerShell started with an encoded command (from 1.2) |
 | PRH-PROC-002 | high | Word, Excel, Outlook or a browser starting a shell or script host (from 1.2) |
 | PRH-PROC-003 | medium | A new Windows service (from 1.2) |

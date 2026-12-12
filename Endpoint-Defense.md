@@ -7,7 +7,8 @@ small. It adds to Windows Security; Microsoft Defender stays on.
 > **Status:** v1.3.0 released, the first endpoint release. The background service watches live
 > Windows events in observe mode, keeps a tamper-evident audit log and runs the security checkup
 > daily; it acts only when your policy says so, and every action has an undo. The guard for AI
-> coding agents and MCP tools comes in v1.4.0, and the rest of the defenses in v1.5.0 to v1.8.0.
+> coding agents and MCP tools comes in v1.4.0; most of its first half is already on `main`
+> (below). The rest of the defenses follow in v1.5.0 to v1.8.0.
 
 ## Safety first
 
@@ -123,6 +124,44 @@ why. It never acts.
   [v1.3.0 release](https://github.com/UtshaBasak/Prohori/releases/tag/v1.3.0); the steps (a
   restore point first) are in
   [docs/ENDPOINT.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#installing-it-on-your-pc).
+
+## The AI-agent guard (on `main`, not released yet)
+
+An AI coding agent such as Claude Code runs commands and edits files for you. The guard is a
+Claude Code hook that looks at each tool call before it runs. It never answers "allow" on its
+own: it lets Claude Code ask you as usual, asks you itself, or refuses. If the check fails, it
+asks instead of letting the call through.
+
+- **Commands and file changes are read before they run,** in bash, PowerShell or cmd, through
+  quoting, substitutions, nested shells and encoded commands. Refused: deletes in system, key,
+  `.git` and personal folders, force pushes, turning Defender, the firewall, Prohori or logging
+  off, elevation and clearing logs. Asked first: pushes, pull requests, uploads, email and other
+  outbound actions, wide deletes, and commands it cannot see into. `prohori guard check COMMAND`
+  shows what it would do and why.
+- **Deletes you can take back:** a large or wide delete you allow is moved into a staging folder
+  (`prohori guard staged`, `restore ID`, `purge`).
+- **A brake on runaway agents:** more than 40 changing calls a minute pauses the session until
+  `prohori guard resume`.
+- **Snapshots and rollback:** before a change, the files, folders, registry keys, environment
+  variables and git state it touches are copied. `prohori guard rollback ID` puts them back
+  without overwriting later edits, and the service's audit log records each change with its
+  hashes.
+- **Passwords and keys stay in:** a command that would send one of 25 kinds of secret out is
+  refused; reading secret files or writing keys into code is asked about. Audit records keep the
+  command with every secret blanked out.
+- **The agent's own files:** writes to its instruction files (`CLAUDE.md`, `AGENTS.md`, editor
+  rules), its memory and its settings are checked for hidden instructions, and removing
+  Prohori's hook from settings is refused. `prohori guard integrity` compares them with approved
+  copies and can put one back.
+- **The service checks those files too:** every half hour, read-only, it looks at the installing
+  user's agent files from outside the agent's session, never following links or junctions, and
+  alerts once (PRH-WIN-011) when the hook is removed from settings or hidden instructions
+  appear. `prohori service status` shows the last look.
+- **Agents without hooks:** `prohori guard exec -- COMMAND` runs a command under the same checks.
+
+Wiring it into Claude Code: `prohori guard hook-config` prints the settings to add; it writes
+nothing. Still to come in v1.4.0: a prompt-injection scanner for content the agent reads, a
+proxy for MCP tools, and network limits for agents.
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
