@@ -47,6 +47,7 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-WIN-009 | medium | A Windows protection weakened, found by the daily checkup (experimental, from 1.3) |
 | PRH-WIN-010 | high | Prohori's own audit log no longer verifies (experimental, from 1.3) |
 | PRH-WIN-011 | high | An AI agent's instruction or settings file tampered with: Prohori's hook removed, settings broken, or hidden instructions (experimental, on `main`) |
+| PRH-WIN-012 | high | An MCP server suspended by Prohori's proxy: its tools changed after they were pinned, or its descriptions carry hidden instructions (experimental, on `main`) |
 | PRH-PROC-001 | high | PowerShell started with an encoded command (from 1.2) |
 | PRH-PROC-002 | high | Word, Excel, Outlook or a browser starting a shell or script host (from 1.2) |
 | PRH-PROC-003 | medium | A new Windows service (from 1.2) |

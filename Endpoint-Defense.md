@@ -7,8 +7,7 @@ small. It adds to Windows Security; Microsoft Defender stays on.
 > **Status:** v1.3.0 released, the first endpoint release. The background service watches live
 > Windows events in observe mode, keeps a tamper-evident audit log and runs the security checkup
 > daily; it acts only when your policy says so, and every action has an undo. The guard for AI
-> coding agents and MCP tools comes in v1.4.0; most of its first half is already on `main`
-> (below). The rest of the defenses follow in v1.5.0 to v1.8.0.
+> coding agents and MCP tools comes in v1.4.0; most of it is already on `main` (below). The rest of the defenses follow in v1.5.0 to v1.8.0.
 
 ## Safety first
 
@@ -158,10 +157,41 @@ asks instead of letting the call through.
   alerts once (PRH-WIN-011) when the hook is removed from settings or hidden instructions
   appear. `prohori service status` shows the last look.
 - **Agents without hooks:** `prohori guard exec -- COMMAND` runs a command under the same checks.
+- **Content from outside:** after a web fetch, a search, a shell command or an MCP tool, a
+  second hook reads the result for hidden instructions aimed at the agent (hidden page text,
+  instruction phrases, invisible characters, encoded text) and warns the agent and you; it never
+  blocks. `prohori scan FILE...` checks saved pages and files the same way (exit code 3 when
+  something is found). Measured on a labelled set of 48 files: 91.3 % precision, 87.5 % recall.
+- **MCP servers behind a proxy:** `prohori mcp wrap FILE --write` runs each local MCP server
+  through Prohori's proxy. Each tool's description is pinned by its hash the first time; if a
+  server changes or adds a tool later, or its first descriptions carry hidden instructions, the
+  server is suspended (its tools hidden, its calls refused) and PRH-WIN-012 is raised until you
+  approve with `prohori mcp approve NAME` at your terminal. Optional allow-lists in the
+  administrators' policy limit which folders and web hosts a tool may reach; results with signs
+  of hidden instructions get a warning first. `prohori mcp pins` lists the servers.
 
 Wiring it into Claude Code: `prohori guard hook-config` prints the settings to add; it writes
-nothing. Still to come in v1.4.0: a prompt-injection scanner for content the agent reads, a
-proxy for MCP tools, and network limits for agents.
+nothing, or `prohori agents fix` adds them for you (below).
+
+### The AI setup checkup
+
+`prohori agents check` lists the AI agents and AI apps on the PC (Claude Code, Claude Desktop,
+Cursor, Windsurf / Devin Desktop, VS Code with GitHub Copilot, Cline, Roo Code and Continue,
+Codex CLI, Gemini CLI, Aider, Ollama, LM Studio), what each may do without asking, which MCP
+servers they start, and what in that setup is risky: approval skipped, allow-lists that allow
+any command, MCP servers run from an unpinned package or a web address, keys written in plain
+text (never shown, only where and what kind), Claude Code without Prohori's hook, MCP servers
+outside the proxy, model servers open to the network, and agent files other users of the PC
+may change. It only reads; a file it cannot read is listed as not checked.
+
+`prohori agents fix ID` fixes one finding after showing the change and asking at your
+terminal: it adds Prohori's hooks to Claude Code, runs a file's MCP servers behind the proxy,
+pins an MCP package at an exact version, or makes Ollama listen on this PC only. Each fix is
+recorded before it is made, and `prohori agents fix --undo FIX` takes it back without
+overwriting anything you changed since. Only plain JSON settings files are changed.
+
+Still to come in v1.4.0: moving keys out of agent settings into Windows Credential Manager,
+guarding agents that have no hooks, and network limits for agents.
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
