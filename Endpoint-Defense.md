@@ -186,12 +186,14 @@ may change. It only reads; a file it cannot read is listed as not checked.
 
 `prohori agents fix ID` fixes one finding after showing the change and asking at your
 terminal: it adds Prohori's hooks to Claude Code, runs a file's MCP servers behind the proxy,
-pins an MCP package at an exact version, or makes Ollama listen on this PC only. Each fix is
-recorded before it is made, and `prohori agents fix --undo FIX` takes it back without
-overwriting anything you changed since. Only plain JSON settings files are changed.
+pins an MCP package at an exact version, makes Ollama listen on this PC only, or moves an MCP
+server's key out of the settings file into Windows Credential Manager. A moved key is replaced
+by a reference that Prohori's MCP proxy reads when it starts the server, and it is never
+written anywhere else. Each fix is recorded before it is made, and `prohori agents fix --undo
+FIX` takes it back without overwriting anything you changed since. Only plain JSON settings
+files are changed.
 
-Still to come in v1.4.0: moving keys out of agent settings into Windows Credential Manager,
-guarding agents that have no hooks, and network limits for agents.
+Still to come in v1.4.0: guarding agents that have no hooks, and network limits for agents.
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
