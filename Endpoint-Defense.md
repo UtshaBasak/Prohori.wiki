@@ -163,6 +163,11 @@ asks instead of letting the call through.
   is refused, with the reason. A hook that fails refuses the call. Those agents' hook files are
   protected like Claude Code's settings.
 - **Agents without hooks:** `prohori guard exec -- COMMAND` runs a command under the same checks.
+  The guarded shell `prohori-shell` stands in for the shell an agent or tool runs its commands
+  with (set it as the agent's shell, or as `COMSPEC` on Windows and `SHELL` elsewhere): each
+  `cmd /c`, `powershell -Command` or `bash -c` command is checked first and then runs in the
+  real shell unchanged. Refused commands do not run (exit code 4); with no one at a terminal to
+  answer, an ask is a refusal. `prohori guard shell` shows how to set it up.
 - **Content from outside:** after a web fetch, a search, a shell command or an MCP tool, a
   second hook reads the result for hidden instructions aimed at the agent (hidden page text,
   instruction phrases, invisible characters, encoded text) and warns the agent and you; it never
@@ -200,8 +205,8 @@ written anywhere else. Each fix is recorded before it is made, and `prohori agen
 FIX` takes it back without overwriting anything you changed since. Only plain JSON settings
 files are changed.
 
-Still to come in v1.4.0: `prohori guard shell`, guarding agents that have no hooks at all
-(tracking the processes an agent starts), and network limits for agents.
+Still to come in v1.4.0: guarding agents that have no hooks at all (tracking the processes an
+agent starts), and network limits for agents.
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
