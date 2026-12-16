@@ -156,6 +156,12 @@ asks instead of letting the call through.
   user's agent files from outside the agent's session, never following links or junctions, and
   alerts once (PRH-WIN-011) when the hook is removed from settings or hidden instructions
   appear. `prohori service status` shows the last look.
+- **Other agents' hooks:** Cursor, Gemini CLI, Codex CLI and Cline get the same checks through
+  their own pre-tool hooks; `prohori guard hook-config --agent cursor` (or `gemini`, `codex`,
+  `cline`) prints the settings to add. Gemini CLI, and Cursor for shell commands, can ask you;
+  where an agent cannot (Codex CLI, Cline, Cursor's file tools), what the guard would ask about
+  is refused, with the reason. A hook that fails refuses the call. Those agents' hook files are
+  protected like Claude Code's settings.
 - **Agents without hooks:** `prohori guard exec -- COMMAND` runs a command under the same checks.
 - **Content from outside:** after a web fetch, a search, a shell command or an MCP tool, a
   second hook reads the result for hidden instructions aimed at the agent (hidden page text,
@@ -180,7 +186,8 @@ Cursor, Windsurf / Devin Desktop, VS Code with GitHub Copilot, Cline, Roo Code a
 Codex CLI, Gemini CLI, Aider, Ollama, LM Studio), what each may do without asking, which MCP
 servers they start, and what in that setup is risky: approval skipped, allow-lists that allow
 any command, MCP servers run from an unpinned package or a web address, keys written in plain
-text (never shown, only where and what kind), Claude Code without Prohori's hook, MCP servers
+text (never shown, only where and what kind), Claude Code, Cursor, Gemini CLI, Codex CLI or
+Cline without Prohori's hook, MCP servers
 outside the proxy, model servers open to the network, and agent files other users of the PC
 may change. It only reads; a file it cannot read is listed as not checked.
 
@@ -193,7 +200,8 @@ written anywhere else. Each fix is recorded before it is made, and `prohori agen
 FIX` takes it back without overwriting anything you changed since. Only plain JSON settings
 files are changed.
 
-Still to come in v1.4.0: guarding agents that have no hooks, and network limits for agents.
+Still to come in v1.4.0: `prohori guard shell`, guarding agents that have no hooks at all
+(tracking the processes an agent starts), and network limits for agents.
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
