@@ -168,6 +168,15 @@ asks instead of letting the call through.
   `cmd /c`, `powershell -Command` or `bash -c` command is checked first and then runs in the
   real shell unchanged. Refused commands do not run (exit code 4); with no one at a terminal to
   answer, an ask is a refusal. `prohori guard shell` shows how to set it up.
+- **Agents' process trees:** the service recognises Claude Code, Codex CLI, Gemini CLI, Cursor
+  CLI, aider, opencode, Qwen Code and Amp when they start, and follows every program they start
+  (and those programs' children), hook or no hook. When one agent's processes delete 100 files
+  within a minute, PRH-WIN-013 is raised; a policy can freeze the agent's whole process tree in
+  one undoable action and put the deleted files back from a copy of the agent's working folder,
+  taken when the agent starts (only when the policy can restore, and only for folders up to
+  5,000 files and 256 MB). Your own programs, and your terminal inside an editor, are not
+  followed. Tested on the fake Windows machine; on a real PC, Sysmon must first be set to log
+  deletes in your folders (next part of the step).
 - **Content from outside:** after a web fetch, a search, a shell command or an MCP tool, a
   second hook reads the result for hidden instructions aimed at the agent (hidden page text,
   instruction phrases, invisible characters, encoded text) and warns the agent and you; it never
@@ -205,8 +214,9 @@ written anywhere else. Each fix is recorded before it is made, and `prohori agen
 FIX` takes it back without overwriting anything you changed since. Only plain JSON settings
 files are changed.
 
-Still to come in v1.4.0: guarding agents that have no hooks at all (tracking the processes an
-agent starts), and network limits for agents.
+Still to come in v1.4.0: file deletes in your folders logged by Sysmon for the process trees,
+with a live test on a Windows machine, and network limits and project-folder boundaries for
+agents.
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
