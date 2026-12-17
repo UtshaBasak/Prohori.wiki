@@ -188,8 +188,15 @@ asks instead of letting the call through.
   a command reaches a host outside the agent's allow-list (model services, package registries
   and code hosts, plus hosts in the administrators' policy); `allowlist` refuses, `open` only
   records. A host it cannot read (`curl https://$HOST/`) counts as unknown. Every host is
-  logged in the audit log; `prohori guard destinations` lists them per session. Firewall rules
-  for agents and their scripts' own connections come next.
+  logged in the audit log; `prohori guard destinations` lists them per session. Writing a
+  settings file that redirects traffic (`.npmrc`, `.curlrc`, `pip.ini`, `.gitconfig`,
+  `~/.ssh/config`) is judged the same way, and Gemini CLI's and Cline's web fetches are checked
+  like Claude Code's. Firewall rules for agents come later.
+- **The project folder:** a write or delete outside the agent's project folder (the folder the
+  agent names, or the one its session started in, widened to its git work tree) is asked
+  about; temporary folders, package caches and the agents' own folders are fine. The policy's
+  `guard.boundary` can turn it off, make it a refusal, or allow more folders. Agents without
+  hooks are watched through their process trees next.
 - **Content from outside:** after a web fetch, a search, a shell command or an MCP tool, a
   second hook reads the result for hidden instructions aimed at the agent (hidden page text,
   instruction phrases, invisible characters, encoded text) and warns the agent and you; it never
