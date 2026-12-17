@@ -50,6 +50,8 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-WIN-012 | high | An MCP server suspended by Prohori's proxy: its tools changed after they were pinned, or its descriptions carry hidden instructions (experimental, on `main`) |
 | PRH-WIN-013 | high | One AI agent's processes (the agent and every program it started) deleted 100 files within a minute (experimental, on `main`) |
 | PRH-WIN-014 | high | One AI agent's processes wrote or deleted a file in a key or credential folder (`.ssh`, `.aws`, ...) or a Startup folder (experimental, on `main`) |
+| PRH-WIN-015 | medium | One AI agent's processes deleted a file, or created a program or script, outside the agent's project folder (experimental, on `main`) |
+| PRH-WIN-016 | medium | One AI agent's processes looked up or connected to a host off the agent's network allow-list (experimental, on `main`) |
 | PRH-PROC-001 | high | PowerShell started with an encoded command (from 1.2) |
 | PRH-PROC-002 | high | Word, Excel, Outlook or a browser starting a shell or script host (from 1.2) |
 | PRH-PROC-003 | medium | A new Windows service (from 1.2) |

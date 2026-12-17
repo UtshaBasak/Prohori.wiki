@@ -196,7 +196,10 @@ asks instead of letting the call through.
   agent names, or the one its session started in, widened to its git work tree) is asked
   about; temporary folders, package caches and the agents' own folders are fine. The policy's
   `guard.boundary` can turn it off, make it a refusal, or allow more folders. Agents without
-  hooks are watched through their process trees next.
+  hooks are watched through their process trees: when an agent's processes reach a host off
+  the allow-list (PRH-WIN-016) or delete files, or drop a program or script, outside the
+  project (PRH-WIN-015), the service raises one alert per host or folder, and a policy can
+  freeze the agent's tree. Tested live: both alerts came 6.5 s after a fake agent started.
 - **Content from outside:** after a web fetch, a search, a shell command or an MCP tool, a
   second hook reads the result for hidden instructions aimed at the agent (hidden page text,
   instruction phrases, invisible characters, encoded text) and warns the agent and you; it never

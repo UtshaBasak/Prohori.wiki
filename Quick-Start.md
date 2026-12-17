@@ -64,7 +64,7 @@ uv run prohori detect samples/logs/auth.log                     # brute-force al
 uv run prohori detect samples/logs/access.log                   # probes and injection attempts
 uv run prohori detect samples/logs/app-security.jsonl --format json > alerts.jsonl
 uv run prohori detect my.log --rules my-rules/                  # add your own rules
-uv run prohori rules list                                       # the 14 built-in rules
+uv run prohori rules list                                       # the 66 built-in rules
 ```
 
 `prohori detect` parses the file and runs the built-in detection rules (plus any `--rules`). It
