@@ -175,8 +175,12 @@ asks instead of letting the call through.
   one undoable action and put the deleted files back from a copy of the agent's working folder,
   taken when the agent starts (only when the policy can restore, and only for folders up to
   5,000 files and 256 MB). Your own programs, and your terminal inside an editor, are not
-  followed. Tested on the fake Windows machine; on a real PC, Sysmon must first be set to log
-  deletes in your folders (next part of the step).
+  followed. A script an agent started that writes or deletes a file in a key folder (`.ssh`,
+  `.aws`, ...) or a Startup folder raises PRH-WIN-014. Prohori's Sysmon configuration logs file
+  deletes in your folders under `C:\Users` (not `AppData` or `node_modules`); run
+  `prohori service sysmon --install` again to apply it. Tested live on a Windows machine: a fake
+  agent's script deleting 300 files was frozen with its whole tree after 201, and all 201 came
+  back.
 - **Content from outside:** after a web fetch, a search, a shell command or an MCP tool, a
   second hook reads the result for hidden instructions aimed at the agent (hidden page text,
   instruction phrases, invisible characters, encoded text) and warns the agent and you; it never
@@ -214,9 +218,7 @@ written anywhere else. Each fix is recorded before it is made, and `prohori agen
 FIX` takes it back without overwriting anything you changed since. Only plain JSON settings
 files are changed.
 
-Still to come in v1.4.0: file deletes in your folders logged by Sysmon for the process trees,
-with a live test on a Windows machine, and network limits and project-folder boundaries for
-agents.
+Still to come in v1.4.0: network limits and project-folder boundaries for agents.
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
