@@ -191,7 +191,14 @@ asks instead of letting the call through.
   logged in the audit log; `prohori guard destinations` lists them per session. Writing a
   settings file that redirects traffic (`.npmrc`, `.curlrc`, `pip.ini`, `.gitconfig`,
   `~/.ssh/config`) is judged the same way, and Gemini CLI's and Cline's web fetches are checked
-  like Claude Code's. Firewall rules for agents come later.
+  like Claude Code's.
+- **Firewall rules for agents:** in the `allowlist` mode, while an agent with its own program
+  (`claude.exe`, `codex.exe`, ...) runs, the service adds outbound Windows Firewall block rules
+  for that program over every address except the allow-list's and loopback. The service
+  resolves the allowed names itself every 10 minutes; the rules go when the agent ends, when the
+  service stops, on uninstall and on `prohori respond release --all`. Agents run by `node` or
+  `python` get no rules, and programs the agent starts are not covered. Tested live: the rule
+  was in place 7.7 s after the agent started and gone 4.2 s after it ended.
 - **The project folder:** a write or delete outside the agent's project folder (the folder the
   agent names, or the one its session started in, widened to its git work tree) is asked
   about; temporary folders, package caches and the agents' own folders are fine. The policy's
