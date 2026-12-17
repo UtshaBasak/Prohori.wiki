@@ -181,6 +181,15 @@ asks instead of letting the call through.
   `prohori service sysmon --install` again to apply it. Tested live on a Windows machine: a fake
   agent's script deleting 300 files was frozen with its whole tree after 201, and all 201 came
   back.
+- **Network destinations:** the guard reads which hosts a command connects to (`curl`, `wget`,
+  `Invoke-WebRequest`, git remotes, `ssh`/`scp`, name lookups, package tools, interpreters), and
+  where its traffic really goes (proxies, jump hosts, settings such as `HTTPS_PROXY`,
+  `git config http.proxy`, `npm config set registry`). In the default `ask` mode it asks before
+  a command reaches a host outside the agent's allow-list (model services, package registries
+  and code hosts, plus hosts in the administrators' policy); `allowlist` refuses, `open` only
+  records. A host it cannot read (`curl https://$HOST/`) counts as unknown. Every host is
+  logged in the audit log; `prohori guard destinations` lists them per session. Firewall rules
+  for agents and their scripts' own connections come next.
 - **Content from outside:** after a web fetch, a search, a shell command or an MCP tool, a
   second hook reads the result for hidden instructions aimed at the agent (hidden page text,
   instruction phrases, invisible characters, encoded text) and warns the agent and you; it never
@@ -191,8 +200,9 @@ asks instead of letting the call through.
   server changes or adds a tool later, or its first descriptions carry hidden instructions, the
   server is suspended (its tools hidden, its calls refused) and PRH-WIN-012 is raised until you
   approve with `prohori mcp approve NAME` at your terminal. Optional allow-lists in the
-  administrators' policy limit which folders and web hosts a tool may reach; results with signs
-  of hidden instructions get a warning first. `prohori mcp pins` lists the servers.
+  administrators' policy limit which folders and web hosts a tool may reach; calls whose
+  arguments carry a password or key are refused; results with signs of hidden instructions get
+  a warning first. `prohori mcp pins` lists the servers.
 
 Wiring it into Claude Code: `prohori guard hook-config` prints the settings to add; it writes
 nothing, or `prohori agents fix` adds them for you (below).
