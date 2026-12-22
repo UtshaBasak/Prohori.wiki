@@ -151,6 +151,10 @@ asks instead of letting the call through.
   keeps this log on your PC with secrets blanked out; no service is needed. In Claude Code a hook
   after each call notes whether it ran, so a change you declined is not counted (print
   `prohori guard hook-config` again to get it).
+- **Keep or show a session:** `prohori agents session ID -f html -o session.html` (or `-f pdf`)
+  writes the whole story to one file. Recognised passwords and keys are replaced; file names,
+  commands and host names are not, so read it before you share it. `--summary` adds a paragraph by
+  a language model on your own PC (Ollama); a session is never sent to another machine.
 - **Undo a whole session:** `prohori agents rollback ID` puts back the files, registry keys,
   environment variables, git state and staged deletes one session changed. It shows everything
   first and asks at your terminal. Anything you or another program changed in between or since is
