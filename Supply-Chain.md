@@ -13,6 +13,8 @@ Check packages, lockfiles, AI model files and browser extensions before they cau
 - **Model files:** `prohori model scan model.pt` says what loading a pickle, joblib, PyTorch, skops, Keras or
   safetensors file would run, without loading it.
 - **Browser extensions:** `prohori extensions check` says in plain words what each extension in Chrome, Edge, Brave
-  and Firefox could do, and which ask for more than at the last look.
+  and Firefox could do, and which ask for more than at the last look. `prohori extensions block ID` switches one
+  off in Chrome, Edge or Brave (through the Prohori service, with an administrator prompt) and `unblock` takes it
+  back. Firefox is left out: its policy deletes the extension's data. Not released yet.
 
 "Nothing found" never means "safe": it means that nothing was found.
