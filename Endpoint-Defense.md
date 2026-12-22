@@ -151,6 +151,12 @@ asks instead of letting the call through.
   keeps this log on your PC with secrets blanked out; no service is needed. In Claude Code a hook
   after each call notes whether it ran, so a change you declined is not counted (print
   `prohori guard hook-config` again to get it).
+- **Undo a whole session:** `prohori agents rollback ID` puts back the files, registry keys,
+  environment variables, git state and staged deletes one session changed. It shows everything
+  first and asks at your terminal. Anything you or another program changed in between or since is
+  left alone and listed, and so is what cannot be undone, such as a push. The rollback itself can
+  be undone, and agents may not run it. It works best with Claude Code; for other agents, files
+  changed by shell commands are left as they are.
 - **Passwords and keys stay in:** a command that would send one of 25 kinds of secret out is
   refused; reading secret files or writing keys into code is asked about. Audit records keep the
   command with every secret blanked out.
