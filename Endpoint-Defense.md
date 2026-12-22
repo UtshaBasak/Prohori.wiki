@@ -161,6 +161,13 @@ asks instead of letting the call through.
   left alone and listed, and so is what cannot be undone, such as a push. The rollback itself can
   be undone, and agents may not run it. It works best with Claude Code; for other agents, files
   changed by shell commands are left as they are.
+- **Measured, misses included:** a benchmark of synthetic attacks and ordinary work shows how much the
+  guard stops, what it misses and why, and how often it asks for nothing
+  ([results](https://github.com/UtshaBasak/Prohori/blob/main/docs/AGENT_BENCHMARK.md)).
+- **Try your own set-up:** `prohori drill agents` describes harmless versions of agent attacks to the hook
+  in your Claude Code settings and shows what it answers. Nothing described is carried out.
+- **Packages an agent installs** are checked first: look-alike names are asked about, packages known to be
+  malicious are refused ([[Supply Chain]]).
 - **Passwords and keys stay in:** a command that would send one of 25 kinds of secret out is
   refused; reading secret files or writing keys into code is asked about. Audit records keep the
   command with every secret blanked out.

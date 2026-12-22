@@ -30,6 +30,7 @@
 - [[Orchestration]]
 - [[LLM Analyst]]
 - [[Endpoint Defense]]
+- [[Supply Chain]]
 - [[Security Model]]
 - [[FAQ]]
 - [[Glossary]]
