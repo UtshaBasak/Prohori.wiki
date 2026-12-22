@@ -145,6 +145,12 @@ asks instead of letting the call through.
   variables and git state it touches are copied. `prohori guard rollback ID` puts them back
   without overwriting later edits, and the service's audit log records each change with its
   hashes.
+- **What did my agent do?** `prohori agents sessions` lists the sessions the guard saw, and
+  `prohori agents session ID` tells one as a story: files changed, commands run, what was refused,
+  asked about or staged, hosts named, and the command that puts each change back. The guard's hook
+  keeps this log on your PC with secrets blanked out; no service is needed. In Claude Code a hook
+  after each call notes whether it ran, so a change you declined is not counted (print
+  `prohori guard hook-config` again to get it).
 - **Passwords and keys stay in:** a command that would send one of 25 kinds of secret out is
   refused; reading secret files or writing keys into code is asked about. Audit records keep the
   command with every secret blanked out.
