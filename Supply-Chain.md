@@ -15,6 +15,7 @@ Check packages, lockfiles, AI model files and browser extensions before they cau
 - **Browser extensions:** `prohori extensions check` says in plain words what each extension in Chrome, Edge, Brave
   and Firefox could do, and which ask for more than at the last look. `prohori extensions block ID` switches one
   off in Chrome, Edge or Brave (through the Prohori service, with an administrator prompt) and `unblock` takes it
-  back. Firefox is left out: its policy deletes the extension's data. Not released yet.
+  back. Firefox is left out: its policy deletes the extension's data. The Prohori service also looks at your
+  extensions every hour and alerts when one can do clearly more than before (PRH-WIN-017). Not released yet.
 
 "Nothing found" never means "safe": it means that nothing was found.
