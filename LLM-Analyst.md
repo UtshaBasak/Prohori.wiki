@@ -4,7 +4,8 @@
 matters, evidence, next steps and caveats. The full page is
 [`docs/LLM_ANALYST.md`](https://github.com/UtshaBasak/Prohori/blob/main/docs/LLM_ANALYST.md).
 
-> Not released yet: run it from a clone (`uv sync --extra llm`).
+> Install: `pip install "prohori[llm]"` for Gemini; Ollama and OpenAI-compatible servers need no
+> extra (since v1.3.0). From a clone: `uv sync --extra llm`.
 
 - **Off by default.** With `PROHORI_LLM_PROVIDER=none` (the default), nothing is sent and the
   command says so.
@@ -15,6 +16,8 @@ matters, evidence, next steps and caveats. The full page is
   sent, nothing is sent.
 - **Fully local if you want.** `PROHORI_LLM_PROVIDER=ollama` with a model you pulled
   (`PROHORI_LLM_MODEL=llama3.2`) runs the analyst on your own machine, and nothing leaves it.
+  The exception is Ollama's cloud models (names ending in `-cloud` or `:cloud`): Ollama runs those
+  on its own servers.
   `openai-compatible` works with any server that has the OpenAI chat-completions interface
   (`PROHORI_LLM_BASE_URL`, optional `PROHORI_LLM_API_KEY`). Another machine needs https, or
   `PROHORI_LLM_ALLOW_REMOTE=true`.
@@ -25,6 +28,9 @@ matters, evidence, next steps and caveats. The full page is
   shows the best-matching sources.
 - **Injection-resistant.** Text from logs is fenced as data, and an answer that cites an address,
   account, id, technique or link that is not in the incident or the sources is rejected.
+- **AI agent sessions** (on `main`, not released yet). `prohori agents session ID --summary` adds a
+  paragraph about what an AI agent did ([[Endpoint Defense]]). Only a model on your own PC is ever
+  asked; with any other setting no request is made.
 - **Never stuck.** If the model cannot answer (no key, daily budget or rate limit reached,
   timeout, blocked answer), you get a local summary and a note saying why.
 

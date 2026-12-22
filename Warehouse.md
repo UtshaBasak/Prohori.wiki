@@ -5,7 +5,7 @@ pipeline's stored rows into tested tables. The same models run on the lite-mode 
 on the Docker stack's PostgreSQL. The full page is
 [`docs/WAREHOUSE.md`](https://github.com/UtshaBasak/Prohori/blob/main/docs/WAREHOUSE.md).
 
-> Not released yet: run it from a clone. dbt is a development dependency group, not part of the
+> Run it from a clone. dbt is a development dependency group, not part of the
 > package.
 
 ```bash

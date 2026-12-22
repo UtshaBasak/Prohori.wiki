@@ -6,7 +6,7 @@ http://127.0.0.1:13000 and sign in as `admin` with the password `prohori pipelin
 into `pipeline/.env` (since 1.1; printed once on a terminal). No other setup is needed. The full page is
 [`docs/DASHBOARD.md`](https://github.com/UtshaBasak/Prohori/blob/main/docs/DASHBOARD.md).
 
-> Not released yet: run it from a clone.
+> Not part of the pip package: run it from a clone.
 
 ![Overview dashboard](https://raw.githubusercontent.com/UtshaBasak/Prohori/main/docs/images/dashboard-overview.png)
 
