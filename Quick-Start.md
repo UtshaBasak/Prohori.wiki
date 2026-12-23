@@ -1,6 +1,6 @@
 # Quick Start
 
-> Prohori 1.1.0 is stable (`pip install prohori`). This page covers the batch flow, from a log file to incidents and
+> Prohori is stable (`pip install prohori`). This page covers the batch flow, from a log file to incidents and
 > reports; machine learning, the streaming pipeline and the LLM analyst have their own pages.
 
 ## Set up
@@ -21,6 +21,16 @@ The demo simulates an account takeover, an SSH brute force and a web scan, inves
 offline and writes an HTML report per incident to `prohori-demo/`. It needs no configuration and
 sends nothing over the network. The table shows how many alerts and incidents each attack
 produced and whether every rule that should catch it fired.
+
+## Check your Windows PC
+
+```powershell
+prohori checkup              # which Windows protections are off
+prohori check-pc             # has my PC been hacked? A look back over what Windows recorded
+prohori help-me              # I think I've been hacked: what to do now, and whom to call
+```
+
+`check-pc` and `help-me` also answer in Bangla (`-l bn`). See [[Endpoint Defense]].
 
 ## Triage a log
 
@@ -64,7 +74,7 @@ uv run prohori detect samples/logs/auth.log                     # brute-force al
 uv run prohori detect samples/logs/access.log                   # probes and injection attempts
 uv run prohori detect samples/logs/app-security.jsonl --format json > alerts.jsonl
 uv run prohori detect my.log --rules my-rules/                  # add your own rules
-uv run prohori rules list                                       # the 66 built-in rules
+uv run prohori rules list                                       # the 68 built-in rules
 ```
 
 `prohori detect` parses the file and runs the built-in detection rules (plus any `--rules`). It

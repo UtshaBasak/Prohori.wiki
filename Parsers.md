@@ -15,7 +15,7 @@ Parsers turn raw log lines into [[Event Schema]] events. The full reference is
 | `sysmon` | Sysmon (from 1.2) | The same layouts as `windows_security`, which reads Sysmon events too: process creation, network connections, image loads, remote threads, process access, files, registry, DNS |
 | `journald` | The systemd journal (from 1.2) | `journalctl -o json`; sshd, sudo and PAM messages read exactly as in `auth.log`, so they give the same alerts |
 | `azure_activity` | Azure Activity Logs (from the next release) | Storage or Event Hubs exports (`{"records": [...]}`) and Log Analytics `AzureActivity` rows: operation, result, caller, address, subscription |
-| `entra_id` | Microsoft Entra ID (from the next release) | Sign-in, audit and risk-detection records from diagnostic-settings exports or Log Analytics; sign-ins count as sign-ins for the built-in rules |
+| `entra_id` | Microsoft Entra ID (since v1.3.0) | Sign-in, audit and risk-detection records from diagnostic-settings exports or Log Analytics; sign-ins count as sign-ins for the built-in rules |
 | `auditd` | Linux audit log (from the next release) | `audit.log` records, one event per record with its system call's context; EXECVE arguments decoded |
 | `gcp_audit` | Google Cloud audit logs (from the next release) | Cloud Audit Logs entries from Cloud Storage, Pub/Sub or `gcloud logging read --format=json`: service, method, caller, address, project |
 | `cloudtrail` | AWS CloudTrail (from 1.2) | Trail files as CloudTrail writes them to S3 (`{"Records": [...]}`, gzip), Event history from `aws cloudtrail lookup-events`, CloudWatch Logs or EventBridge. Caller, address, user agent, service and call (`aws.iam.create_access_key`), error code (every denial as `access_denied`), region and account |

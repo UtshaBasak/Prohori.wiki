@@ -7,7 +7,12 @@ No. It is a compact, laptop-sized toolkit for learning, small deployments and of
 No. Everything works offline. Enrichment and the LLM analyst use optional free tiers.
 
 **Will it block attackers automatically?**
-No. Prohori only recommends actions; a human decides.
+On logs, no: Prohori recommends actions and a human decides. On your own Windows PC the Prohori service can act, but
+only under a policy you write or after your yes, and every containment action can be taken back. See [[Endpoint Defense]].
+
+**I think I've been hacked. Can Prohori help?**
+Yes. `prohori help-me` says what to do, in order and in plain words, in English or Bangla, and whom to call. It is
+general advice from public guidance; if you are in doubt, ask a professional or somebody you trust.
 
 **Does the simulator attack anything?**
 No. It writes log lines to files and never touches a network. All addresses come from

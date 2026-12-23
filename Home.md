@@ -13,6 +13,9 @@ written in Python that runs on a single laptop using free tools only.
 > streaming pipeline ([[Pipeline]]), warehouse models ([[Warehouse]]), dashboards
 > ([[Dashboard]]), scheduled jobs ([[Orchestration]]) and an opt-in LLM analyst
 > ([[LLM Analyst]]).
+> On a Windows PC it also checks your protections, guards what AI coding agents do, looks back for signs of
+> an attack (`prohori check-pc`) and helps when you think you were hacked (`prohori help-me`):
+> [[Endpoint Defense]].
 > See [[Quick Start]] and [[Roadmap]].
 
 ## What Prohori does
@@ -24,9 +27,11 @@ written in Python that runs on a single laptop using free tools only.
 5. **Reports** each incident as a shareable Markdown, HTML or JSON document.
 6. **Streams and stores** events through a message queue and a warehouse for dashboards.
 7. **Explains** incidents in plain language through an optional, safety-constrained LLM assistant.
+8. **Defends** a Windows PC: a background service, a security checkup, a guard for AI coding agents, checks of links,
+   downloads, extensions and packages, and a guided plan for "I think I've been hacked".
 
-Prohori only **recommends** actions. It never blocks addresses, disables accounts or touches
-remote systems.
+On logs, Prohori only **recommends** actions, and it never touches remote systems. On your own Windows PC it acts
+only when your policy says so or after your yes, and every containment action can be taken back.
 
 ## Start here
 
@@ -34,6 +39,9 @@ remote systems.
 |-------------------|------|
 | Install Prohori | [[Installation]] |
 | Try it out | [[Quick Start]] |
+| Get help because you think you were hacked | [[Endpoint Defense]]: `prohori help-me` |
+| Protect a Windows PC or guard AI coding agents | [[Endpoint Defense]] |
+| Check packages, AI models, links and extensions | [[Supply Chain]] |
 | Understand the design | [[Architecture]] |
 | Write rules against log fields | [[Event Schema]] |
 | Parse your logs | [[Parsers]] |
