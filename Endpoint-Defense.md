@@ -124,6 +124,13 @@ why. It never acts.
   restore point first) are in
   [docs/ENDPOINT.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#installing-it-on-your-pc).
 
+## Has my PC been hacked? (not released yet)
+
+`prohori check-pc` looks back over what Windows itself recorded in the last 30 days, without anything installed
+beforehand: sign-ins, new services, emptied logs and what Microsoft Defender found. It answers in plain words (signs of
+an attack, worth a look, or nothing suspicious), says what to do, and says how far back it could see. It only reads.
+"Nothing suspicious" does not prove that a PC is clean.
+
 ## The AI-agent guard (on `main`, not released yet)
 
 An AI coding agent such as Claude Code runs commands and edits files for you. The guard is a
@@ -267,8 +274,6 @@ by a reference that Prohori's MCP proxy reads when it starts the server, and it 
 written anywhere else. Each fix is recorded before it is made, and `prohori agents fix --undo
 FIX` takes it back without overwriting anything you changed since. Only plain JSON settings
 files are changed.
-
-Still to come in v1.4.0: network limits and project-folder boundaries for agents.
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in
