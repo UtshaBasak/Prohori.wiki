@@ -134,6 +134,25 @@ what Microsoft Defender was told to ignore.
 It answers in English or Bangla (`-l bn`), and `--bundle` saves a file for somebody who helps you.
 "Nothing suspicious" does not prove that a PC is clean.
 
+## I think I've been hacked (not released yet)
+
+`prohori help-me` asks what happened, then says what to do, in order and in plain words, and whom to call.
+
+```powershell
+prohori help-me                            # asks what happened
+prohori help-me scam -l bn                 # a scam call, in Bangla
+prohori help-me ransomware -o plan.html    # also as a page to print
+```
+
+- Situations: `scam`, `ransomware`, `account`, `program`, `lost` and `unsure`.
+- The plan needs no internet. Every step names the public guidance it comes from (CISA, NCSC, No More Ransom, Microsoft and
+  others), with telephone numbers for Bangladesh.
+- After your yes it also looks at the PC, and `--bundle` saves a file for your bank or the police.
+- With the Prohori service running it offers to cut the PC off the network for one hour, to freeze a remote-access program, or
+  to quarantine a program you do not know. Each needs your yes and Windows' administrator prompt, and can be taken back
+  with `prohori respond undo ID`.
+- This is general advice. If you are in doubt, ask a professional or somebody you trust.
+
 ## The AI-agent guard (since v1.4.0)
 
 An AI coding agent such as Claude Code runs commands and edits files for you. The guard is a
