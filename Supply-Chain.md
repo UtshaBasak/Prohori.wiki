@@ -2,7 +2,7 @@
 
 Check packages, lockfiles, AI model files and browser extensions before they cause harm.
 
-> Not released yet: planned for v1.5.0.
+> Since v1.5.0.
 
 - **Is this package what it seems?** `prohori pkg check requets` finds names one letter from a popular
   PyPI or npm package, and look-alike characters. Offline; with `--online` it asks the registry whether the
@@ -16,13 +16,13 @@ Check packages, lockfiles, AI model files and browser extensions before they cau
   and Firefox could do, and which ask for more than at the last look. `prohori extensions block ID` switches one
   off in Chrome, Edge or Brave (through the Prohori service, with an administrator prompt) and `unblock` takes it
   back. Firefox is left out: its policy deletes the extension's data. The Prohori service also looks at your
-  extensions every hour and alerts when one can do clearly more than before (PRH-WIN-017). Not released yet.
+  extensions every hour and alerts when one can do clearly more than before (PRH-WIN-017).
 
 - **Links and messages:** `prohori url check URL` says which site a link really goes to, and `prohori url message
   FILE` looks at a saved e-mail's sender, links and attachments. Both work offline and open nothing. By its address
-  alone only a small part of phishing sites is noticed. Not released yet.
+  alone only a small part of phishing sites is noticed.
 - **Downloaded programs:** the Prohori service alerts on the first run of a downloaded program without a trusted
   signature (PRH-WIN-018); a playbook in your policy can hold it until you let it run. `prohori downloads check FILE`
-  says where a file came from. Not released yet.
+  says where a file came from.
 
 "Nothing found" never means "safe": it means that nothing was found.

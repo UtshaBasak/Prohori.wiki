@@ -4,10 +4,10 @@ Prohori is growing into a real-time defender for your own Windows PC: it will wa
 files, the network and devices, and contain a threat early enough to keep its blast radius
 small. It adds to Windows Security; Microsoft Defender stays on.
 
-> **Status:** v1.4.0 released. The background service (since v1.3.0) watches live
+> **Status:** v1.5.0 released. The background service (since v1.3.0) watches live
 > Windows events in observe mode, keeps a tamper-evident audit log and runs the security checkup
 > daily; it acts only when your policy says so, and every action has an undo. The guard for AI
-> coding agents and MCP tools came with v1.4.0 (below). The rest of the defenses follow in v1.5.0 to v1.8.0.
+> coding agents and MCP tools came with v1.4.0 (below). The rest of the defenses follow in v1.6.0 to v1.8.0.
 
 ## Safety first
 
@@ -120,11 +120,11 @@ why. It never acts.
   answer, read as SYSTEM, so every check has one even from an ordinary prompt (`--local` reads
   from your prompt instead).
 - **Installing it:** the service build, `prohori-service-windows-x64.zip`, is attached to the
-  [v1.4.0 release](https://github.com/UtshaBasak/Prohori/releases/tag/v1.4.0); the steps (a
+  [v1.5.0 release](https://github.com/UtshaBasak/Prohori/releases/tag/v1.5.0); the steps (a
   restore point first) are in
   [docs/ENDPOINT.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#installing-it-on-your-pc).
 
-## Has my PC been hacked? (not released yet)
+## Has my PC been hacked? (since v1.5.0)
 
 `prohori check-pc` looks back over what Windows itself recorded in the last 30 days, without anything installed
 beforehand: sign-ins, new services, emptied logs and what Microsoft Defender found. It answers in plain words (signs of
@@ -134,7 +134,7 @@ what Microsoft Defender was told to ignore.
 It answers in English or Bangla (`-l bn`), and `--bundle` saves a file for somebody who helps you.
 "Nothing suspicious" does not prove that a PC is clean.
 
-## I think I've been hacked (not released yet)
+## I think I've been hacked (since v1.5.0)
 
 `prohori help-me` asks what happened, then says what to do, in order and in plain words, and whom to call.
 
