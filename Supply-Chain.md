@@ -18,4 +18,8 @@ Check packages, lockfiles, AI model files and browser extensions before they cau
   back. Firefox is left out: its policy deletes the extension's data. The Prohori service also looks at your
   extensions every hour and alerts when one can do clearly more than before (PRH-WIN-017). Not released yet.
 
+- **Links and messages:** `prohori url check URL` says which site a link really goes to, and `prohori url message
+  FILE` looks at a saved e-mail's sender, links and attachments. Both work offline and open nothing. By its address
+  alone only a small part of phishing sites is noticed. Not released yet.
+
 "Nothing found" never means "safe": it means that nothing was found.
