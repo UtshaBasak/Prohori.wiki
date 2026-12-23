@@ -4,10 +4,10 @@ Prohori is growing into a real-time defender for your own Windows PC: it will wa
 files, the network and devices, and contain a threat early enough to keep its blast radius
 small. It adds to Windows Security; Microsoft Defender stays on.
 
-> **Status:** v1.3.0 released, the first endpoint release. The background service watches live
+> **Status:** v1.4.0 released. The background service (since v1.3.0) watches live
 > Windows events in observe mode, keeps a tamper-evident audit log and runs the security checkup
 > daily; it acts only when your policy says so, and every action has an undo. The guard for AI
-> coding agents and MCP tools comes in v1.4.0; most of it is already on `main` (below). The rest of the defenses follow in v1.5.0 to v1.8.0.
+> coding agents and MCP tools came with v1.4.0 (below). The rest of the defenses follow in v1.5.0 to v1.8.0.
 
 ## Safety first
 
@@ -120,7 +120,7 @@ why. It never acts.
   answer, read as SYSTEM, so every check has one even from an ordinary prompt (`--local` reads
   from your prompt instead).
 - **Installing it:** the service build, `prohori-service-windows-x64.zip`, is attached to the
-  [v1.3.0 release](https://github.com/UtshaBasak/Prohori/releases/tag/v1.3.0); the steps (a
+  [v1.4.0 release](https://github.com/UtshaBasak/Prohori/releases/tag/v1.4.0); the steps (a
   restore point first) are in
   [docs/ENDPOINT.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#installing-it-on-your-pc).
 
@@ -134,7 +134,7 @@ what Microsoft Defender was told to ignore.
 It answers in English or Bangla (`-l bn`), and `--bundle` saves a file for somebody who helps you.
 "Nothing suspicious" does not prove that a PC is clean.
 
-## The AI-agent guard (on `main`, not released yet)
+## The AI-agent guard (since v1.4.0)
 
 An AI coding agent such as Claude Code runs commands and edits files for you. The guard is a
 Claude Code hook that looks at each tool call before it runs. It never answers "allow" on its

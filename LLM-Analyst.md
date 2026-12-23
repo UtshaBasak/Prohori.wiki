@@ -28,7 +28,7 @@ matters, evidence, next steps and caveats. The full page is
   shows the best-matching sources.
 - **Injection-resistant.** Text from logs is fenced as data, and an answer that cites an address,
   account, id, technique or link that is not in the incident or the sources is rejected.
-- **AI agent sessions** (on `main`, not released yet). `prohori agents session ID --summary` adds a
+- **AI agent sessions** (since v1.4.0). `prohori agents session ID --summary` adds a
   paragraph about what an AI agent did ([[Endpoint Defense]]). Only a model on your own PC is ever
   asked; with any other setting no request is made.
 - **Never stuck.** If the model cannot answer (no key, daily budget or rate limit reached,

@@ -46,12 +46,12 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-WIN-008 | high | A high-risk Windows protection switched off, found by the service's daily checkup (experimental, from 1.3) |
 | PRH-WIN-009 | medium | A Windows protection weakened, found by the daily checkup (experimental, from 1.3) |
 | PRH-WIN-010 | high | Prohori's own audit log no longer verifies (experimental, from 1.3) |
-| PRH-WIN-011 | high | An AI agent's instruction or settings file tampered with: Prohori's hook removed, settings broken, or hidden instructions (experimental, on `main`) |
-| PRH-WIN-012 | high | An MCP server suspended by Prohori's proxy: its tools changed after they were pinned, or its descriptions carry hidden instructions (experimental, on `main`) |
-| PRH-WIN-013 | high | One AI agent's processes (the agent and every program it started) deleted 100 files within a minute (experimental, on `main`) |
-| PRH-WIN-014 | high | One AI agent's processes wrote or deleted a file in a key or credential folder (`.ssh`, `.aws`, ...) or a Startup folder (experimental, on `main`) |
-| PRH-WIN-015 | medium | One AI agent's processes deleted a file, or created a program or script, outside the agent's project folder (experimental, on `main`) |
-| PRH-WIN-016 | medium | One AI agent's processes looked up or connected to a host off the agent's network allow-list (experimental, on `main`) |
+| PRH-WIN-011 | high | An AI agent's instruction or settings file tampered with: Prohori's hook removed, settings broken, or hidden instructions (experimental, from 1.4) |
+| PRH-WIN-012 | high | An MCP server suspended by Prohori's proxy: its tools changed after they were pinned, or its descriptions carry hidden instructions (experimental, from 1.4) |
+| PRH-WIN-013 | high | One AI agent's processes (the agent and every program it started) deleted 100 files within a minute (experimental, from 1.4) |
+| PRH-WIN-014 | high | One AI agent's processes wrote or deleted a file in a key or credential folder (`.ssh`, `.aws`, ...) or a Startup folder (experimental, from 1.4) |
+| PRH-WIN-015 | medium | One AI agent's processes deleted a file, or created a program or script, outside the agent's project folder (experimental, from 1.4) |
+| PRH-WIN-016 | medium | One AI agent's processes looked up or connected to a host off the agent's network allow-list (experimental, from 1.4) |
 | PRH-WIN-017 | medium | A browser extension can do clearly more than before, comes from elsewhere, or is new and could do much harm (experimental, not released yet) |
 | PRH-WIN-018 | medium | A program marked as downloaded, without a signature Windows trusts, was started for the first time (experimental, not released yet) |
 | PRH-PROC-001 | high | PowerShell started with an encoded command (from 1.2) |
