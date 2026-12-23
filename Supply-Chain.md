@@ -21,5 +21,8 @@ Check packages, lockfiles, AI model files and browser extensions before they cau
 - **Links and messages:** `prohori url check URL` says which site a link really goes to, and `prohori url message
   FILE` looks at a saved e-mail's sender, links and attachments. Both work offline and open nothing. By its address
   alone only a small part of phishing sites is noticed. Not released yet.
+- **Downloaded programs:** the Prohori service alerts on the first run of a downloaded program without a trusted
+  signature (PRH-WIN-018); a playbook in your policy can hold it until you let it run. `prohori downloads check FILE`
+  says where a file came from. Not released yet.
 
 "Nothing found" never means "safe": it means that nothing was found.
