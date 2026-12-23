@@ -129,6 +129,8 @@ why. It never acts.
 `prohori check-pc` looks back over what Windows itself recorded in the last 30 days, without anything installed
 beforehand: sign-ins, new services, emptied logs and what Microsoft Defender found. It answers in plain words (signs of
 an attack, worth a look, or nothing suspicious), says what to do, and says how far back it could see. It only reads.
+It also looks at the places where attackers hide: programs that start by themselves, Remote Desktop, the hosts file and
+what Microsoft Defender was told to ignore.
 "Nothing suspicious" does not prove that a PC is clean.
 
 ## The AI-agent guard (on `main`, not released yet)
