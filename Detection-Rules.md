@@ -58,6 +58,17 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-PROC-002 | high | Word, Excel, Outlook or a browser starting a shell or script host (from 1.2) |
 | PRH-PROC-003 | medium | A new Windows service (from 1.2) |
 | PRH-PROC-004 | critical | lsass memory read by an unusual process, or the SAM hive saved (from 1.2) |
+| PRH-EXEC-001 | high | A document reader, mail or chat program started a script (experimental, from 1.6, not released yet) |
+| PRH-EXEC-002 | high | A Windows tool was used to download a file (experimental, from 1.6, not released yet) |
+| PRH-EXEC-003 | high | A Windows tool ran code from the internet or from its command line (experimental, from 1.6, not released yet) |
+| PRH-EXEC-004 | high | A server program or Windows management started a shell (experimental, from 1.6, not released yet) |
+| PRH-EXEC-005 | medium | A command line saved a program from the internet in a temporary folder (experimental, from 1.6, not released yet) |
+| PRH-EXEC-006 | high | PowerShell started hidden with an encoded command, or to run code from the internet (experimental, from 1.6, not released yet) |
+| PRH-EXEC-007 | high | PowerShell command line written to hide what it does (experimental, from 1.6, not released yet) |
+| PRH-EXEC-008 | high | A PowerShell script ran code straight from the internet (experimental, from 1.6, not released yet) |
+| PRH-EXEC-009 | medium | A PowerShell script was written to hide what it does (experimental, from 1.6, not released yet) |
+| PRH-EXEC-010 | high | A PowerShell script loaded a program into memory (experimental, from 1.6, not released yet) |
+| PRH-EXEC-011 | high | A PowerShell script tampered with Windows' protection (experimental, from 1.6, not released yet) |
 | PRH-AWS-001 | high | 5+ failed AWS console sign-ins from one address in 10 minutes (experimental, from 1.2) |
 | PRH-AWS-002 | critical | 3+ failed AWS console sign-ins, then a successful one from the same address, within 30 minutes (experimental, from 1.2) |
 | PRH-AWS-003 | high | The AWS root user signed in or used an access key (experimental, from 1.2) |

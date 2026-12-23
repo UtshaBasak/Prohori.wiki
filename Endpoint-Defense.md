@@ -124,6 +124,26 @@ why. It never acts.
   restore point first) are in
   [docs/ENDPOINT.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#installing-it-on-your-pc).
 
+## Suspicious programs and scripts (from v1.6.0, not released yet)
+
+Eleven rules (PRH-EXEC-001 to PRH-EXEC-011, [[Detection Rules]]) look at how programs are started and at what PowerShell
+scripts do: scripts opened from a document or chat, Windows tools that run code from the internet, hidden or disguised
+PowerShell, tampering with Defender. By default Prohori only alerts. With this playbook it freezes the program until you
+decide:
+
+```yaml
+mode: enforce
+playbooks:
+  - id: suspend-and-ask
+    when: {rule: 'PRH-EXEC-*', severity: '>=high'}
+    do: [suspend_process]
+    mode: enforce
+```
+
+`prohori respond list` shows what is frozen, `prohori respond undo ID` lets it run on. Watch the alerts for some days first:
+developer tools can raise them, and an `allow` entry can name the program that starts them. A program that needs less than
+about a second is over before the hold.
+
 ## Has my PC been hacked? (since v1.5.0)
 
 `prohori check-pc` looks back over what Windows itself recorded in the last 30 days, without anything installed
