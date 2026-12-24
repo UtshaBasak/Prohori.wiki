@@ -151,7 +151,7 @@ why. It never acts.
 
 ## Coming in v1.10.0: more of what Windows writes down
 
-- **[Five more alerts](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#live-events):** Microsoft Defender found malware, Remote Desktop was switched on, a new account was made, a program for remote access starts for the
+- **[Five more alerts](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#live-windows-events):** Microsoft Defender found malware, Remote Desktop was switched on, a new account was made, a program for remote access starts for the
   first time, and a command that a false "I am not a robot" page had you put into the Run window.
 - **PowerShell 7** is watched like Windows PowerShell.
 - **[Has my PC been hacked?](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#has-my-pc-been-hacked)** also looks through the logs of PowerShell, the Task Scheduler, WMI and Remote Desktop.
