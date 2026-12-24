@@ -73,9 +73,6 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-EXEC-009 | medium | A PowerShell script was written to hide what it does (experimental, from 1.6) |
 | PRH-EXEC-010 | high | A PowerShell script loaded a program into memory (experimental, from 1.6) |
 | PRH-EXEC-011 | high | A PowerShell script tampered with Windows' protection (experimental, from 1.6) |
-| PRH-IDS-001 | high | Suricata alert, severity 1 (from 1.2) |
-| PRH-IDS-002 | medium | Suricata alert, severity 2 (from 1.2) |
-| PRH-IDS-003 | low | Suricata alert, severity 3 or above (from 1.2) |
 | PRH-PRIV-001 | high | A user's program started another one as SYSTEM (experimental, from 1.6) |
 | PRH-PRIV-002 | high | Windows' administrator prompt was bypassed or prepared to be (experimental, from 1.6) |
 | PRH-INJ-001 | high | A program ran its code inside another program (experimental, from 1.6) |
