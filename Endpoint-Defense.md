@@ -26,8 +26,8 @@ small. It adds to Windows Security; Microsoft Defender stays on.
 version: 1
 mode: observe                 # global ceiling: observe | ask | enforce
 playbooks:
-  - id: credential-theft
-    when: {rule: 'PRH-PROC-*', severity: '>=high'}
+  - id: ransomware
+    when: {rule: 'PRH-RANSOM-*', severity: '>=high'}
     do: [suspend_process, block_process_network]
     mode: ask
     ttl: 30m
@@ -37,6 +37,16 @@ playbooks:
 uv run prohori policy validate samples/policy.yml
 uv run prohori policy explain samples/alerts/endpoint-alerts.jsonl --policy samples/policy.yml
 ```
+
+With `mode: ask` Prohori asks before it acts. The program runs on meanwhile, and a question nobody answers is closed after 12 hours:
+
+```bash
+prohori respond waiting          # what it wants to do, and why
+prohori respond approve prop-57  # do it (administrator rights needed)
+prohori respond decline prop-57  # leave it; a downloaded program may then run without a question
+```
+
+After a change to the installed policy, `prohori policy reload` puts it into force.
 
 `explain` shows, for each alert, which playbook would fire, at which mode, which actions, and
 why. It never acts.

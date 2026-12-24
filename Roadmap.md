@@ -19,6 +19,10 @@ High-level release milestones. Detailed changes are recorded in the
 | **v1.6.0** (released) | Malware and ransomware | Rules on how programs are started, what scripts do, injection, spreading and taking orders; holding a program until you decide; decoy files and a vault against ransomware; what starts by itself; limits for programs; a fix for a hole in the service ([[Endpoint Defense]]) |
 | **v1.7.0** (released) | Spyware, network, boot and devices | Who reads saved passwords and keys and uses the camera; a changed router, a false Wi-Fi, a new certificate authority; refusing other devices of the network; firmware, boot programs and drivers; new keyboards, disks and cards ([[Endpoint Defense]]) |
 | **v1.8.0** (released) | Together, tested, and on Linux | Alerts that belong together as one story; harmless drills with measured times; alerts for attacks on Prohori itself; several PCs without a server ([[Several PCs]]); the service, nine rules and the checkup on Linux, the checkup on macOS ([[Linux and macOS]]) |
+| **v1.9.0** (planned) | Protection without writing files | Faster commands; messages on the screen and a weekly summary; ready-made policies; switching off what starts by itself, with undo; a stronger ransomware shield |
+| **v1.10.0** (planned) | Seeing more | More of Windows' own logs; side-loaded libraries; blocklists against live connections; checks of archives and mail files; programs with holes attackers use now |
+| **v1.11.0** (planned) | Agents, Linux and Mac | More for AI coding agents; start-up entries, accounts, files and network on Linux; a first look at live events on a Mac |
+| **v1.12.0** (planned) | Proof | Every rule and protection measured; everything tried once more as a user installs it |
 | **v2.0.0** (planned) | The final product | A desktop security assistant, web UI, learn mode, package-manager installs, VS Code and browser extensions, a documentation website and a GitHub Action |
 
 ## Out of scope
