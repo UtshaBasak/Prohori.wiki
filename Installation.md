@@ -12,14 +12,14 @@
 ## From PyPI (recommended)
 
 ```bash
-pipx install prohori        # the prohori command in its own environment
+pipx install "prohori[endpoint]"     # the prohori command in its own environment
 prohori demo
 ```
 
 or, inside a virtual environment:
 
 ```bash
-pip install prohori
+pip install "prohori[endpoint]"
 prohori --version
 ```
 
@@ -71,6 +71,9 @@ The base install is deliberately small. Heavy dependencies are opt-in:
 | `pipeline` | The streaming pipeline ([[Pipeline]]): DuckDB, the Kafka client (confluent-kafka) and the PostgreSQL client (psycopg) | `pip install "prohori[pipeline]"` |
 | `llm` | The Gemini SDK (google-genai) for the optional LLM incident analyst | `pip install "prohori[llm]"` |
 | `evtx` | Reading native Windows `.evtx` files (the `evtx` package, MIT; from 1.2) | `pip install "prohori[evtx]"` |
+| `endpoint` | What protects a PC: the checkup on Windows, the service's commands, the responses ([[Endpoint Defense]]) | `pip install "prohori[endpoint]"` |
+| `team` | Encrypted files of several PCs ([[Several PCs]]) | `pip install "prohori[team]"` |
+| `pdf` | PDF reports ([[Reports]]) | `pip install "prohori[pdf]"` |
 | `all` | All of the above | `pip install "prohori[all]"` |
 
 Every extra is on PyPI. `llm` installs the Gemini SDK for [[LLM Analyst]].

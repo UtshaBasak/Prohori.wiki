@@ -1,6 +1,6 @@
 # Quick Start
 
-> Prohori is stable (`pip install prohori`). This page covers the batch flow, from a log file to incidents and
+> Prohori is stable (`pip install "prohori[endpoint]"`). This page covers the batch flow, from a log file to incidents and
 > reports; machine learning, the streaming pipeline and the LLM analyst have their own pages.
 
 ## Set up
