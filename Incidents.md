@@ -49,13 +49,13 @@ there were.
 | Each further rule | +10, at most +30 |
 | A sign-in succeeded after failed attempts | +20 |
 | Password, payout number, two-step verification or admin role change | +15 |
-| Bad reputation of the worst IP (including a stored blocklist listing, from the next release) | up to +20 |
+| Bad reputation of the worst IP (including a stored blocklist listing, from 1.3) | up to +20 |
 | More IPs or accounts involved | +5 each, at most +15 |
 | Sign-in from an IP new to the account | +10 |
-| Sign-in with an app or client, or (from the next release) a browser and system, new to the account | +5 |
-| Impossible travel: two sign-ins too far apart for the time between them (from the next release) | +15 |
-| Sign-in from a country new to the account (+8), or a new network in a known country (+5) (from the next release) | +8 or +5 |
-| Sign-in at an hour the account never used before (from the next release) | +5 |
+| Sign-in with an app or client, or (from 1.3) a browser and system, new to the account | +5 |
+| Impossible travel: two sign-ins too far apart for the time between them (from 1.3) | +15 |
+| Sign-in from a country new to the account (+8), or a new network in a known country (+5) (from 1.3) | +8 or +5 |
+| Sign-in at an hour the account never used before (from 1.3) | +5 |
 
 The total is capped at 100, shown as a negative line so the breakdown still adds up. When an
 account has no earlier sign-in in the log, Prohori cannot tell whether an address is new: that
@@ -66,7 +66,7 @@ the breakdown keeps a 0-point line naming the entry, so the exception stays visi
 suppression silenced never join an incident, but the other alerts about the same account or
 address still do (see [[Detection Rules]]).
 
-## Account history: impossible travel and baselines (from the next release)
+## Account history: impossible travel and baselines (from 1.3)
 
 Each sign-in to the accounts an incident is about is compared with the same account's
 **earlier** sign-ins in the log:

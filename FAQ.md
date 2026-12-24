@@ -19,6 +19,10 @@ Partly, on Windows with the service and Sysmon (since v1.6.0). Decoy files give 
 can freeze it, and the vault keeps older versions of the folders you name. Some files are lost before it is frozen, so keep a backup that
 is not connected to the PC. Leave Microsoft Defender on.
 
+**Does Prohori watch me through the camera or read my passwords?**
+No. It reads Windows' own notes of which program used the camera or microphone, and Windows' record of which program read a password
+file. It opens neither (since v1.7.0).
+
 **Does the simulator attack anything?**
 No. It writes log lines to files and never touches a network. All addresses come from
 documentation ranges.

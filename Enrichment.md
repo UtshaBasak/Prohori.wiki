@@ -18,7 +18,7 @@ for example) is rejected with exit code `2` and nothing is sent.
 | Source | What it gives | What you need | Free-tier limits (checked 2026-10-26) |
 |--------|---------------|---------------|----------------------------------------|
 | Bundled demo data | Synthetic data for the documentation addresses in Prohori's samples | Nothing; used with `--offline` | None |
-| Threat-intel blocklists (from the next release) | Whether the address is on abuse.ch Feodo Tracker (botnet C2), Spamhaus DROP (hijacked networks) or a list you import | `prohori intel update` once (downloads); then offline | None (local files) |
+| Threat-intel blocklists (from 1.3) | Whether the address is on abuse.ch Feodo Tracker (botnet C2), Spamhaus DROP (hijacked networks) or a list you import | `prohori intel update` once (downloads); then offline | None (local files) |
 | MaxMind GeoLite2 | Country, city, ASN, from database files on your computer | A free MaxMind account and `uv sync --extra geoip` | None (local files) |
 | AbuseIPDB | Abuse confidence score, reports, Tor, network type | `ABUSEIPDB_API_KEY` | 1,000 checks per day |
 | VirusTotal | Security vendors flagging the address | `VIRUSTOTAL_API_KEY` | 4 requests per minute, 500 per day |
@@ -26,7 +26,7 @@ for example) is rejected with exit code `2` and nothing is sent.
 Both API free tiers are for **non-commercial use only**. The terms are summarised in
 [docs/LICENSES.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/LICENSES.md).
 
-## Threat-intel blocklists (from the next release)
+## Threat-intel blocklists (from 1.3)
 
 ```bash
 uv run prohori intel update                     # download Feodo Tracker and Spamhaus DROP

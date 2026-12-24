@@ -25,7 +25,7 @@ The same seed always gives exactly the same files.
 | `credential-stuffing` | app JSON | Stolen logins replayed; a few still work |
 | `token-reuse` | app JSON | Stolen session tokens replayed |
 | `account-takeover` | app JSON | One account's password guessed, then 2FA disabled and the payout number changed |
-| `impossible-travel` | app JSON | A phished password used from another continent half an hour after the owner signed in at home, then the payout number changed (from the next release; measures the account-history checks) |
+| `impossible-travel` | app JSON | A phished password used from another continent half an hour after the owner signed in at home, then the payout number changed (from 1.3; measures the account-history checks) |
 | `web-scanning` | access log | A scan for admin tools, backups and leaked files |
 | `injection` | access log | SQL injection, cross-site scripting and path traversal attempts |
 | `admin-misuse` | app JSON | A hijacked admin session at night grants admin rights to another account |
@@ -70,7 +70,7 @@ alerts against the labels. All 40 default attacks are caught. With the 1.1 rules
 by at least one expected rule, with no new false positive; credential stuffing went from never
 caught to always caught. On the step-28c simulator the per-network rule also catches spraying
 from one provider network in every run. Password spraying spread over many networks was
-missed until PRH-AUTH-012 (next release), which counts failures no success follows; scored once
+missed until PRH-AUTH-012 (1.3), which counts failures no success follows; scored once
 on fresh held-out runs after its threshold was committed, it caught 5 of 5 with no false alert
 (ADR-0055). The
 before-and-after table is in

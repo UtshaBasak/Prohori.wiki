@@ -77,6 +77,9 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-PRIV-002 | high | Windows' administrator prompt was bypassed or prepared to be (experimental, from 1.6) |
 | PRH-INJ-001 | high | A program ran its code inside another program (experimental, from 1.6) |
 | PRH-DRV-001 | high | Windows loaded a driver without a valid signature (experimental, from 1.6) |
+| PRH-DRV-002 | high | A driver nobody vouches for was added to this PC (experimental, from 1.7) |
+| PRH-DRV-003 | medium | A driver you had is now signed by somebody new (experimental, from 1.7) |
+| PRH-DRV-004 | low | The first driver of a maker new to this PC (experimental, from 1.7) |
 | PRH-RANSOM-001 | critical | Windows' own backups or repair tools were being destroyed (experimental, from 1.6) |
 | PRH-RANSOM-002 | critical | A program changed or deleted a decoy file (experimental, from 1.6) |
 | PRH-RANSOM-003 | high | One program deleted many documents and pictures (experimental, from 1.6) |
@@ -91,6 +94,20 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-C2-003 | high | One program looked up many names that do not exist (experimental, from 1.6) |
 | PRH-C2-004 | medium | One program opened a flood of connections to one address (experimental, from 1.6) |
 | PRH-LIMIT-001 | medium | A program used more of the PC than your policy allows (experimental, from 1.6) |
+| PRH-SPY-001 | high | A program that is not the browser read its saved passwords or sign-ins (experimental, from 1.7) |
+| PRH-SPY-002 | medium | A program from an open folder read your key files (experimental, from 1.7) |
+| PRH-SPY-003 | high | A program nobody vouches for used your camera or microphone (experimental, from 1.7) |
+| PRH-SPY-004 | low | A program used your camera or microphone for the first time (experimental, from 1.7) |
+| PRH-LAN-001 | high | Your router suddenly answers from other hardware (experimental, from 1.7) |
+| PRH-LAN-002 | high | A Wi-Fi you know is protected less than before (experimental, from 1.7) |
+| PRH-LAN-003 | medium | A certificate authority was added to those your PC trusts (experimental, from 1.7) |
+| PRH-BOOT-001 | high | Another program than Windows' own started this PC (experimental, from 1.7) |
+| PRH-BOOT-002 | high | A program nobody vouches for lies where the PC starts from (experimental, from 1.7) |
+| PRH-BOOT-003 | high | The PC's firmware changed without an update (experimental, from 1.7) |
+| PRH-BOOT-004 | low | The firmware was updated, or a new card takes part in the start (experimental, from 1.7) |
+| PRH-DEV-001 | medium | A keyboard this PC has never seen was plugged in (experimental, from 1.7) |
+| PRH-DEV-002 | high | A card was added while the screen was locked (experimental, from 1.7) |
+| PRH-DEV-003 | low | A device was used with this PC for the first time (experimental, from 1.7) |
 | PRH-AWS-001 | high | 5+ failed AWS console sign-ins from one address in 10 minutes (experimental, from 1.2) |
 | PRH-AWS-002 | critical | 3+ failed AWS console sign-ins, then a successful one from the same address, within 30 minutes (experimental, from 1.2) |
 | PRH-AWS-003 | high | The AWS root user signed in or used an access key (experimental, from 1.2) |
@@ -99,17 +116,17 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-AWS-006 | high | CloudTrail logging stopped or a trail deleted (experimental, from 1.2) |
 | PRH-AWS-007 | medium | 8+ different AWS calls denied for one identity in 10 minutes (experimental, from 1.2) |
 | PRH-AWS-008 | high | An AWS security group opened to the whole internet on ports other than 80 and 443, also by changing a rule (experimental, from 1.2) |
-| PRH-AWS-009 | medium | CloudTrail event selectors changed (experimental, from the next release) |
-| PRH-AWS-010 | medium | An S3 bucket deleted (experimental, from the next release) |
-| PRH-AWS-011 | medium | 100+ different S3 objects read by one identity in 10 minutes (experimental, from the next release) |
-| PRH-AWS-012 | low | A Lambda function created or its code or configuration changed, except by a CI/CD pipeline's OpenID Connect session or CloudFormation (experimental, from the next release) |
-| PRH-AZ-001 | medium | An Azure role assigned (experimental, from the next release) |
-| PRH-AZ-002 | high | An Azure diagnostic setting or activity log alert deleted (experimental, from the next release) |
-| PRH-GCP-001 | medium | A Google Cloud IAM policy changed (experimental, from the next release) |
-| PRH-GCP-002 | medium | A Google Cloud service account key created (experimental, from the next release) |
-| PRH-GCP-003 | high | A Google Cloud log sink deleted or changed (experimental, from the next release) |
-| PRH-AUTH-011 | medium | Failed sign-ins for 38+ accounts across the whole site in an hour (experimental, from the next release) |
-| PRH-AUTH-012 | medium | Failed sign-ins for 12+ accounts in an hour that no success from the same address follows within 30 minutes (experimental, from the next release) |
+| PRH-AWS-009 | medium | CloudTrail event selectors changed (experimental, from 1.3) |
+| PRH-AWS-010 | medium | An S3 bucket deleted (experimental, from 1.3) |
+| PRH-AWS-011 | medium | 100+ different S3 objects read by one identity in 10 minutes (experimental, from 1.3) |
+| PRH-AWS-012 | low | A Lambda function created or its code or configuration changed, except by a CI/CD pipeline's OpenID Connect session or CloudFormation (experimental, from 1.3) |
+| PRH-AZ-001 | medium | An Azure role assigned (experimental, from 1.3) |
+| PRH-AZ-002 | high | An Azure diagnostic setting or activity log alert deleted (experimental, from 1.3) |
+| PRH-GCP-001 | medium | A Google Cloud IAM policy changed (experimental, from 1.3) |
+| PRH-GCP-002 | medium | A Google Cloud service account key created (experimental, from 1.3) |
+| PRH-GCP-003 | high | A Google Cloud log sink deleted or changed (experimental, from 1.3) |
+| PRH-AUTH-011 | medium | Failed sign-ins for 38+ accounts across the whole site in an hour (experimental, from 1.3) |
+| PRH-AUTH-012 | medium | Failed sign-ins for 12+ accounts in an hour that no success from the same address follows within 30 minutes (experimental, from 1.3) |
 
 Every built-in rule has test cases (including real log lines), a runbook with recommended actions,
 and ATT&CK tags verified against ATT&CK Enterprise v20.0 (the Suricata passthrough rules have
@@ -169,12 +186,12 @@ prohori detect Security.evtx --rules my-sigma-rules
 
 The importer converts the subset Prohori's engine can express: field names and logsources from
 a mapping table (Linux auth logs, web servers, Windows Security, Sysmon, CloudTrail, Zeek,
-Suricata; from the next release also PowerShell, the Windows System log, Linux process creation,
-Azure Activity and Google Cloud audit logs), the usual modifiers (from the next release also
+Suricata; from 1.3 also PowerShell, the Windows System log, Linux process creation,
+Azure Activity and Google Cloud audit logs), the usual modifiers (from 1.3 also
 base64, base64offset and `fieldref`), `1 of` / `all of`, keyword searches, `count() by` and,
-from the next release, correlation rules kept in the same file. Every rule it cannot convert
+from 1.3, correlation rules kept in the same file. Every rule it cannot convert
 faithfully is listed with the reason; nothing is translated loosely. Of SigmaHQ's 3,164 rules
-in November 2026, 1,815 convert in 1.2 and 2,344 from the next release (with auditd, Entra ID and correlation rules across files). Prohori ships no Sigma rules: they are
+in November 2026, 1,815 convert in 1.2 and 2,344 from 1.3 (with auditd, Entra ID and correlation rules across files). Prohori ships no Sigma rules: they are
 under the Detection Rule License 1.1, and a converted rule keeps the author (also in its title),
 the Sigma id, references and the licence link. Details in
 [`docs/RULES.md`](https://github.com/UtshaBasak/Prohori/blob/main/docs/RULES.md#importing-sigma-rules).
@@ -187,7 +204,7 @@ the Sigma id, references and the licence link. Details in
   minute.
 - When a threshold or sequence fires, that group starts again from zero, so one burst gives one
   alert.
-- A sequence waiting for its next step follows the latest first step (from the next release): a
+- A sequence waiting for its next step follows the latest first step (from 1.3): a
   second sign-in restarts the 30-minute window of PRH-ACCT-001, so an attacker who signs in while
   the owner's window is still open is matched too.
 - State is bounded: limits on buffered events and tracked groups, with counters when anything is
@@ -212,7 +229,7 @@ suppressions:
     expires: 2027-06-30
 allow_ips:
   - {id: vuln-scanner, addresses: [192.0.2.50], reason: Weekly scan, owner: it-ops, expires: 2026-12-31}
-allow_asns:   # from the next release: networks left out of travel and new-country checks
+allow_asns:   # from 1.3: networks left out of travel and new-country checks
   - {id: company-vpn, asns: [64510], reason: VPN exits abroad, owner: it-ops, expires: 2027-06-30}
 ```
 

@@ -17,10 +17,11 @@ High-level release milestones. Detailed changes are recorded in the
 | **v1.4.0** (released) | The AI agent guard | Approval rules, undoable deletes and sessions, MCP checks, network limits for agents, a published attack benchmark ([[Endpoint Defense]]) |
 | **v1.5.0** (released) | Before, during and after | Checks of links, messages, downloads, browser extensions, packages and AI model files; `prohori check-pc` ("Has my PC been hacked?") and `prohori help-me` ("I think I've been hacked"), in English and Bangla ([[Endpoint Defense]], [[Supply Chain]]) |
 | **v1.6.0** (released) | Malware and ransomware | Rules on how programs are started, what scripts do, injection, spreading and taking orders; holding a program until you decide; decoy files and a vault against ransomware; what starts by itself; limits for programs; a fix for a hole in the service ([[Endpoint Defense]]) |
-| **v1.7.0, v1.8.0** (in progress) | The other defenses | v1.7.0: spyware, network, boot and device defenses. v1.8.0: correlation, drills, evidence bundles for small teams, Linux |
+| **v1.7.0** (released) | Spyware, network, boot and devices | Who reads saved passwords and keys and uses the camera; a changed router, a false Wi-Fi, a new certificate authority; refusing other devices of the network; firmware, boot programs and drivers; new keyboards, disks and cards ([[Endpoint Defense]]) |
+| **v1.8.0** (in progress) | The other defenses | Correlation, drills, evidence bundles for small teams, Linux |
 | **v2.0.0** (planned) | The final product | A desktop security assistant, web UI, learn mode, package-manager installs, VS Code and browser extensions, a documentation website and a GitHub Action |
 
 ## Out of scope
 
-Prohori is not a production SIEM, EDR or IPS. It does not take automatic response actions,
-provide high availability or multi-tenancy, or include any offensive capability.
+Prohori is not a production SIEM, EDR or IPS. On logs it only recommends; on your own Windows PC it acts only under
+your policy or after your yes. It does not provide high availability or multi-tenancy, or include any offensive capability.

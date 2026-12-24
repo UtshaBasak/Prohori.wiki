@@ -4,10 +4,10 @@ Prohori is growing into a real-time defender for your own Windows PC: it will wa
 files, the network and devices, and contain a threat early enough to keep its blast radius
 small. It adds to Windows Security; Microsoft Defender stays on.
 
-> **Status:** v1.6.0 released. The background service (since v1.3.0) watches live
+> **Status:** v1.7.0 released. The background service (since v1.3.0) watches live
 > Windows events in observe mode, keeps a tamper-evident audit log and runs the security checkup
 > daily; it acts only when your policy says so, and every action has an undo. The guard for AI
-> coding agents and MCP tools came with v1.4.0 (below). The rest of the defenses follow in v1.7.0 and v1.8.0.
+> coding agents and MCP tools came with v1.4.0 (below). The rest of the defenses follow in v1.8.0.
 
 ## Safety first
 
@@ -100,7 +100,7 @@ why. It never acts.
   95th percentile), almost all of it Sysmon's own delay; Prohori adds about 6 ms.
 - **Without Sysmon or process logging,** Prohori lists running processes once a second, and the
   status warns that programs running for less than a second are missed.
-- **Security checkup:** `prohori checkup` shows which of 30 Windows protections are on
+- **Security checkup:** `prohori checkup` shows which of 31 Windows protections are on
   (antivirus, SmartScreen and Smart App Control, firewall, memory integrity, Secure Boot, drive
   encryption, updates, UAC, SMBv1, Remote Desktop, logging and more), what each one is for, and
   what to do about those that are not, most important first. It only reads; anything it cannot
@@ -120,7 +120,7 @@ why. It never acts.
   answer, read as SYSTEM, so every check has one even from an ordinary prompt (`--local` reads
   from your prompt instead).
 - **Installing it:** the service build, `prohori-service-windows-x64.zip`, is attached to the
-  [v1.6.0 release](https://github.com/UtshaBasak/Prohori/releases/tag/v1.6.0); the steps (a
+  [v1.7.0 release](https://github.com/UtshaBasak/Prohori/releases/tag/v1.7.0); the steps (a
   restore point first) are in
   [docs/ENDPOINT.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#installing-it-on-your-pc).
 
@@ -162,8 +162,24 @@ new and marked experimental. Most needs Sysmon: run `prohori service sysmon --in
 - **[Limits for programs](https://github.com/UtshaBasak/Prohori/blob/v1.6.0/docs/ENDPOINT.md#limits-for-programs):** slow down or freeze what uses too much of the PC.
 
 **Update from 1.3.0 to 1.5.0:** these versions could overlook a program for ten minutes when Windows gave it the process number of an
-ended helper of Prohori. 1.6.0 closes this. Run `prohori service uninstall` (your policy and audit log are kept), then install the new
+ended helper of Prohori. Since 1.6.0 this is closed. Run `prohori service uninstall` (your policy and audit log are kept), then install the new
 build.
+
+## Spyware, network, start of the PC and devices (since v1.7.0)
+
+New and marked experimental. None of it needs Sysmon. What is on the PC when the service looks for the first time counts as known.
+
+- **[Saved passwords and keys](https://github.com/UtshaBasak/Prohori/blob/v1.7.0/docs/ENDPOINT.md#saved-passwords-and-keys):** `prohori credentials watch` has Windows record who reads your browsers'
+  passwords and your key files; the service alerts when a strange program does. The first read is seen, not prevented.
+  `prohori credentials find DIR` shows which files hold a key in plain text, never the key itself.
+- **[Camera and microphone](https://github.com/UtshaBasak/Prohori/blob/v1.7.0/docs/ENDPOINT.md#camera-and-microphone):** `prohori senses` shows who used them. Prohori itself records nothing.
+- **[The network around you](https://github.com/UtshaBasak/Prohori/blob/v1.7.0/docs/ENDPOINT.md#the-network-around-you):** alerts for a router that suddenly answers from other hardware, a false Wi-Fi
+  and a new certificate authority. `prohori neighbours refuse` closes this PC to other devices of the network, `allow` takes it back.
+- **[What the PC starts from](https://github.com/UtshaBasak/Prohori/blob/v1.7.0/docs/ENDPOINT.md#what-the-pc-starts-from)** and **[new drivers](https://github.com/UtshaBasak/Prohori/blob/v1.7.0/docs/ENDPOINT.md#new-drivers):** changes of the firmware, the boot programs
+  and the drivers. They are told, never removed.
+- **[What is plugged in](https://github.com/UtshaBasak/Prohori/blob/v1.7.0/docs/ENDPOINT.md#what-is-plugged-in):** new keyboards, disks and cards. Your policy can lock the screen for a new keyboard.
+
+A new keyboard or card, a false Wi-Fi and a firmware update were tested with made-up data only, not yet with real devices.
 
 ## Has my PC been hacked? (since v1.5.0)
 
