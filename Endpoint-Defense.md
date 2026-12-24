@@ -138,6 +138,17 @@ why. It never acts.
   restore point first) are in
   [docs/ENDPOINT.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#installing-it-on-your-pc).
 
+## Coming in v1.9.0: protection you do not have to write
+
+- **[Ready-made policies](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#ready-made-policies):** `prohori policy init --level watch`, `ask` or `protect` puts one into force without a line of YAML, and
+  `prohori policy show` tells in plain words what is in force. Begin with `watch`; `protect` can also stop an honest program, until you let it go.
+- **[Switching off what starts by itself](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#what-starts-by-itself):** `prohori startup disable ID` for sign-in entries, scheduled tasks, services and more, and
+  `prohori startup restore ID` puts it back exactly. What belongs to Windows is refused.
+- **[Ransomware shield, second part](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#ransomware):** changes in place, unreadable files in the place of documents and vanished shadow copies are noticed, false
+  passwords lie as bait, and a program is frozen with everything that belongs to it.
+- **More closed folders:** `prohori checkup protect FOLDER` has Windows itself let only known programs write there. The checkup says whether there is a backup.
+- **Limits for an AI agent:** so many changes or tokens in one session, then it is paused.
+
 ## Suspicious programs and scripts (since v1.6.0)
 
 Eleven rules (PRH-EXEC-001 to PRH-EXEC-011, [[Detection Rules]]) look at how programs are started and at what PowerShell

@@ -26,6 +26,9 @@ file. It opens neither (since v1.7.0).
 **Does it work on Linux and on a Mac?**
 The log tools work everywhere. Since v1.8.0 the service also watches a Linux PC, and `prohori checkup` reads Linux and macOS. See [[Linux and macOS]].
 
+**Do I have to write a policy?**
+Not any more, from v1.9.0 on: `prohori policy init --level watch|ask|protect` puts a ready-made one into force, and `prohori policy show` explains it.
+
 **How do I know that it works on my PC?**
 `prohori drill pc` does three harmless things that look like an attack and shows how soon Prohori alerts (since v1.8.0).
 
