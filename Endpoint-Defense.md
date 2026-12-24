@@ -46,6 +46,10 @@ prohori respond approve prop-57  # do it (administrator rights needed)
 prohori respond decline prop-57  # leave it; a downloaded program may then run without a question
 ```
 
+**Coming in v1.9.0:** Prohori tells you by itself. A window on your screen (on Linux a desktop notification) says what it froze or blocked, what it asks,
+and critical alerts: one window at a time, at most six an hour, and none that asks for anything or answers a question. `prohori summary` shows the last
+days in five lines, and once a week you get them as a message.
+
 After a change to the installed policy, `prohori policy reload` puts it into force.
 
 `explain` shows, for each alert, which playbook would fire, at which mode, which actions, and
@@ -241,7 +245,7 @@ prohori help-me ransomware -o plan.html    # also as a page to print
 
 - Situations: `scam`, `ransomware`, `account`, `program`, `lost` and `unsure`.
 - The plan needs no internet. Every step names the public guidance it comes from (CISA, NCSC, No More Ransom, Microsoft and
-  others), with telephone numbers for Bangladesh.
+  others), with telephone numbers for Bangladesh. Coming in v1.9.0: a place to report to in seven more countries.
 - After your yes it also looks at the PC, and `--bundle` saves a file for your bank or the police.
 - With the Prohori service running it offers to cut the PC off the network for one hour, to freeze a remote-access program, or
   to quarantine a program you do not know. Each needs your yes and Windows' administrator prompt, and can be taken back

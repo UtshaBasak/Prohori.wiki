@@ -38,6 +38,12 @@ sends it anyway), and at most `PROHORI_NOTIFY_MAX_PER_HOUR` (default 20) notific
 channel per hour. Failed deliveries are tried three times and then reported; a failed
 notification never stops the pipeline.
 
+## From the service on your PC
+
+**Coming in v1.9.0.** The background service sends the messages it shows on the screen to the same channels, once an administrator puts a `notify.env` with these
+settings into the folder of its keys. Program names, rule and time are sent; no user name, folder or command line.
+`prohori service test-message` tries every channel.
+
 ## Limits
 
 - The Docker stack does not notify yet; use the lite pipeline or `triage --notify`.
