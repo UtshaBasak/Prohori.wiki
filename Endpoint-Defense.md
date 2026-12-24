@@ -186,7 +186,7 @@ A new keyboard or card, a false Wi-Fi and a firmware update were tested with mad
 An attack raises several alerts. The service joins those that belong together, by the programs that started each other and the files they wrote.
 
 ```powershell
-prohori story                                   # the stories so far
+prohori story list                              # the stories so far
 prohori story show story-1                      # what started it, the alerts, what was touched, what Prohori did
 prohori story show story-1 -f html -o story.html
 ```
