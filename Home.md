@@ -29,10 +29,10 @@ written in Python that runs on a single laptop using free tools only.
 5. **Reports** each incident as a shareable Markdown, HTML or JSON document.
 6. **Streams and stores** events through a message queue and a warehouse for dashboards.
 7. **Explains** incidents in plain language through an optional, safety-constrained LLM assistant.
-8. **Defends** a Windows PC: a background service, a security checkup, a guard for AI coding agents, checks of links,
+8. **Defends** a Windows PC, and in part a Linux PC: a background service, a security checkup, a guard for AI coding agents, checks of links,
    downloads, extensions and packages, and a guided plan for "I think I've been hacked".
 
-On logs, Prohori only **recommends** actions, and it never touches remote systems. On your own Windows PC it acts
+On logs, Prohori only **recommends** actions, and it never touches remote systems. On your own PC it acts
 only when your policy says so or after your yes, and every containment action can be taken back.
 
 ## Start here
