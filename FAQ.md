@@ -14,6 +14,11 @@ only under a policy you write or after your yes, and every containment action ca
 Yes. `prohori help-me` says what to do, in order and in plain words, in English or Bangla, and whom to call. It is
 general advice from public guidance; if you are in doubt, ask a professional or somebody you trust.
 
+**Does it protect me from ransomware?**
+Partly, on Windows with the service and Sysmon (since v1.6.0). Decoy files give away a program that changes one file after the other, your policy
+can freeze it, and the vault keeps older versions of the folders you name. Some files are lost before it is frozen, so keep a backup that
+is not connected to the PC. Leave Microsoft Defender on.
+
 **Does the simulator attack anything?**
 No. It writes log lines to files and never touches a network. All addresses come from
 documentation ranges.

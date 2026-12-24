@@ -54,21 +54,46 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-WIN-016 | medium | One AI agent's processes looked up or connected to a host off the agent's network allow-list (experimental, from 1.4) |
 | PRH-WIN-017 | medium | A browser extension can do clearly more than before, comes from elsewhere, or is new and could do much harm (experimental, from 1.5) |
 | PRH-WIN-018 | medium | A program marked as downloaded, without a signature Windows trusts, was started for the first time (experimental, from 1.5) |
+| PRH-WIN-019 | low | A program nobody vouches for was started for the first time (experimental, from 1.6) |
+| PRH-WIN-020 | high | A program pretends to be a part of Windows (experimental, from 1.6) |
+| PRH-WIN-021 | high | Something odd was set to start by itself (experimental, from 1.6) |
+| PRH-WIN-022 | medium | A setting that decides where your browser goes was changed (experimental, from 1.6) |
 | PRH-PROC-001 | high | PowerShell started with an encoded command (from 1.2) |
 | PRH-PROC-002 | high | Word, Excel, Outlook or a browser starting a shell or script host (from 1.2) |
 | PRH-PROC-003 | medium | A new Windows service (from 1.2) |
 | PRH-PROC-004 | critical | lsass memory read by an unusual process, or the SAM hive saved (from 1.2) |
-| PRH-EXEC-001 | high | A document reader, mail or chat program started a script (experimental, from 1.6, not released yet) |
-| PRH-EXEC-002 | high | A Windows tool was used to download a file (experimental, from 1.6, not released yet) |
-| PRH-EXEC-003 | high | A Windows tool ran code from the internet or from its command line (experimental, from 1.6, not released yet) |
-| PRH-EXEC-004 | high | A server program or Windows management started a shell (experimental, from 1.6, not released yet) |
-| PRH-EXEC-005 | medium | A command line saved a program from the internet in a temporary folder (experimental, from 1.6, not released yet) |
-| PRH-EXEC-006 | high | PowerShell started hidden with an encoded command, or to run code from the internet (experimental, from 1.6, not released yet) |
-| PRH-EXEC-007 | high | PowerShell command line written to hide what it does (experimental, from 1.6, not released yet) |
-| PRH-EXEC-008 | high | A PowerShell script ran code straight from the internet (experimental, from 1.6, not released yet) |
-| PRH-EXEC-009 | medium | A PowerShell script was written to hide what it does (experimental, from 1.6, not released yet) |
-| PRH-EXEC-010 | high | A PowerShell script loaded a program into memory (experimental, from 1.6, not released yet) |
-| PRH-EXEC-011 | high | A PowerShell script tampered with Windows' protection (experimental, from 1.6, not released yet) |
+| PRH-EXEC-001 | high | A document reader, mail or chat program started a script (experimental, from 1.6) |
+| PRH-EXEC-002 | high | A Windows tool was used to download a file (experimental, from 1.6) |
+| PRH-EXEC-003 | high | A Windows tool ran code from the internet or from its command line (experimental, from 1.6) |
+| PRH-EXEC-004 | high | A server program or Windows management started a shell (experimental, from 1.6) |
+| PRH-EXEC-005 | medium | A command line saved a program from the internet in a temporary folder (experimental, from 1.6) |
+| PRH-EXEC-006 | high | PowerShell started hidden with an encoded command, or to run code from the internet (experimental, from 1.6) |
+| PRH-EXEC-007 | high | PowerShell command line written to hide what it does (experimental, from 1.6) |
+| PRH-EXEC-008 | high | A PowerShell script ran code straight from the internet (experimental, from 1.6) |
+| PRH-EXEC-009 | medium | A PowerShell script was written to hide what it does (experimental, from 1.6) |
+| PRH-EXEC-010 | high | A PowerShell script loaded a program into memory (experimental, from 1.6) |
+| PRH-EXEC-011 | high | A PowerShell script tampered with Windows' protection (experimental, from 1.6) |
+| PRH-IDS-001 | high | Suricata alert, severity 1 (experimental, from 1.6) |
+| PRH-IDS-002 | medium | Suricata alert, severity 2 (experimental, from 1.6) |
+| PRH-IDS-003 | low | Suricata alert, severity 3 or above (experimental, from 1.6) |
+| PRH-PRIV-001 | high | A user's program started another one as SYSTEM (experimental, from 1.6) |
+| PRH-PRIV-002 | high | Windows' administrator prompt was bypassed or prepared to be (experimental, from 1.6) |
+| PRH-INJ-001 | high | A program ran its code inside another program (experimental, from 1.6) |
+| PRH-DRV-001 | high | Windows loaded a driver without a valid signature (experimental, from 1.6) |
+| PRH-RANSOM-001 | critical | Windows' own backups or repair tools were being destroyed (experimental, from 1.6) |
+| PRH-RANSOM-002 | critical | A program changed or deleted a decoy file (experimental, from 1.6) |
+| PRH-RANSOM-003 | high | One program deleted many documents and pictures (experimental, from 1.6) |
+| PRH-RANSOM-004 | high | Most of your protected files changed or vanished at once (experimental, from 1.6) |
+| PRH-SPREAD-001 | high | One program connected to several computers of your network (experimental, from 1.6) |
+| PRH-SPREAD-002 | medium | One program connected to many ports of one computer (experimental, from 1.6) |
+| PRH-SPREAD-003 | medium | A program or script was written to another computer or as an automatic start of a drive (experimental, from 1.6) |
+| PRH-SPREAD-004 | medium | Another computer tried many ports of this PC (experimental, from 1.6) |
+| PRH-SPREAD-005 | medium | Many computers tried to reach this PC at once (experimental, from 1.6) |
+| PRH-C2-001 | high | A program nobody vouches for reports to the same address at regular times (experimental, from 1.6) |
+| PRH-C2-002 | high | A program that mines cryptocurrency was started or looked up its pool (experimental, from 1.6) |
+| PRH-C2-003 | high | One program looked up many names that do not exist (experimental, from 1.6) |
+| PRH-C2-004 | medium | One program opened a flood of connections to one address (experimental, from 1.6) |
+| PRH-LIMIT-001 | medium | A program used more of the PC than your policy allows (experimental, from 1.6) |
 | PRH-AWS-001 | high | 5+ failed AWS console sign-ins from one address in 10 minutes (experimental, from 1.2) |
 | PRH-AWS-002 | critical | 3+ failed AWS console sign-ins, then a successful one from the same address, within 30 minutes (experimental, from 1.2) |
 | PRH-AWS-003 | high | The AWS root user signed in or used an access key (experimental, from 1.2) |

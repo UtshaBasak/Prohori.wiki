@@ -4,10 +4,10 @@ Prohori is growing into a real-time defender for your own Windows PC: it will wa
 files, the network and devices, and contain a threat early enough to keep its blast radius
 small. It adds to Windows Security; Microsoft Defender stays on.
 
-> **Status:** v1.5.0 released. The background service (since v1.3.0) watches live
+> **Status:** v1.6.0 released. The background service (since v1.3.0) watches live
 > Windows events in observe mode, keeps a tamper-evident audit log and runs the security checkup
 > daily; it acts only when your policy says so, and every action has an undo. The guard for AI
-> coding agents and MCP tools came with v1.4.0 (below). The rest of the defenses follow in v1.6.0 to v1.8.0.
+> coding agents and MCP tools came with v1.4.0 (below). The rest of the defenses follow in v1.7.0 and v1.8.0.
 
 ## Safety first
 
@@ -120,11 +120,11 @@ why. It never acts.
   answer, read as SYSTEM, so every check has one even from an ordinary prompt (`--local` reads
   from your prompt instead).
 - **Installing it:** the service build, `prohori-service-windows-x64.zip`, is attached to the
-  [v1.5.0 release](https://github.com/UtshaBasak/Prohori/releases/tag/v1.5.0); the steps (a
+  [v1.6.0 release](https://github.com/UtshaBasak/Prohori/releases/tag/v1.6.0); the steps (a
   restore point first) are in
   [docs/ENDPOINT.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#installing-it-on-your-pc).
 
-## Suspicious programs and scripts (from v1.6.0, not released yet)
+## Suspicious programs and scripts (since v1.6.0)
 
 Eleven rules (PRH-EXEC-001 to PRH-EXEC-011, [[Detection Rules]]) look at how programs are started and at what PowerShell
 scripts do: scripts opened from a document or chat, Windows tools that run code from the internet, hidden or disguised
@@ -143,6 +143,27 @@ playbooks:
 `prohori respond list` shows what is frozen, `prohori respond undo ID` lets it run on. Watch the alerts for some days first:
 developer tools can raise them, and an `allow` entry can name the program that starts them. A program that needs less than
 about a second is over before the hold.
+
+## Malware and ransomware (since v1.6.0)
+
+The service recognises more of what malicious programs do. It alerts; it freezes or blocks only when your policy says so. All of it is
+new and marked experimental. Most needs Sysmon: run `prohori service sysmon --install` again after updating.
+
+- **[Programs nobody vouches for](https://github.com/UtshaBasak/Prohori/blob/v1.6.0/docs/ENDPOINT.md#programs-nobody-vouches-for):** the first start of a program without a trusted signature, and programs
+  that pretend to be a part of Windows.
+- **[Ransomware](https://github.com/UtshaBasak/Prohori/blob/v1.6.0/docs/ENDPOINT.md#ransomware):** `prohori decoys place` puts small hidden files among yours; a program that changes one gives itself
+  away. An alert also comes when Windows' own backups are destroyed.
+- **[The vault](https://github.com/UtshaBasak/Prohori/blob/v1.6.0/docs/ENDPOINT.md#the-vault):** older versions of the folders your policy names, where your programs cannot change them.
+  `prohori vault list` and `prohori vault restore` bring them back.
+- **[What starts by itself](https://github.com/UtshaBasak/Prohori/blob/v1.6.0/docs/ENDPOINT.md#what-starts-by-itself):** `prohori startup list`, with alerts for odd new entries and for a changed proxy, DNS
+  server or browser policy.
+- **[Spreading to other computers](https://github.com/UtshaBasak/Prohori/blob/v1.6.0/docs/ENDPOINT.md#spreading-to-other-computers)** and other computers that probe this one.
+- **[Programs that take orders](https://github.com/UtshaBasak/Prohori/blob/v1.6.0/docs/ENDPOINT.md#programs-that-take-orders):** reports at regular times, miners, floods of connections.
+- **[Limits for programs](https://github.com/UtshaBasak/Prohori/blob/v1.6.0/docs/ENDPOINT.md#limits-for-programs):** slow down or freeze what uses too much of the PC.
+
+**Update from 1.3.0 to 1.5.0:** these versions could overlook a program for ten minutes when Windows gave it the process number of an
+ended helper of Prohori. 1.6.0 closes this. Run `prohori service uninstall` (your policy and audit log are kept), then install the new
+build.
 
 ## Has my PC been hacked? (since v1.5.0)
 
