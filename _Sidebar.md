@@ -30,6 +30,8 @@
 - [[Orchestration]]
 - [[LLM Analyst]]
 - [[Endpoint Defense]]
+- [[Linux and macOS]]
+- [[Several PCs]]
 - [[Supply Chain]]
 - [[Security Model]]
 - [[FAQ]]

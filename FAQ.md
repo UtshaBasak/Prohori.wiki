@@ -23,6 +23,12 @@ is not connected to the PC. Leave Microsoft Defender on.
 No. It reads Windows' own notes of which program used the camera or microphone, and Windows' record of which program read a password
 file. It opens neither (since v1.7.0).
 
+**Does it work on Linux and on a Mac?**
+The log tools work everywhere. Since v1.8.0 the service also watches a Linux PC, and `prohori checkup` reads Linux and macOS. See [[Linux and macOS]].
+
+**How do I know that it works on my PC?**
+`prohori drill pc` does three harmless things that look like an attack and shows how soon Prohori alerts (since v1.8.0).
+
 **Does the simulator attack anything?**
 No. It writes log lines to files and never touches a network. All addresses come from
 documentation ranges.

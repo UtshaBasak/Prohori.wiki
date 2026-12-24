@@ -6,7 +6,7 @@ reports, with honest machine-learning evaluation and a streaming data pipeline.*
 *Prohori* is Bengali for "guard". It is a defensive security-operations toolkit
 written in Python that runs on a single laptop using free tools only.
 
-> **Status: stable (v1.7.0 on [PyPI](https://pypi.org/project/prohori/) and as a
+> **Status: stable (v1.8.0 on [PyPI](https://pypi.org/project/prohori/) and as a
 > [Docker image](https://github.com/UtshaBasak/Prohori/pkgs/container/prohori)).** `prohori demo`
 > and `prohori triage` take a log file to scored incidents and shareable reports. On top of that
 > core: anomaly detection ([[Anomaly Detection]]), evaluated flow models ([[Model Card]]), the
@@ -43,6 +43,8 @@ only when your policy says so or after your yes, and every containment action ca
 | Try it out | [[Quick Start]] |
 | Get help because you think you were hacked | [[Endpoint Defense]]: `prohori help-me` |
 | Protect a Windows PC or guard AI coding agents | [[Endpoint Defense]] |
+| Watch a Linux PC, or check a Mac | [[Linux and macOS]] |
+| Look after several PCs together | [[Several PCs]] |
 | Check packages, AI models, links and extensions | [[Supply Chain]] |
 | Understand the design | [[Architecture]] |
 | Write rules against log fields | [[Event Schema]] |

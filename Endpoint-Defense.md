@@ -4,10 +4,10 @@ Prohori is growing into a real-time defender for your own Windows PC: it will wa
 files, the network and devices, and contain a threat early enough to keep its blast radius
 small. It adds to Windows Security; Microsoft Defender stays on.
 
-> **Status:** v1.7.0 released. The background service (since v1.3.0) watches live
+> **Status:** v1.8.0 released. The background service (since v1.3.0) watches live
 > Windows events in observe mode, keeps a tamper-evident audit log and runs the security checkup
 > daily; it acts only when your policy says so, and every action has an undo. The guard for AI
-> coding agents and MCP tools came with v1.4.0 (below). The rest of the defenses follow in v1.8.0.
+> coding agents and MCP tools came with v1.4.0 (below). Linux came with v1.8.0 ([[Linux and macOS]]).
 
 ## Safety first
 
@@ -120,7 +120,7 @@ why. It never acts.
   answer, read as SYSTEM, so every check has one even from an ordinary prompt (`--local` reads
   from your prompt instead).
 - **Installing it:** the service build, `prohori-service-windows-x64.zip`, is attached to the
-  [v1.7.0 release](https://github.com/UtshaBasak/Prohori/releases/tag/v1.7.0); the steps (a
+  [v1.8.0 release](https://github.com/UtshaBasak/Prohori/releases/tag/v1.8.0); the steps (a
   restore point first) are in
   [docs/ENDPOINT.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#installing-it-on-your-pc).
 
@@ -180,6 +180,34 @@ New and marked experimental. None of it needs Sysmon. What is on the PC when the
 - **[What is plugged in](https://github.com/UtshaBasak/Prohori/blob/v1.7.0/docs/ENDPOINT.md#what-is-plugged-in):** new keyboards, disks and cards. Your policy can lock the screen for a new keyboard.
 
 A new keyboard or card, a false Wi-Fi and a firmware update were tested with made-up data only, not yet with real devices.
+
+## One story instead of many alerts (since v1.8.0)
+
+An attack raises several alerts. The service joins those that belong together, by the programs that started each other and the files they wrote.
+
+```powershell
+prohori story                                   # the stories so far
+prohori story show story-1                      # what started it, the alerts, what was touched, what Prohori did
+prohori story show story-1 -f html -o story.html
+```
+
+- **[Several signs together](https://github.com/UtshaBasak/Prohori/blob/v1.8.0/docs/ENDPOINT.md#one-story):** when alerts of three different kinds belong to one story, PRH-STORY-001 says so once. A policy can
+  answer that alone, so you are asked only when it is serious.
+- A story is kept on this PC. As a page or PDF, account names and known keys are replaced; read it before you share it.
+
+## Try it yourself (since v1.8.0)
+
+`prohori drill pc` does three harmless things that look like steps of an attack, and shows how soon the service alerts. It needs no administrator and
+no network, touches none of your files and takes everything away again. `prohori drill agents` does the same for the guard of your AI agents.
+[How soon Prohori answers](https://github.com/UtshaBasak/Prohori/blob/v1.8.0/docs/ENDPOINT.md#try-it-yourself) to 14 kinds of attack was measured on GitHub's machines.
+
+## Attacks on Prohori itself (since v1.8.0)
+
+The service [alerts](https://github.com/UtshaBasak/Prohori/blob/v1.8.0/docs/ENDPOINT.md#attacks-on-prohori-itself) when it was ended while the PC ran on, when a flood made it miss events, when a log it reads fell
+silent, and when its policy lets more through than before. Somebody with administrator rights can still switch it off; you will know.
+
+**Update from 1.3.0 to 1.7.0:** taking back a quarantine followed links, so that a program could have a file put into a system folder. 1.8.0 closes this.
+Update before you take back a quarantined file.
 
 ## Has my PC been hacked? (since v1.5.0)
 

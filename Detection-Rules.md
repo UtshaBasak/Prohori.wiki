@@ -108,6 +108,20 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-DEV-001 | medium | A keyboard this PC has never seen was plugged in (experimental, from 1.7) |
 | PRH-DEV-002 | high | A card was added while the screen was locked (experimental, from 1.7) |
 | PRH-DEV-003 | low | A device was used with this PC for the first time (experimental, from 1.7) |
+| PRH-STORY-001 | critical | Several different signs of an attack belong together (experimental, from 1.8) |
+| PRH-SELF-001 | high | Prohori was ended while the PC ran on (experimental, from 1.8) |
+| PRH-SELF-002 | high | So many events came at once that Prohori missed some (experimental, from 1.8) |
+| PRH-SELF-003 | high | A log that Prohori reads fell silent (experimental, from 1.8) |
+| PRH-SELF-004 | medium | Prohori's policy lets more through than before (experimental, from 1.8) |
+| PRH-LNX-001 | high | A server program of Linux started a shell (experimental, from 1.8) |
+| PRH-LNX-002 | medium | A script from the internet went straight into a Linux shell (experimental, from 1.8) |
+| PRH-LNX-003 | high | A Linux shell was connected to another computer (experimental, from 1.8) |
+| PRH-LNX-004 | high | A program started from memory or a hidden folder on Linux (experimental, from 1.8) |
+| PRH-LNX-005 | high | A protection of Linux was switched off (experimental, from 1.8) |
+| PRH-LNX-006 | high | Logs or the command history of Linux were removed (experimental, from 1.8) |
+| PRH-LNX-007 | medium | A Linux program was made to run as its owner (experimental, from 1.8) |
+| PRH-LNX-008 | medium | A Linux account was made an administrator (experimental, from 1.8) |
+| PRH-LNX-009 | high | The file with the passwords of Linux was read or copied (experimental, from 1.8) |
 | PRH-AWS-001 | high | 5+ failed AWS console sign-ins from one address in 10 minutes (experimental, from 1.2) |
 | PRH-AWS-002 | critical | 3+ failed AWS console sign-ins, then a successful one from the same address, within 30 minutes (experimental, from 1.2) |
 | PRH-AWS-003 | high | The AWS root user signed in or used an access key (experimental, from 1.2) |
