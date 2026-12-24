@@ -29,6 +29,10 @@ The log tools work everywhere. Since v1.8.0 the service also watches a Linux PC,
 **Do I have to write a policy?**
 Not any more, from v1.9.0 on: `prohori policy init --level watch|ask|protect` puts a ready-made one into force, and `prohori policy show` explains it.
 
+**A web page asked me to press Windows+R and paste something. What now?**
+Do not do it: no real page asks for that. If you did, take the PC off the internet and run `prohori help-me program`. From v1.10.0 on, Prohori's service tells you when such a
+command is put into the Run window.
+
 **How do I know that it works on my PC?**
 `prohori drill pc` does three harmless things that look like an attack and shows how soon Prohori alerts (since v1.8.0).
 
