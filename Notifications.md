@@ -40,7 +40,7 @@ notification never stops the pipeline.
 
 ## From the service on your PC
 
-**Coming in v1.9.0.** The background service sends the messages it shows on the screen to the same channels, once an administrator puts a `notify.env` with these
+Since v1.9.0, the background service sends the messages it shows on the screen to the same channels, once an administrator puts a `notify.env` with these
 settings into the folder of its keys. Program names, rule and time are sent; no user name, folder or command line.
 `prohori service test-message` tries every channel.
 

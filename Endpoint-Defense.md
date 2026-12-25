@@ -4,7 +4,7 @@ Prohori is growing into a real-time defender for your own Windows PC: it will wa
 files, the network and devices, and contain a threat early enough to keep its blast radius
 small. It adds to Windows Security; Microsoft Defender stays on.
 
-> **Status:** v1.8.0 released. The background service (since v1.3.0) watches live
+> **Status:** v1.9.0 released. The background service (since v1.3.0) watches live
 > Windows events in observe mode, keeps a tamper-evident audit log and runs the security checkup
 > daily; it acts only when your policy says so, and every action has an undo. The guard for AI
 > coding agents and MCP tools came with v1.4.0 (below). Linux came with v1.8.0 ([[Linux and macOS]]).
@@ -46,7 +46,7 @@ prohori respond approve prop-57  # do it (administrator rights needed)
 prohori respond decline prop-57  # leave it; a downloaded program may then run without a question
 ```
 
-**Coming in v1.9.0:** Prohori tells you by itself. A window on your screen (on Linux a desktop notification) says what it froze or blocked, what it asks,
+**Since v1.9.0:** Prohori tells you by itself. A window on your screen (on Linux a desktop notification) says what it froze or blocked, what it asks,
 and critical alerts: one window at a time, at most six an hour, and none that asks for anything or answers a question. `prohori summary` shows the last
 days in five lines, and once a week you get them as a message.
 
@@ -134,11 +134,11 @@ why. It never acts.
   answer, read as SYSTEM, so every check has one even from an ordinary prompt (`--local` reads
   from your prompt instead).
 - **Installing it:** the service build, `prohori-service-windows-x64.zip`, is attached to the
-  [v1.8.0 release](https://github.com/UtshaBasak/Prohori/releases/tag/v1.8.0); the steps (a
+  [v1.9.0 release](https://github.com/UtshaBasak/Prohori/releases/tag/v1.9.0); the steps (a
   restore point first) are in
   [docs/ENDPOINT.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#installing-it-on-your-pc).
 
-## Coming in v1.9.0: protection you do not have to write
+## Protection you do not have to write (since v1.9.0)
 
 - **[Ready-made policies](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#ready-made-policies):** `prohori policy init --level watch`, `ask` or `protect` puts one into force without a line of YAML, and
   `prohori policy show` tells in plain words what is in force. Begin with `watch`; `protect` can also stop an honest program, until you let it go.
@@ -295,7 +295,7 @@ prohori help-me ransomware -o plan.html    # also as a page to print
 
 - Situations: `scam`, `ransomware`, `account`, `program`, `lost` and `unsure`.
 - The plan needs no internet. Every step names the public guidance it comes from (CISA, NCSC, No More Ransom, Microsoft and
-  others), with telephone numbers for Bangladesh. Coming in v1.9.0: a place to report to in seven more countries.
+  others), with telephone numbers for Bangladesh. Since v1.9.0: a place to report to in seven more countries.
 - After your yes it also looks at the PC, and `--bundle` saves a file for your bank or the police.
 - With the Prohori service running it offers to cut the PC off the network for one hour, to freeze a remote-access program, or
   to quarantine a program you do not know. Each needs your yes and Windows' administrator prompt, and can be taken back

@@ -28,7 +28,7 @@ The log tools work everywhere. Since v1.8.0 the service also watches a Linux PC,
 Linux most of what it does on Windows, and a small service watches a Mac. See [[Linux and macOS]].
 
 **Do I have to write a policy?**
-Not any more, from v1.9.0 on: `prohori policy init --level watch|ask|protect` puts a ready-made one into force, and `prohori policy show` explains it.
+Not any more, since v1.9.0: `prohori policy init --level watch|ask|protect` puts a ready-made one into force, and `prohori policy show` explains it.
 
 **A web page asked me to press Windows+R and paste something. What now?**
 Do not do it: no real page asks for that. If you did, take the PC off the internet and run `prohori help-me program`. From v1.10.0 on, Prohori's service tells you when such a
