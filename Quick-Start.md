@@ -154,6 +154,11 @@ uv run prohori --version
 uv run prohori --help
 ```
 
-## Coming later
+## Coming in v1.10.0
 
-Later releases add `score` (machine learning), `pipeline up` / `down` / `status`, `explain` and `ask`.
+```bash
+prohori file check invoice.zip     # may I open this file?
+prohori mail check message.eml     # is this mail what it seems?
+prohori outdated                   # which of my programs has a hole attackers use now?
+prohori secrets scan               # which files hold keys or passwords in the open?
+```

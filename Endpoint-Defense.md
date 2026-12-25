@@ -149,12 +149,35 @@ why. It never acts.
 - **More closed folders:** `prohori checkup protect FOLDER` has Windows itself let only known programs write there. The checkup says whether there is a backup.
 - **Limits for an AI agent:** so many changes or tokens in one session, then it is paused.
 
-## Coming in v1.10.0: more of what Windows writes down
+## Coming in v1.10.0: seeing more
 
-- **[Five more alerts](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#live-windows-events):** Microsoft Defender found malware, Remote Desktop was switched on, a new account was made, a program for remote access starts for the
-  first time, and a command that a false "I am not a robot" page had you put into the Run window.
-- **PowerShell 7** is watched like Windows PowerShell.
+**Before you open or install something**
+
+| Question | Command |
+|----------|---------|
+| [May I open this file?](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#may-i-open-this-file) Archives, disk images, Office files, PDF, pages, shortcuts | `prohori file check FILE` |
+| [Is this mail what it seems?](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#is-this-mail-what-it-seems) Its origin, its links and what is in its attachments | `prohori mail check MAIL.eml` |
+| [Which of my programs has a hole that attackers use now?](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#programs-with-holes-attackers-use) | `prohori outdated` |
+| [Is this password known from a leak?](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#known-passwords) The password never leaves the PC | `prohori password check --online` |
+| [Which files hold keys or passwords in the open?](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#keys-and-passwords-lying-in-files) It never shows the value | `prohori secrets scan` |
+| [Who talks to whom?](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#the-network-around-you) By program, with signature and blocklists | `prohori connections` |
+| [Which doors does my router hold open?](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#the-network-around-you) | `prohori router` |
+
+**Watched by the service**
+
+- **[Five more alerts](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#live-windows-events) from Windows' own logs:** Microsoft Defender found malware, Remote Desktop was switched on, a new account was made, a program for remote
+  access starts for the first time, and a command that a false "I am not a robot" page had you put into the Run window. PowerShell 7 is watched like Windows PowerShell.
+- **Who follows the keyboard:** Windows itself reports it. Prohori sees which program, never what is typed.
+- **Where programs go:** live connections and names are compared with the blocklists you downloaded (`prohori intel update`), and a program that begins to wait for calls is told.
+- **[Sticks and disk images](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#programs-on-sticks-and-disk-images),** libraries put under honest programs, programs that may read your browser's memory, and documents that get
+  strange endings by the dozen.
+- **[Files you watch](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#files-you-watch):** name them in the policy, and a change is told.
 - **[Has my PC been hacked?](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#has-my-pc-been-hacked)** also looks through the logs of PowerShell, the Task Scheduler, WMI and Remote Desktop.
+
+**A new fix:** `prohori checkup fix encrypted-dns` has Windows 11 ask Quad9 for names, encrypted. Names of known malware and false sites get no answer. The undo is exact.
+
+Some of these need Sysmon; whoever has it runs `prohori service sysmon --install` once more for the new settings. All new rules are experimental: how often they speak falsely in daily use is not
+known yet.
 
 ## Suspicious programs and scripts (since v1.6.0)
 

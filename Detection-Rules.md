@@ -36,6 +36,7 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-NET-001 | medium | Unestablished TCP connections to 25+ different ports from one address in 5 minutes: a port scan (experimental, from 1.2) |
 | PRH-NET-002 | medium | One outbound connection that sent 500 MB or more (experimental, from 1.2) |
 | PRH-NET-003 | low | One outbound connection open for 8 hours or more (experimental, from 1.2) |
+| PRH-NET-004 | medium | A program nobody vouches for waits for calls from the network (experimental, from 1.10) |
 | PRH-WIN-001 | high | 10+ failed Windows sign-ins (4625) from one source in 5 minutes (from 1.2) |
 | PRH-WIN-002 | high | Failed Windows sign-ins for 5+ accounts from one source in 10 minutes (from 1.2) |
 | PRH-WIN-003 | critical | 5+ failed Windows sign-ins, then a successful one from the same source, within 15 minutes (from 1.2) |
@@ -58,6 +59,12 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-WIN-020 | high | A program pretends to be a part of Windows (experimental, from 1.6) |
 | PRH-WIN-021 | high | Something odd was set to start by itself (experimental, from 1.6) |
 | PRH-WIN-022 | medium | A setting that decides where your browser goes was changed (experimental, from 1.6) |
+| PRH-WIN-023 | high | An account became an administrator of this PC (experimental, from 1.9) |
+| PRH-WIN-024 | high | Microsoft Defender found malware on this PC (experimental, from 1.10) |
+| PRH-WIN-025 | medium | Remote Desktop was switched on (experimental, from 1.10) |
+| PRH-WIN-026 | medium | A new account was made on this PC (experimental, from 1.10) |
+| PRH-WIN-027 | medium | A program for remote access runs here for the first time (experimental, from 1.10) |
+| PRH-WIN-028 | high | A command that hides or fetches something was put into the Run window (experimental, from 1.10) |
 | PRH-PROC-001 | high | PowerShell started with an encoded command (from 1.2) |
 | PRH-PROC-002 | high | Word, Excel, Outlook or a browser starting a shell or script host (from 1.2) |
 | PRH-PROC-003 | medium | A new Windows service (from 1.2) |
@@ -76,6 +83,7 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-PRIV-001 | high | A user's program started another one as SYSTEM (experimental, from 1.6) |
 | PRH-PRIV-002 | high | Windows' administrator prompt was bypassed or prepared to be (experimental, from 1.6) |
 | PRH-INJ-001 | high | A program ran its code inside another program (experimental, from 1.6) |
+| PRH-INJ-002 | high | A program loaded a library that may have been put under it (experimental, from 1.10) |
 | PRH-DRV-001 | high | Windows loaded a driver without a valid signature (experimental, from 1.6) |
 | PRH-DRV-002 | high | A driver nobody vouches for was added to this PC (experimental, from 1.7) |
 | PRH-DRV-003 | medium | A driver you had is now signed by somebody new (experimental, from 1.7) |
@@ -84,23 +92,37 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-RANSOM-002 | critical | A program changed or deleted a decoy file (experimental, from 1.6) |
 | PRH-RANSOM-003 | high | One program deleted many documents and pictures (experimental, from 1.6) |
 | PRH-RANSOM-004 | high | Most of your protected files changed or vanished at once (experimental, from 1.6) |
+| PRH-RANSOM-005 | critical | A program replaces documents by unreadable files (experimental, from 1.9) |
+| PRH-RANSOM-006 | high | All of Windows' shadow copies vanished at once (experimental, from 1.9) |
+| PRH-RANSOM-007 | critical | Many documents were made unreadable and renamed (experimental, from 1.10) |
 | PRH-SPREAD-001 | high | One program connected to several computers of your network (experimental, from 1.6) |
 | PRH-SPREAD-002 | medium | One program connected to many ports of one computer (experimental, from 1.6) |
 | PRH-SPREAD-003 | medium | A program or script was written to another computer or as an automatic start of a drive (experimental, from 1.6) |
 | PRH-SPREAD-004 | medium | Another computer tried many ports of this PC (experimental, from 1.6) |
 | PRH-SPREAD-005 | medium | Many computers tried to reach this PC at once (experimental, from 1.6) |
+| PRH-SPREAD-006 | medium | A program was started from a stick or a disk image (experimental, from 1.10) |
+| PRH-SPREAD-007 | high | A program puts programs onto a stick (experimental, from 1.10) |
+| PRH-SPREAD-008 | medium | One computer opened very many connections to a service of this PC (experimental, from 1.10) |
 | PRH-C2-001 | high | A program nobody vouches for reports to the same address at regular times (experimental, from 1.6) |
 | PRH-C2-002 | high | A program that mines cryptocurrency was started or looked up its pool (experimental, from 1.6) |
 | PRH-C2-003 | high | One program looked up many names that do not exist (experimental, from 1.6) |
 | PRH-C2-004 | medium | One program opened a flood of connections to one address (experimental, from 1.6) |
+| PRH-C2-005 | high | A program nobody vouches for reached an address on a blocklist (experimental, from 1.10) |
+| PRH-C2-006 | medium | A program reached an address on a blocklist (experimental, from 1.10) |
+| PRH-C2-007 | high | A program nobody vouches for looked up names a machine made up (experimental, from 1.10) |
 | PRH-LIMIT-001 | medium | A program used more of the PC than your policy allows (experimental, from 1.6) |
 | PRH-SPY-001 | high | A program that is not the browser read its saved passwords or sign-ins (experimental, from 1.7) |
 | PRH-SPY-002 | medium | A program from an open folder read your key files (experimental, from 1.7) |
 | PRH-SPY-003 | high | A program nobody vouches for used your camera or microphone (experimental, from 1.7) |
 | PRH-SPY-004 | low | A program used your camera or microphone for the first time (experimental, from 1.7) |
+| PRH-SPY-005 | high | A program opened a file with false passwords or keys (experimental, from 1.9) |
+| PRH-SPY-006 | high | A program may read the memory of your browser (experimental, from 1.10) |
+| PRH-SPY-007 | high | A program nobody vouches for follows your keyboard (experimental, from 1.10) |
 | PRH-LAN-001 | high | Your router suddenly answers from other hardware (experimental, from 1.7) |
 | PRH-LAN-002 | high | A Wi-Fi you know is protected less than before (experimental, from 1.7) |
 | PRH-LAN-003 | medium | A certificate authority was added to those your PC trusts (experimental, from 1.7) |
+| PRH-LAN-004 | low | You are in a Wi-Fi without a password (experimental, from 1.10) |
+| PRH-LAN-005 | low | A certificate authority your PC trusted was removed (experimental, from 1.10) |
 | PRH-BOOT-001 | high | Another program than Windows' own started this PC (experimental, from 1.7) |
 | PRH-BOOT-002 | high | A program nobody vouches for lies where the PC starts from (experimental, from 1.7) |
 | PRH-BOOT-003 | high | The PC's firmware changed without an update (experimental, from 1.7) |
@@ -108,6 +130,7 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-DEV-001 | medium | A keyboard this PC has never seen was plugged in (experimental, from 1.7) |
 | PRH-DEV-002 | high | A card was added while the screen was locked (experimental, from 1.7) |
 | PRH-DEV-003 | low | A device was used with this PC for the first time (experimental, from 1.7) |
+| PRH-FILE-001 | medium | A file you watch was changed (experimental, from 1.10) |
 | PRH-STORY-001 | critical | Several different signs of an attack belong together (experimental, from 1.8) |
 | PRH-SELF-002 | high | So many events came at once that Prohori missed some (experimental, from 1.8) |
 | PRH-SELF-003 | high | A log that Prohori reads fell silent (experimental, from 1.8) |

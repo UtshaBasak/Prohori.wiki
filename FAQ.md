@@ -33,6 +33,14 @@ Not any more, from v1.9.0 on: `prohori policy init --level watch|ask|protect` pu
 Do not do it: no real page asks for that. If you did, take the PC off the internet and run `prohori help-me program`. From v1.10.0 on, Prohori's service tells you when such a
 command is put into the Run window.
 
+**May I open this attachment?**
+From v1.10.0 on: save it without opening it and run `prohori file check FILE`; for a whole mail, save it as `.eml` and run `prohori mail check MAIL.eml`. Prohori looks into it without
+opening it and says what is odd. "Nothing found" is no promise that a file is harmless.
+
+**Does the password check send my password anywhere?**
+No. Without `--online` nothing is sent at all. With it, five of the 40 characters of the password's fingerprint are sent, which fit several hundred known passwords; the comparison
+happens on your PC.
+
 **How do I know that it works on my PC?**
 `prohori drill pc` does three harmless things that look like an attack and shows how soon Prohori alerts (since v1.8.0).
 

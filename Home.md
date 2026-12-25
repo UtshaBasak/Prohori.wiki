@@ -18,6 +18,8 @@ written in Python that runs on a single laptop using free tools only.
 > the firmware and the devices, looks back for signs of
 > an attack (`prohori check-pc`) and helps when you think you were hacked (`prohori help-me`):
 > [[Endpoint Defense]].
+> Coming next: v1.9.0 (messages on your screen, ready-made policies, a stronger ransomware shield) and v1.10.0 (checks of
+> files, mails, passwords and outdated programs, and 19 more rules).
 > See [[Quick Start]] and [[Roadmap]].
 
 ## What Prohori does
