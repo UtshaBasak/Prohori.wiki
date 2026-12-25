@@ -4,7 +4,7 @@ Prohori is growing into a real-time defender for your own Windows PC: it will wa
 files, the network and devices, and contain a threat early enough to keep its blast radius
 small. It adds to Windows Security; Microsoft Defender stays on.
 
-> **Status:** v1.10.0 released. The background service (since v1.3.0) watches live
+> **Status:** v1.11.0 released. The background service (since v1.3.0) watches live
 > Windows events in observe mode, keeps a tamper-evident audit log and runs the security checkup
 > daily; it acts only when your policy says so, and every action has an undo. The guard for AI
 > coding agents and MCP tools came with v1.4.0 (below). Linux came with v1.8.0 ([[Linux and macOS]]).
@@ -134,7 +134,7 @@ why. It never acts.
   answer, read as SYSTEM, so every check has one even from an ordinary prompt (`--local` reads
   from your prompt instead).
 - **Installing it:** the service build, `prohori-service-windows-x64.zip`, is attached to the
-  [v1.10.0 release](https://github.com/UtshaBasak/Prohori/releases/tag/v1.10.0); the steps (a
+  [v1.11.0 release](https://github.com/UtshaBasak/Prohori/releases/tag/v1.11.0); the steps (a
   restore point first) are in
   [docs/ENDPOINT.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#installing-it-on-your-pc).
 
@@ -179,7 +179,7 @@ why. It never acts.
 Some of these need Sysmon; whoever has it runs `prohori service sysmon --install` once more for the new settings. All new rules are experimental: how often they speak falsely in daily use is not
 known yet.
 
-## Coming in v1.11.0: AI agents, Linux and Macs
+## AI agents, Linux and Macs (since v1.11.0)
 
 - **Hidden orders** in texts your agent reads are recognised by what they do (setting your rules aside, keeping you in the dark, wanting keys moved), not by a list of sentences. On a set of attacks written without
   sight of the guard it stops 31 of 60, before it was 20. Half still pass: keep reading what your agent wants to do.
@@ -412,7 +412,7 @@ asks instead of letting the call through.
   second hook reads the result for hidden instructions aimed at the agent (hidden page text,
   instruction phrases, invisible characters, encoded text) and warns the agent and you; it never
   blocks. `prohori scan FILE...` checks saved pages and files the same way (exit code 3 when
-  something is found). Measured on a labelled set of 48 files: 91.3 % precision, 87.5 % recall.
+  something is found). Measured on a labelled set of 48 files: 92 % precision, 96 % recall.
 - **MCP servers behind a proxy:** `prohori mcp wrap FILE --write` runs each local MCP server
   through Prohori's proxy. Each tool's description is pinned by its hash the first time; if a
   server changes or adds a tool later, or its first descriptions carry hidden instructions, the

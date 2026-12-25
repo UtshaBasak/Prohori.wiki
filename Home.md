@@ -6,7 +6,7 @@ reports, with honest machine-learning evaluation and a streaming data pipeline.*
 *Prohori* is Bengali for "guard". It is a defensive security-operations toolkit
 written in Python that runs on a single laptop using free tools only.
 
-> **Status: stable (v1.10.0 on [PyPI](https://pypi.org/project/prohori/) and as a
+> **Status: stable (v1.11.0 on [PyPI](https://pypi.org/project/prohori/) and as a
 > [Docker image](https://github.com/UtshaBasak/Prohori/pkgs/container/prohori)).** `prohori demo`
 > and `prohori triage` take a log file to scored incidents and shareable reports. On top of that
 > core: anomaly detection ([[Anomaly Detection]]), evaluated flow models ([[Model Card]]), the
@@ -18,8 +18,8 @@ written in Python that runs on a single laptop using free tools only.
 > the firmware and the devices, looks back for signs of
 > an attack (`prohori check-pc`) and helps when you think you were hacked (`prohori help-me`):
 > [[Endpoint Defense]].
-> New in v1.10.0: checks of files, mails, passwords and outdated programs, live connections against blocklists, and 19 more
-> rules. Coming next: v1.11.0 (AI agents held closer, most of the service on Linux, and a small service for Macs).
+> New in v1.11.0: AI agents and their MCP servers held closer, most of the service on Linux, and a small service for Macs.
+> Coming next: v1.12.0 (every rule and command tested once more as a user gets it, and what a security review found).
 > See [[Quick Start]] and [[Roadmap]].
 
 ## What Prohori does
@@ -31,7 +31,7 @@ written in Python that runs on a single laptop using free tools only.
 5. **Reports** each incident as a shareable Markdown, HTML or JSON document.
 6. **Streams and stores** events through a message queue and a warehouse for dashboards.
 7. **Explains** incidents in plain language through an optional, safety-constrained LLM assistant.
-8. **Defends** a Windows PC, and in part a Linux PC: a background service, a security checkup, a guard for AI coding agents, checks of links,
+8. **Defends** a Windows PC, a Linux PC and in part a Mac: a background service, a security checkup, a guard for AI coding agents, checks of links,
    downloads, extensions and packages, and a guided plan for "I think I've been hacked".
 
 On logs, Prohori only **recommends** actions, and it never touches remote systems. On your own PC it acts
@@ -45,7 +45,7 @@ only when your policy says so or after your yes, and every containment action ca
 | Try it out | [[Quick Start]] |
 | Get help because you think you were hacked | [[Endpoint Defense]]: `prohori help-me` |
 | Protect a Windows PC or guard AI coding agents | [[Endpoint Defense]] |
-| Watch a Linux PC, or check a Mac (from v1.11.0 on: watch it) | [[Linux and macOS]] |
+| Watch a Linux PC or a Mac | [[Linux and macOS]] |
 | Look after several PCs together | [[Several PCs]] |
 | Check packages, AI models, links and extensions | [[Supply Chain]] |
 | Understand the design | [[Architecture]] |

@@ -74,7 +74,7 @@ uv run prohori detect samples/logs/auth.log                     # brute-force al
 uv run prohori detect samples/logs/access.log                   # probes and injection attempts
 uv run prohori detect samples/logs/app-security.jsonl --format json > alerts.jsonl
 uv run prohori detect my.log --rules my-rules/                  # add your own rules
-uv run prohori rules list                                       # the built-in rules (155 in v1.10.0)
+uv run prohori rules list                                       # the built-in rules (158 in v1.11.0)
 ```
 
 `prohori detect` parses the file and runs the built-in detection rules (plus any `--rules`). It
@@ -163,7 +163,7 @@ prohori outdated                   # which of my programs has a hole attackers u
 prohori secrets scan               # which files hold keys or passwords in the open?
 ```
 
-## Coming in v1.11.0
+## Linux, Macs and AI agents (since v1.11.0)
 
 ```bash
 sudo /opt/prohori/bin/prohori check-pc     # has my Linux PC been hacked?
