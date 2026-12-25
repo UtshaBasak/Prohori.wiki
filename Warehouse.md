@@ -31,7 +31,7 @@ on are indexed.
 | `model_performance` | Flow-model metrics per evaluation, and the change since the last one |
 
 Precision and time to detect need the simulator's labels (`prohori pipeline load-labels LOG`).
-Model results come from `prohori pipeline load-results results/ml_*.json`.
+Model results come from `prohori pipeline load-results results/ml_unsw-nb15.json results/ml_cicids2017.json`.
 
 From 1.1, alerts a suppression silenced are stored too: `stg_alerts.suppression_id` names the
 entry, and the marts count only the alerts an analyst sees, with suppressed ones counted apart

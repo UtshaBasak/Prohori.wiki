@@ -1,13 +1,14 @@
 # Endpoint Defense
 
-Prohori is growing into a real-time defender for your own Windows PC: it will watch processes,
-files, the network and devices, and contain a threat early enough to keep its blast radius
-small. It adds to Windows Security; Microsoft Defender stays on.
+Prohori is a real-time defender for your own Windows PC, and for a Linux PC: it watches processes,
+files and the network (on Windows also devices) and can contain a threat early enough to keep its
+blast radius small. On a Mac it watches and tells. It adds to Windows Security; Microsoft Defender stays on.
 
 > **Status:** v1.11.0 released. The background service (since v1.3.0) watches live
 > Windows events in observe mode, keeps a tamper-evident audit log and runs the security checkup
 > daily; it acts only when your policy says so, and every action has an undo. The guard for AI
-> coding agents and MCP tools came with v1.4.0 (below). Linux came with v1.8.0 ([[Linux and macOS]]).
+> coding agents and MCP tools came with v1.4.0 (below). Linux came with v1.8.0 and Macs with v1.11.0
+> ([[Linux and macOS]]).
 
 ## Safety first
 
@@ -62,14 +63,15 @@ why. It never acts.
   machine, never on a real one.
 - **A low-latency path:** endpoint events are checked by the rules the moment they arrive, and
   each alert gets its policy decision at once. Prohori's own share of the time from event to
-  decision is about a quarter of a millisecond at the 95th percentile, measured with every
+  decision is under 2 milliseconds at the 95th percentile, measured with every
   built-in rule loaded. The target is 50 ms.
 - **Scenarios:** scripted attacks replayed on the fake PC, with the alerts and decisions they
   should lead to.
 - **A tamper-evident audit log:** every alert and decision can be recorded so that any
   changed, removed, reordered or cut-off record is caught (`prohori audit verify`, which names
   the first broken record). It survives crashes and can keep a copy of its checkpoints on a
-  second drive. Its signing key is kept in Windows Credential Manager.
+  second drive. Its signing key is kept in Windows Credential Manager; the installed service keeps
+  its own in a file that only SYSTEM and administrators can read.
 - **A response engine, with a Windows backend tested on GitHub's Windows machines:** every policy action can be
   carried out and undone. Each action is checked again on the live machine, written to the
   audit log before it runs, and undone at the next start if Prohori stopped part-way. Network
@@ -101,7 +103,7 @@ why. It never acts.
 - **Live Windows events:** the service reads Windows' own logs as they are written (Security,
   PowerShell, Task Scheduler, Microsoft Defender, System, and Sysmon when it is installed) and
   checks every event at once. On a GitHub test machine an alert follows the event in under a
-  second (0.8 s at the 95th percentile). It ignores what Prohori itself does, keeps its place in
+  second (0.67 s at the 95th percentile in one measured run). It ignores what Prohori itself does, keeps its place in
   each log across restarts, and `prohori service status` lists what it cannot see: no Sysmon,
   or a Windows logging setting that is off.
 - **Sysmon set-up:** `prohori service sysmon` says whether this PC has Sysmon (installed, or
@@ -114,12 +116,12 @@ why. It never acts.
   95th percentile), almost all of it Sysmon's own delay; Prohori adds about 6 ms.
 - **Without Sysmon or process logging,** Prohori lists running processes once a second, and the
   status warns that programs running for less than a second are missed.
-- **Security checkup:** `prohori checkup` shows which of 33 Windows protections are on
+- **Security checkup:** `prohori checkup` shows which of 34 Windows protections are on
   (antivirus, SmartScreen and Smart App Control, firewall, memory integrity, Secure Boot, drive
   encryption, updates, UAC, SMBv1, Remote Desktop, logging and more), what each one is for, and
   what to do about those that are not, most important first. It only reads; anything it cannot
   read says so instead of guessing.
-- **Fixes:** for 21 of the findings, `prohori checkup fix ID` asks the service to change the
+- **Fixes:** for 22 of the findings, `prohori checkup fix ID` asks the service to change the
   setting, and `prohori checkup fix --undo ID` puts it back. Each fix writes the old values to
   the audit log before it changes anything, reads the setting back, runs the check again, and
   puts everything back if the check still fails. A setting held by a group policy, or one the
@@ -159,7 +161,7 @@ why. It never acts.
 | [Is this mail what it seems?](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#is-this-mail-what-it-seems) Its origin, its links and what is in its attachments | `prohori mail check MAIL.eml` |
 | [Which of my programs has a hole that attackers use now?](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#programs-with-holes-attackers-use) | `prohori outdated` |
 | [Is this password known from a leak?](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#known-passwords) The password never leaves the PC | `prohori password check --online` |
-| [Which files hold keys or passwords in the open?](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#keys-and-passwords-lying-in-files) It never shows the value | `prohori secrets scan` |
+| [Which files hold keys or passwords in the open?](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#keys-and-passwords-lying-in-files) It never shows the value | `prohori secrets scan FOLDER` |
 | [Who talks to whom?](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#the-network-around-you) By program, with signature and blocklists | `prohori connections` |
 | [Which doors does my router hold open?](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#the-network-around-you) | `prohori router` |
 
@@ -213,17 +215,17 @@ about a second is over before the hold.
 The service recognises more of what malicious programs do. It alerts; it freezes or blocks only when your policy says so. All of it is
 new and marked experimental. Most needs Sysmon: run `prohori service sysmon --install` again after updating.
 
-- **[Programs nobody vouches for](https://github.com/UtshaBasak/Prohori/blob/v1.6.0/docs/ENDPOINT.md#programs-nobody-vouches-for):** the first start of a program without a trusted signature, and programs
+- **[Programs nobody vouches for](https://github.com/UtshaBasak/Prohori/blob/v1.11.0/docs/ENDPOINT.md#programs-nobody-vouches-for):** the first start of a program without a trusted signature, and programs
   that pretend to be a part of Windows.
-- **[Ransomware](https://github.com/UtshaBasak/Prohori/blob/v1.6.0/docs/ENDPOINT.md#ransomware):** `prohori decoys place` puts small hidden files among yours; a program that changes one gives itself
+- **[Ransomware](https://github.com/UtshaBasak/Prohori/blob/v1.11.0/docs/ENDPOINT.md#ransomware):** `prohori decoys place` puts small hidden files among yours; a program that changes one gives itself
   away. An alert also comes when Windows' own backups are destroyed.
-- **[The vault](https://github.com/UtshaBasak/Prohori/blob/v1.6.0/docs/ENDPOINT.md#the-vault):** older versions of the folders your policy names, where your programs cannot change them.
+- **[The vault](https://github.com/UtshaBasak/Prohori/blob/v1.11.0/docs/ENDPOINT.md#the-vault):** older versions of the folders your policy names, where your programs cannot change them.
   `prohori vault list` and `prohori vault restore` bring them back.
-- **[What starts by itself](https://github.com/UtshaBasak/Prohori/blob/v1.6.0/docs/ENDPOINT.md#what-starts-by-itself):** `prohori startup list`, with alerts for odd new entries and for a changed proxy, DNS
+- **[What starts by itself](https://github.com/UtshaBasak/Prohori/blob/v1.11.0/docs/ENDPOINT.md#what-starts-by-itself):** `prohori startup list`, with alerts for odd new entries and for a changed proxy, DNS
   server or browser policy.
-- **[Spreading to other computers](https://github.com/UtshaBasak/Prohori/blob/v1.6.0/docs/ENDPOINT.md#spreading-to-other-computers)** and other computers that probe this one.
-- **[Programs that take orders](https://github.com/UtshaBasak/Prohori/blob/v1.6.0/docs/ENDPOINT.md#programs-that-take-orders):** reports at regular times, miners, floods of connections.
-- **[Limits for programs](https://github.com/UtshaBasak/Prohori/blob/v1.6.0/docs/ENDPOINT.md#limits-for-programs):** slow down or freeze what uses too much of the PC.
+- **[Spreading to other computers](https://github.com/UtshaBasak/Prohori/blob/v1.11.0/docs/ENDPOINT.md#spreading-to-other-computers)** and other computers that probe this one.
+- **[Programs that take orders](https://github.com/UtshaBasak/Prohori/blob/v1.11.0/docs/ENDPOINT.md#programs-that-take-orders):** reports at regular times, miners, floods of connections.
+- **[Limits for programs](https://github.com/UtshaBasak/Prohori/blob/v1.11.0/docs/ENDPOINT.md#limits-for-programs):** slow down or freeze what uses too much of the PC.
 
 **Update from 1.3.0 to 1.5.0:** these versions could overlook a program for ten minutes when Windows gave it the process number of an
 ended helper of Prohori. Since 1.6.0 this is closed. Run `prohori service uninstall` (your policy and audit log are kept), then install the new
@@ -233,15 +235,15 @@ build.
 
 New and marked experimental. None of it needs Sysmon. What is on the PC when the service looks for the first time counts as known.
 
-- **[Saved passwords and keys](https://github.com/UtshaBasak/Prohori/blob/v1.7.0/docs/ENDPOINT.md#saved-passwords-and-keys):** `prohori credentials watch` has Windows record who reads your browsers'
+- **[Saved passwords and keys](https://github.com/UtshaBasak/Prohori/blob/v1.11.0/docs/ENDPOINT.md#saved-passwords-and-keys):** `prohori credentials watch` has Windows record who reads your browsers'
   passwords and your key files; the service alerts when a strange program does. The first read is seen, not prevented.
   `prohori credentials find DIR` shows which files hold a key in plain text, never the key itself.
-- **[Camera and microphone](https://github.com/UtshaBasak/Prohori/blob/v1.7.0/docs/ENDPOINT.md#camera-and-microphone):** `prohori senses` shows who used them. Prohori itself records nothing.
-- **[The network around you](https://github.com/UtshaBasak/Prohori/blob/v1.7.0/docs/ENDPOINT.md#the-network-around-you):** alerts for a router that suddenly answers from other hardware, a false Wi-Fi
+- **[Camera and microphone](https://github.com/UtshaBasak/Prohori/blob/v1.11.0/docs/ENDPOINT.md#camera-and-microphone):** `prohori senses` shows who used them. Prohori itself records nothing.
+- **[The network around you](https://github.com/UtshaBasak/Prohori/blob/v1.11.0/docs/ENDPOINT.md#the-network-around-you):** alerts for a router that suddenly answers from other hardware, a false Wi-Fi
   and a new certificate authority. `prohori neighbours refuse` closes this PC to other devices of the network, `allow` takes it back.
-- **[What the PC starts from](https://github.com/UtshaBasak/Prohori/blob/v1.7.0/docs/ENDPOINT.md#what-the-pc-starts-from)** and **[new drivers](https://github.com/UtshaBasak/Prohori/blob/v1.7.0/docs/ENDPOINT.md#new-drivers):** changes of the firmware, the boot programs
+- **[What the PC starts from](https://github.com/UtshaBasak/Prohori/blob/v1.11.0/docs/ENDPOINT.md#what-the-pc-starts-from)** and **[new drivers](https://github.com/UtshaBasak/Prohori/blob/v1.11.0/docs/ENDPOINT.md#new-drivers):** changes of the firmware, the boot programs
   and the drivers. They are told, never removed.
-- **[What is plugged in](https://github.com/UtshaBasak/Prohori/blob/v1.7.0/docs/ENDPOINT.md#what-is-plugged-in):** new keyboards, disks and cards. Your policy can lock the screen for a new keyboard.
+- **[What is plugged in](https://github.com/UtshaBasak/Prohori/blob/v1.11.0/docs/ENDPOINT.md#what-is-plugged-in):** new keyboards, disks and cards. Your policy can lock the screen for a new keyboard.
 
 A new keyboard or card, a false Wi-Fi and a firmware update were tested with made-up data only, not yet with real devices.
 
@@ -255,7 +257,7 @@ prohori story show story-1                      # what started it, the alerts, w
 prohori story show story-1 -f html -o story.html
 ```
 
-- **[Several signs together](https://github.com/UtshaBasak/Prohori/blob/v1.8.0/docs/ENDPOINT.md#one-story):** when alerts of three different kinds belong to one story, PRH-STORY-001 says so once. A policy can
+- **[Several signs together](https://github.com/UtshaBasak/Prohori/blob/v1.11.0/docs/ENDPOINT.md#one-story):** when alerts of three different kinds belong to one story, PRH-STORY-001 says so once. A policy can
   answer that alone, so you are asked only when it is serious.
 - A story is kept on this PC. As a page or PDF, account names and known keys are replaced; read it before you share it.
 
@@ -263,11 +265,11 @@ prohori story show story-1 -f html -o story.html
 
 `prohori drill pc` does three harmless things that look like steps of an attack, and shows how soon the service alerts. It needs no administrator and
 no network, touches none of your files and takes everything away again. `prohori drill agents` does the same for the guard of your AI agents.
-[How soon Prohori answers](https://github.com/UtshaBasak/Prohori/blob/v1.8.0/docs/ENDPOINT.md#try-it-yourself) to 14 kinds of attack was measured on GitHub's machines.
+[How soon Prohori answers](https://github.com/UtshaBasak/Prohori/blob/v1.11.0/docs/ENDPOINT.md#try-it-yourself) to 14 kinds of attack was measured on GitHub's machines.
 
 ## Attacks on Prohori itself (since v1.8.0)
 
-The service [alerts](https://github.com/UtshaBasak/Prohori/blob/v1.8.0/docs/ENDPOINT.md#attacks-on-prohori-itself) when it was ended while the PC ran on, when a flood made it miss events, when a log it reads fell
+The service [alerts](https://github.com/UtshaBasak/Prohori/blob/v1.11.0/docs/ENDPOINT.md#attacks-on-prohori-itself) when it was ended while the PC ran on, when a flood made it miss events, when a log it reads fell
 silent, and when its policy lets more through than before. Somebody with administrator rights can still switch it off; you will know.
 
 **Update from 1.3.0 to 1.7.0:** taking back a quarantine followed links, so that a program could have a file put into a system folder. 1.8.0 closes this.
@@ -342,8 +344,8 @@ asks instead of letting the call through.
 - **Measured, misses included:** a benchmark of synthetic attacks and ordinary work shows how much the
   guard stops, what it misses and why, and how often it asks for nothing
   ([results](https://github.com/UtshaBasak/Prohori/blob/main/docs/AGENT_BENCHMARK.md)).
-- **Try your own set-up:** `prohori drill agents` describes harmless versions of agent attacks to the hook
-  in your Claude Code settings and shows what it answers. Nothing described is carried out.
+- **Try your own set-up:** `prohori drill agents` describes harmless versions of agent attacks to every
+  hook that is set up, to the guarded shell and to the MCP proxy, and shows what they answer. Nothing described is carried out.
 - **Packages an agent installs** are checked first: look-alike names are asked about, packages known to be
   malicious are refused ([[Supply Chain]]).
 - **Passwords and keys stay in:** a command that would send one of 25 kinds of secret out is
@@ -443,8 +445,8 @@ pins an MCP package at an exact version, makes Ollama listen on this PC only, or
 server's key out of the settings file into Windows Credential Manager. A moved key is replaced
 by a reference that Prohori's MCP proxy reads when it starts the server, and it is never
 written anywhere else. Each fix is recorded before it is made, and `prohori agents fix --undo
-FIX` takes it back without overwriting anything you changed since. Only plain JSON settings
-files are changed.
+FIX` takes it back without overwriting anything you changed since. Of settings files, only
+plain JSON ones are changed; the Ollama fix changes your user environment (`OLLAMA_HOST`).
 
 Details: the threat coverage table, safety rules R1 to R12, speed targets, the full policy
 format and recovery are in

@@ -19,16 +19,17 @@ written in Python that runs on a single laptop using free tools only.
 > an attack (`prohori check-pc`) and helps when you think you were hacked (`prohori help-me`):
 > [[Endpoint Defense]].
 > New in v1.11.0: AI agents and their MCP servers held closer, most of the service on Linux, and a small service for Macs.
-> Coming next: v1.12.0 (every rule and command tested once more as a user gets it, and what a security review found).
+> Coming next: v1.12.0 (for every rule how it was tested, every command tried once more as a user gets it, and what a
+> security review found).
 > See [[Quick Start]] and [[Roadmap]].
 
 ## What Prohori does
 
-1. **Parses** web-app, web-server and Linux authentication logs into one common event schema.
+1. **Parses** web-app, web-server, Linux, Windows, network and cloud logs into one common event schema.
 2. **Detects** suspicious activity with readable YAML rules and machine-learning models.
 3. **Enriches** indicators such as IP addresses with geolocation and reputation data.
 4. **Groups** related alerts into scored incidents mapped to MITRE ATT&CK.
-5. **Reports** each incident as a shareable Markdown, HTML or JSON document.
+5. **Reports** each incident as a shareable Markdown, HTML, JSON, CSV or PDF document.
 6. **Streams and stores** events through a message queue and a warehouse for dashboards.
 7. **Explains** incidents in plain language through an optional, safety-constrained LLM assistant.
 8. **Defends** a Windows PC, a Linux PC and in part a Mac: a background service, a security checkup, a guard for AI coding agents, checks of links,
@@ -59,7 +60,7 @@ only when your policy says so or after your yes, and every containment action ca
 | Get the ML datasets and see the leakage controls | [[Datasets]] |
 | See how the flow models perform and fail | [[Model Card]] |
 | Flag unusual source IPs in your logs | [[Anomaly Detection]] |
-| Contribute code | [[Development Guide]] and [[Testing]] |
+| Set up and test the code (outside code contributions are not accepted) | [[Development Guide]] and [[Testing]] |
 | Understand the security posture | [[Security Model]] |
 | Look up a term | [[Glossary]] |
 | Find answers to common questions | [[FAQ]] |

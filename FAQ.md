@@ -7,7 +7,7 @@ No. It is a compact, laptop-sized toolkit for learning, small deployments and of
 No. Everything works offline. Enrichment and the LLM analyst use optional free tiers.
 
 **Will it block attackers automatically?**
-On logs, no: Prohori recommends actions and a human decides. On your own Windows PC the Prohori service can act, but
+On logs, no: Prohori recommends actions and a human decides. On your own Windows or Linux PC the Prohori service can act (on a Mac it can do little), but
 only under a policy you put into force or after your yes, and every containment action can be taken back. See [[Endpoint Defense]].
 
 **I think I've been hacked. Can Prohori help?**
@@ -15,7 +15,7 @@ Yes. `prohori help-me` says what to do, in order and in plain words, in English 
 general advice from public guidance; if you are in doubt, ask a professional or somebody you trust.
 
 **Does it protect me from ransomware?**
-Partly, on Windows with the service and Sysmon (since v1.6.0). Decoy files give away a program that changes one file after the other, your policy
+Partly, on Windows with the service and Sysmon (since v1.6.0), and on Linux (since v1.11.0). Decoy files give away a program that changes one file after the other, your policy
 can freeze it, and the vault keeps older versions of the folders you name. Some files are lost before it is frozen, so keep a backup that
 is not connected to the PC. Leave Microsoft Defender on.
 

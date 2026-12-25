@@ -1,7 +1,7 @@
 # Several PCs without a server
 
-> Since v1.8.0. For a small office or a family with a few Windows PCs. The full guide is
-> [docs/TEAM.md](https://github.com/UtshaBasak/Prohori/blob/v1.8.0/docs/TEAM.md).
+> Since v1.8.0. For a small office or a family with a few PCs: Windows, and since v1.11.0 Linux and Macs too. The full guide is
+> [docs/TEAM.md](https://github.com/UtshaBasak/Prohori/blob/v1.11.0/docs/TEAM.md).
 
 Somebody who tries one common password on several PCs stays below what is suspicious on any of them. Put together, it shows. Each PC writes a sealed
 file, one laptop reads all of them. Prohori sends nothing; the files travel on a USB stick or through a shared folder.

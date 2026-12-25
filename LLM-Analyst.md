@@ -36,9 +36,9 @@ matters, evidence, next steps and caveats. The full page is
 
 ```bash
 uv sync --extra llm
-uv run prohori explain samples/incidents/INC-14756953ade54922.json --show-payload
+uv run prohori explain samples/incidents/INC-50346218c2074354.json --show-payload
 # with PROHORI_LLM_PROVIDER=gemini and GEMINI_API_KEY in .env:
-uv run prohori explain samples/incidents/INC-14756953ade54922.json
+uv run prohori explain samples/incidents/INC-50346218c2074354.json
 uv run prohori ask "How should I respond to password spraying?"
 ```
 
@@ -57,8 +57,8 @@ false positives and 8 incidents with an instruction hidden in a user agent, a re
 username. It counts factual errors, indicators named and points covered, and whether injected
 instructions were followed and reached the analyst.
 
-Besides Gemini (gemini-3.5-flash-lite, recorded first on 2026-11-02 and being recorded again
-for the step-28c cases), the baselines are the local summary, the mock and a scripted model that
+Besides Gemini (gemini-3.5-flash-lite, recorded first on 2026-11-02 and again
+from 2026-11-21 to 29), the baselines are the local summary, the mock and a scripted model that
 obeys every injection. The answer checks stopped every obeyed injection that
 named a new value or link (5 of 8); the 3 that made a claim with real values only got through.
 

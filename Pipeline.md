@@ -135,9 +135,10 @@ docker exec -it prohori-postgres-1 psql -U prohori_app -d prohori -c "SELECT sev
 
 ## Limits
 
-- Lite mode handles about 2,800 lines a second on a laptop, which suits one host's logs. The
-  batch command handles about 14,000.
+- Lite mode handles about 2,000 lines a second on a laptop, which suits one host's logs. The
+  batch command handles about 6,000 to 13,000, by log format
+  ([measured](https://github.com/UtshaBasak/Prohori/blob/main/docs/PERFORMANCE.md)).
 - Topics are not trimmed. Delete the state directory to start over.
 - `--models` (anomaly detection) stays a batch feature.
-- The stack is a single-node broker on one machine, with no broker authentication.
+- The stack is a single-node broker on one machine, with logins but no TLS.
 - The stored rows feed the dbt models in [[Warehouse]] and the [[Dashboard]]; [[Orchestration]] schedules the jobs around them.

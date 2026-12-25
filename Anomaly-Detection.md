@@ -31,7 +31,7 @@ On the simulator's held-out attacks (cut-offs were chosen on the default variant
 
 | Detector | Attacks caught | False alerts a run | Caught only by it |
 |----------|------:|------:|------:|
-| Detection rules | 40/40 | 6.92 | - |
+| Detection rules | 40/40 | 7.28 | - |
 | Robust z-score | 20/40 | 0.05 | 0 |
 | Isolation Forest | 17/40 | 0.03 | 0 |
 

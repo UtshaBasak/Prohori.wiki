@@ -1,6 +1,6 @@
 # Datasets
 
-The machine-learning track (v0.2.0, in progress) trains flow-based detectors on two public
+The machine-learning track (since v0.2.0) trains flow-based detectors on two public
 intrusion-detection datasets. Neither is shipped with Prohori: you download them into the
 git-ignored `data/` directory. The full reference is
 [`docs/DATASETS.md`](https://github.com/UtshaBasak/Prohori/blob/main/docs/DATASETS.md).

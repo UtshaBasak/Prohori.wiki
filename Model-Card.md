@@ -1,6 +1,6 @@
 # Model Card
 
-Prohori's first flow detectors (v0.2.0, in progress): gradient boosting, trained on labelled
+Prohori's first flow detectors (since v0.2.0): gradient boosting, trained on labelled
 flows, and an Isolation Forest trained on benign flows only. Both are trained and tested on
 UNSW-NB15 and the improved CIC-IDS-2017 after the leakage controls described on [[Datasets]].
 The full card, with every table, is

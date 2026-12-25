@@ -3,10 +3,10 @@
 `prohori report` turns an incident into a document you can read, share or archive.
 
 ```bash
-uv run prohori report samples/incidents/INC-14756953ade54922.json                  # Markdown
-uv run prohori report samples/incidents/INC-14756953ade54922.json -f html -o report.html
-uv run prohori report samples/incidents/INC-14756953ade54922.json -f csv -o timeline.csv
-uv run prohori report samples/incidents/INC-14756953ade54922.json -f pdf -o report.pdf   # pdf extra
+uv run prohori report samples/incidents/INC-50346218c2074354.json                  # Markdown
+uv run prohori report samples/incidents/INC-50346218c2074354.json -f html -o report.html
+uv run prohori report samples/incidents/INC-50346218c2074354.json -f csv -o timeline.csv
+uv run prohori report samples/incidents/INC-50346218c2074354.json -f pdf -o report.pdf   # pdf extra
 uv run prohori report incidents.jsonl --incident INC-597217faa07b7dc8              # pick one
 ```
 

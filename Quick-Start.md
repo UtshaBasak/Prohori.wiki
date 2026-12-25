@@ -123,8 +123,8 @@ See [[Incidents]] for how grouping and scoring work.
 ## Write a report
 
 ```bash
-uv run prohori report samples/incidents/INC-14756953ade54922.json -f html -o report.html
-uv run prohori report samples/incidents/INC-14756953ade54922.json --redact-ips -o shareable.md
+uv run prohori report samples/incidents/INC-50346218c2074354.json -f html -o report.html
+uv run prohori report samples/incidents/INC-50346218c2074354.json --redact-ips -o shareable.md
 ```
 
 `prohori report` renders an incident as Markdown (default), a self-contained HTML page, JSON or a
@@ -160,7 +160,7 @@ uv run prohori --help
 prohori file check invoice.zip     # may I open this file?
 prohori mail check message.eml     # is this mail what it seems?
 prohori outdated                   # which of my programs has a hole attackers use now?
-prohori secrets scan               # which files hold keys or passwords in the open?
+prohori secrets scan Documents     # which files hold keys or passwords in the open?
 ```
 
 ## Linux, Macs and AI agents (since v1.11.0)

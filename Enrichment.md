@@ -38,7 +38,7 @@ uv run prohori intel lookup 203.0.113.7 login-bank.example
 With a free abuse.ch account, set `ABUSECH_AUTH_KEY` in `.env` and Prohori downloads abuse.ch's
 list as a signed-in user, as their terms describe; the key is sent to abuse.ch only.
 
-`prohori intel update` is the only command that downloads, and only when you run it. After that,
+`prohori intel update` is the only command that downloads these lists, and only when you run it. After that,
 `enrich`, `incidents`, `triage` and the pipeline read the stored lists offline. Each list comes
 from its publisher's fixed address, redirects are refused, a broken download never replaces a
 good list, and Spamhaus is fetched at most once a day, as its terms ask. You can also add your
