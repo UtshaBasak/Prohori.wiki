@@ -162,3 +162,13 @@ prohori mail check message.eml     # is this mail what it seems?
 prohori outdated                   # which of my programs has a hole attackers use now?
 prohori secrets scan               # which files hold keys or passwords in the open?
 ```
+
+## Coming in v1.11.0
+
+```bash
+sudo /opt/prohori/bin/prohori check-pc     # has my Linux PC been hacked?
+prohori help-me                            # the steps fit Linux as well
+prohori startup list --new --odd           # what starts by itself, on Linux and Macs too
+prohori decoys place                       # hidden files that give ransomware away, on Linux too
+prohori drill agents                       # tries every way into your AI agents, harmlessly
+```

@@ -25,4 +25,7 @@ Check packages, lockfiles, AI model files and browser extensions before they cau
   signature (PRH-WIN-018); a playbook in your policy can hold it until you let it run. `prohori downloads check FILE`
   says where a file came from.
 
+**Coming in v1.11.0:** Rust and Go as well (`prohori pkg check -e crates NAME`, `-e go`, `Cargo.lock` and `go.sum`), and with `--online` who published the newest version: somebody new, or by hand after versions that
+were built in public, as after a stolen account.
+
 "Nothing found" never means "safe": it means that nothing was found.

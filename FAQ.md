@@ -24,7 +24,8 @@ No. It reads Windows' own notes of which program used the camera or microphone, 
 file. It opens neither (since v1.7.0).
 
 **Does it work on Linux and on a Mac?**
-The log tools work everywhere. Since v1.8.0 the service also watches a Linux PC, and `prohori checkup` reads Linux and macOS. See [[Linux and macOS]].
+The log tools work everywhere. Since v1.8.0 the service also watches a Linux PC, and `prohori checkup` reads Linux and macOS. From v1.11.0 on it does on
+Linux most of what it does on Windows, and a small service watches a Mac. See [[Linux and macOS]].
 
 **Do I have to write a policy?**
 Not any more, from v1.9.0 on: `prohori policy init --level watch|ask|protect` puts a ready-made one into force, and `prohori policy show` explains it.

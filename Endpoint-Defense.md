@@ -179,6 +179,15 @@ why. It never acts.
 Some of these need Sysmon; whoever has it runs `prohori service sysmon --install` once more for the new settings. All new rules are experimental: how often they speak falsely in daily use is not
 known yet.
 
+## Coming in v1.11.0: AI agents, Linux and Macs
+
+- **Hidden orders** in texts your agent reads are recognised by what they do (setting your rules aside, keeping you in the dark, wanting keys moved), not by a list of sentences. On a set of attacks written without
+  sight of the guard it stops 31 of 60, before it was 20. Half still pass: keep reading what your agent wants to do.
+- **MCP servers held closer:** the service keeps a fingerprint of what you approved, and a server ends with its proxy.
+- **`prohori agents fix`** can have an agent ask again, narrow an allow-list, keep other users from its files and pin a server to a commit; each fix can be undone.
+- **`prohori drill agents`** tries every way in, without harming anything.
+- **Linux and Macs:** see [[Linux and macOS]].
+
 ## Suspicious programs and scripts (since v1.6.0)
 
 Eleven rules (PRH-EXEC-001 to PRH-EXEC-011, [[Detection Rules]]) look at how programs are started and at what PowerShell

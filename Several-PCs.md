@@ -14,6 +14,8 @@ prohori team report E:\reception.prohori E:\office.prohori --key team.key -o tea
 prohori team word amina --key team.key                                         # which code word stands for amina
 ```
 
+**Coming in v1.11.0:** Linux PCs and Macs as well. They give their sign-ins over SSH and uses of `sudo`.
+
 - **Names become code words** (accounts, PCs, email addresses). Addresses on the internet stay, since nothing could be joined without them.
 - **The files are encrypted and signed** with the key. Whoever has the key can read them, so keep it apart from the files.
 - **An administrator of a PC** can change its logs before they are collected. A signature shows who sealed them, not that they are true.

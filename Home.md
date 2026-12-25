@@ -45,7 +45,7 @@ only when your policy says so or after your yes, and every containment action ca
 | Try it out | [[Quick Start]] |
 | Get help because you think you were hacked | [[Endpoint Defense]]: `prohori help-me` |
 | Protect a Windows PC or guard AI coding agents | [[Endpoint Defense]] |
-| Watch a Linux PC, or check a Mac | [[Linux and macOS]] |
+| Watch a Linux PC, or check a Mac (from v1.11.0 on: watch it) | [[Linux and macOS]] |
 | Look after several PCs together | [[Several PCs]] |
 | Check packages, AI models, links and extensions | [[Supply Chain]] |
 | Understand the design | [[Architecture]] |
