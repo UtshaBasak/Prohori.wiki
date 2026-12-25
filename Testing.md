@@ -38,8 +38,8 @@ uv run pytest -m integration       # only integration tests
 
 Warnings are treated as errors, and coverage below 85 % fails the run.
 
-## As a user gets it (coming in v1.12.0)
+## As a user gets it (since v1.12.0)
 
 Tests run the code of the repository; a user gets a package. A workflow therefore installs only what is published, on fresh machines with Windows, Ubuntu and macOS, and runs every command with and
-without the extras, in the Docker image and with a service. On Windows and Ubuntu it updates an old version with its data. It compares the machine before and after a removal, and on Windows does about half an hour of ordinary work while Prohori protects the PC.
-The results are in docs/AS_INSTALLED.md, false alarms included. docs/RULES.md says for each rule how it was tested: on simulated attacks, in a live drill, in a live test, or with examples only.
+without the extras, in the Docker image and with a service. On Windows and Ubuntu it updates an old version with its data. It compares the machine before and after a removal, and on Windows does an hour of ordinary work while Prohori protects the PC. Every week the published version is tried once more.
+The results are in [docs/AS_INSTALLED.md](https://github.com/UtshaBasak/Prohori/blob/v1.12.0/docs/AS_INSTALLED.md), false alarms included. [docs/RULES.md](https://github.com/UtshaBasak/Prohori/blob/v1.12.0/docs/RULES.md#how-each-rule-was-tested) says for each rule how it was tested: on simulated attacks, in a live drill, in a live test, or with examples only.

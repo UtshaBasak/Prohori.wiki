@@ -6,7 +6,7 @@ reports, with honest machine-learning evaluation and a streaming data pipeline.*
 *Prohori* is Bengali for "guard". It is a defensive security-operations toolkit
 written in Python that runs on a single laptop using free tools only.
 
-> **Status: stable (v1.11.0 on [PyPI](https://pypi.org/project/prohori/) and as a
+> **Status: stable (v1.12.0 on [PyPI](https://pypi.org/project/prohori/) and as a
 > [Docker image](https://github.com/UtshaBasak/Prohori/pkgs/container/prohori)).** `prohori demo`
 > and `prohori triage` take a log file to scored incidents and shareable reports. On top of that
 > core: anomaly detection ([[Anomaly Detection]]), evaluated flow models ([[Model Card]]), the
@@ -18,9 +18,9 @@ written in Python that runs on a single laptop using free tools only.
 > the firmware and the devices, looks back for signs of
 > an attack (`prohori check-pc`) and helps when you think you were hacked (`prohori help-me`):
 > [[Endpoint Defense]].
-> New in v1.11.0: AI agents and their MCP servers held closer, most of the service on Linux, and a small service for Macs.
-> Coming next: v1.12.0 (for every rule how it was tested, every command tried once more as a user gets it, and what a
-> security review found).
+> New in v1.12.0: every rule says how it was tested, every command was tried [as a user gets it](https://github.com/UtshaBasak/Prohori/blob/v1.12.0/docs/AS_INSTALLED.md), and two rounds of a security review
+> closed more than 60 holes and faults. **Please update,** then print `prohori guard hook-config` again and wrap your MCP servers again.
+> Coming next: v2.0.0, a desktop app, a web page of its own and installers.
 > See [[Quick Start]] and [[Roadmap]].
 
 ## What Prohori does

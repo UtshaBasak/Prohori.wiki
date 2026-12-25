@@ -68,9 +68,10 @@ out-of-band `--sha256`) and the library versions the model was made with.
 
 More: [[Endpoint Defense]].
 
-## A second look (coming in v1.12.0)
+## A second look (v1.12.0)
 
-The code written since 1.5.0 was reviewed for security, area by area. What was found is fixed, each with a test: files in your folders cannot lead the service away or hold it up, nothing in a project folder
+The code written since 1.5.0 was reviewed for security in two rounds, area by area. More than 60 holes and faults were found and repaired, with tests: no program of a user can stop the service any more by holding its
+files open, undoing an agent's work never writes through a link into another folder, files in your folders cannot lead the service away or hold it up, nothing in a project folder
 takes part in the start of the agent guard, and a check that could not look at everything says so. If you use the guard or the MCP proxy, print `prohori guard hook-config` again and wrap your MCP servers again after the
 update: their commands changed.
 

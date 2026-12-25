@@ -41,7 +41,7 @@ On Linux the service also sees:
 
 On a Mac (macOS 13 or later) a small service watches program starts, sign-ins over SSH, `sudo`, what Apple's own scanner finds, and what starts by itself. You have to allow it yourself under System Settings >
 Privacy & Security > Full Disk Access; without that it lists the programs every second. It can freeze a program and put a file aside, and nothing else yet. Every step is in the
-[guide](https://github.com/UtshaBasak/Prohori/blob/v1.11.0/docs/ENDPOINT.md#macos).
+[guide](https://github.com/UtshaBasak/Prohori/blob/v1.12.0/docs/ENDPOINT.md#macos).
 
 **After the update on Linux,** install the service again, so that it gets everything: `sudo /opt/prohori/bin/prohori service uninstall`, then `sudo /opt/prohori/bin/prohori service install`. The data stay.
 
@@ -51,4 +51,4 @@ Privacy & Security > Full Disk Access; without that it lists the programs every 
 - **Mac:** no blocking of the network, no switching off of what starts by itself, no decoys, no `check-pc`.
 - A command that is over within a moment has done its work before it can be frozen.
 
-More: [docs/ENDPOINT.md](https://github.com/UtshaBasak/Prohori/blob/v1.11.0/docs/ENDPOINT.md#linux).
+More: [docs/ENDPOINT.md](https://github.com/UtshaBasak/Prohori/blob/v1.12.0/docs/ENDPOINT.md#linux).

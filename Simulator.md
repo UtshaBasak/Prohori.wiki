@@ -31,9 +31,9 @@ The same seed always gives exactly the same files.
 | `admin-misuse` | app JSON | A hijacked admin session at night grants admin rights to another account |
 | `windows-intrusion` | Sysmon and Windows Security (Winlogbeat JSON) | A macro document runs encoded PowerShell, installs a service, reads lsass and signs in to a server; defanged (from 1.2) |
 | `windows-signin` | Windows Security (Winlogbeat JSON) | Remote-desktop password spraying and guessing on a server, a sign-in, then a new account added to Administrators (from 1.2) |
-| `bot-abuse` | app JSON | A scraper that runs into the rate limit and the bot check (from 1.12) |
-| `lockout-campaign` | app JSON | Somebody who locks many accounts (from 1.12) |
-| `id-probing` | app JSON | Somebody who counts through other people's orders (from 1.12) |
+| `bot-abuse` | app JSON | A scraper that runs into the rate limit and the bot check (since 1.12) |
+| `lockout-campaign` | app JSON | Somebody who locks many accounts (since 1.12) |
+| `id-probing` | app JSON | Somebody who counts through other people's orders (since 1.12) |
 | `aws-intrusion` | AWS CloudTrail (JSON Lines) | Console password guessing and a sign-in without MFA, then a key for another user, enumeration with it, MFA removed, SSH opened to everyone and logging stopped (from 1.2) |
 
 Each attack is hidden in normal activity: staff and customers signing in, mistyped passwords,
