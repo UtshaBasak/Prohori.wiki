@@ -74,7 +74,7 @@ uv run prohori detect samples/logs/auth.log                     # brute-force al
 uv run prohori detect samples/logs/access.log                   # probes and injection attempts
 uv run prohori detect samples/logs/app-security.jsonl --format json > alerts.jsonl
 uv run prohori detect my.log --rules my-rules/                  # add your own rules
-uv run prohori rules list                                       # the built-in rules (136 in v1.9.0)
+uv run prohori rules list                                       # the built-in rules (155 in v1.10.0)
 ```
 
 `prohori detect` parses the file and runs the built-in detection rules (plus any `--rules`). It
@@ -154,7 +154,7 @@ uv run prohori --version
 uv run prohori --help
 ```
 
-## Coming in v1.10.0
+## Before you open or install something (since v1.10.0)
 
 ```bash
 prohori file check invoice.zip     # may I open this file?

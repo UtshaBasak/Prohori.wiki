@@ -31,11 +31,11 @@ Linux most of what it does on Windows, and a small service watches a Mac. See [[
 Not any more, since v1.9.0: `prohori policy init --level watch|ask|protect` puts a ready-made one into force, and `prohori policy show` explains it.
 
 **A web page asked me to press Windows+R and paste something. What now?**
-Do not do it: no real page asks for that. If you did, take the PC off the internet and run `prohori help-me program`. From v1.10.0 on, Prohori's service tells you when such a
+Do not do it: no real page asks for that. If you did, take the PC off the internet and run `prohori help-me program`. Since v1.10.0, Prohori's service tells you when such a
 command is put into the Run window.
 
 **May I open this attachment?**
-From v1.10.0 on: save it without opening it and run `prohori file check FILE`; for a whole mail, save it as `.eml` and run `prohori mail check MAIL.eml`. Prohori looks into it without
+Save it without opening it and run `prohori file check FILE`; for a whole mail, save it as `.eml` and run `prohori mail check MAIL.eml`. Prohori looks into it without
 opening it and says what is odd. "Nothing found" is no promise that a file is harmless.
 
 **Does the password check send my password anywhere?**

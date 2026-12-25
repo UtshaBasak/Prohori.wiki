@@ -4,7 +4,7 @@ Prohori is growing into a real-time defender for your own Windows PC: it will wa
 files, the network and devices, and contain a threat early enough to keep its blast radius
 small. It adds to Windows Security; Microsoft Defender stays on.
 
-> **Status:** v1.9.0 released. The background service (since v1.3.0) watches live
+> **Status:** v1.10.0 released. The background service (since v1.3.0) watches live
 > Windows events in observe mode, keeps a tamper-evident audit log and runs the security checkup
 > daily; it acts only when your policy says so, and every action has an undo. The guard for AI
 > coding agents and MCP tools came with v1.4.0 (below). Linux came with v1.8.0 ([[Linux and macOS]]).
@@ -134,7 +134,7 @@ why. It never acts.
   answer, read as SYSTEM, so every check has one even from an ordinary prompt (`--local` reads
   from your prompt instead).
 - **Installing it:** the service build, `prohori-service-windows-x64.zip`, is attached to the
-  [v1.9.0 release](https://github.com/UtshaBasak/Prohori/releases/tag/v1.9.0); the steps (a
+  [v1.10.0 release](https://github.com/UtshaBasak/Prohori/releases/tag/v1.10.0); the steps (a
   restore point first) are in
   [docs/ENDPOINT.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/ENDPOINT.md#installing-it-on-your-pc).
 
@@ -149,7 +149,7 @@ why. It never acts.
 - **More closed folders:** `prohori checkup protect FOLDER` has Windows itself let only known programs write there. The checkup says whether there is a backup.
 - **Limits for an AI agent:** so many changes or tokens in one session, then it is paused.
 
-## Coming in v1.10.0: seeing more
+## Seeing more (since v1.10.0)
 
 **Before you open or install something**
 
