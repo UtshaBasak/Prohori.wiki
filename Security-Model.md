@@ -70,7 +70,7 @@ More: [[Endpoint Defense]].
 
 ## A second look (v1.12.0)
 
-The code written since 1.5.0 was reviewed for security in two rounds, area by area. More than 60 holes and faults were found and repaired, with tests: no program of a user can stop the service any more by holding its
+The code written since 1.5.0 was reviewed for security in three rounds, area by area. More than 100 holes and faults were found and repaired, with tests: no program of a user can stop the service any more by holding its
 files open, undoing an agent's work never writes through a link into another folder, files in your folders cannot lead the service away or hold it up, nothing in a project folder
 takes part in the start of the agent guard, and a check that could not look at everything says so. If you use the guard or the MCP proxy, print `prohori guard hook-config` again and wrap your MCP servers again after the
 update: their commands changed.
@@ -85,3 +85,14 @@ Use [GitHub private vulnerability reporting](https://github.com/UtshaBasak/Proho
 [SECURITY.md](https://github.com/UtshaBasak/Prohori/blob/main/SECURITY.md). The full threat model, with the controls for each
 trust boundary and the residual risks, is
 [docs/THREAT_MODEL.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/THREAT_MODEL.md).
+
+## What Prohori must not do to your PC
+
+At the level `protect` a mistake of Prohori's is a harm of its own: in a test it froze a part of Windows, and the whole PC stood still. Since v1.12.0:
+
+- Windows' own programs are left alone, apart from script hosts and administration tools that attackers use.
+- After every freeze Prohori tries whether the PC still starts programs. If not, it lets go at once.
+- What honest programs do as well is asked about, not answered at once: deleting many documents, a program with a valid signature, an address on a list.
+- Letting go works without the audit log and on a full disk, and what you let go is not held again without asking.
+
+Reasons and limits: [ADR-0190](https://github.com/UtshaBasak/Prohori/blob/main/docs/DECISIONS.md). An hour of real work at this level: [AS_INSTALLED.md](https://github.com/UtshaBasak/Prohori/blob/main/docs/AS_INSTALLED.md#ordinary-work).

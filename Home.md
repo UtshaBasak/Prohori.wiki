@@ -19,7 +19,7 @@ written in Python that runs on a single laptop using free tools only.
 > an attack (`prohori check-pc`) and helps when you think you were hacked (`prohori help-me`):
 > [[Endpoint Defense]].
 > New in v1.12.0: every rule says how it was tested, every command was tried [as a user gets it](https://github.com/UtshaBasak/Prohori/blob/v1.12.0/docs/AS_INSTALLED.md), and two rounds of a security review
-> closed more than 60 holes and faults. **Please update,** then print `prohori guard hook-config` again and wrap your MCP servers again.
+> closed more than 100 holes and faults, one of which let the level `protect` stop a whole PC. **Please update,** then print `prohori guard hook-config` again and wrap your MCP servers again.
 > Coming next: v2.0.0, a desktop app, a web page of its own and installers.
 > See [[Quick Start]] and [[Roadmap]].
 
