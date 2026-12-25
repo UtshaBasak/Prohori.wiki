@@ -68,6 +68,12 @@ out-of-band `--sha256`) and the library versions the model was made with.
 
 More: [[Endpoint Defense]].
 
+## Reviewed by others (coming in v1.12.0)
+
+The code written since 1.5.0 was read by three readers who had not written it. What they found is fixed, each with a test: files in your folders cannot lead the service away or hold it up, nothing in a project folder
+takes part in the start of the agent guard, and a check that could not look at everything says so. If you use the guard or the MCP proxy, print `prohori guard hook-config` again and wrap your MCP servers again after the
+update: their commands changed.
+
 ## Supply chain
 
 CodeQL, OpenSSF Scorecard, Dependabot and a committed lock file.

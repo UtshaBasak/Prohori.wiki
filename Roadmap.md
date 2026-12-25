@@ -22,7 +22,7 @@ High-level release milestones. Detailed changes are recorded in the
 | **v1.9.0** (released) | Protection without writing files | Faster commands; messages on the screen and a weekly summary; ready-made policies; switching off what starts by itself, with undo; a stronger ransomware shield |
 | **v1.10.0** (released) | Seeing more | More of Windows' own logs; side-loaded libraries; blocklists against live connections; checks of archives and mail files; programs with holes attackers use now |
 | **v1.11.0** (built, waiting for its release) | Agents, Linux and Mac | Hidden orders recognised by what they do; sealed MCP servers; Rust and Go packages; on Linux what starts by itself, decoys, connections by program, one program cut off, `check-pc` and `help-me`; a small service for Macs; team files from all three |
-| **v1.12.0** (planned) | Proof | Every rule and protection measured; everything tried once more as a user installs it |
+| **v1.12.0** (built, being tested) | Proof | For every rule and threat: how it was tested; everything tried once more as a user installs it; a security review, and what it found fixed |
 | **v2.0.0** (planned) | The final product | A desktop security assistant, web UI, learn mode, package-manager installs, VS Code and browser extensions, a documentation website and a GitHub Action |
 
 ## Out of scope
