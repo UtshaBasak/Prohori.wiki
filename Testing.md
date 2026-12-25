@@ -5,7 +5,7 @@
 - Every behaviour change comes with tests.
 - **No network access** in tests; external APIs are mocked.
 - **Deterministic:** fixed random seeds, fixed clocks where time matters.
-- **Cross-platform:** CI runs on Linux and Windows, and tests must handle CRLF line endings.
+- **Cross-platform:** CI runs on Linux, Windows and macOS, and tests must handle CRLF line endings.
 
 ## Layout
 
@@ -15,6 +15,7 @@
 | `tests/integration/` | End-to-end flows (simulator to report) |
 | `tests/fixtures/` | Small synthetic inputs |
 | `tests/golden/` | Expected outputs for golden-file tests (reports, CLI output) |
+| `tests_live/` | What only a real machine can show: the service, containment and drills. They run on GitHub's throw-away machines, never on yours |
 
 ## Kinds of tests
 
@@ -25,6 +26,7 @@
 | Golden-file | Report layouts and CLI output stay stable |
 | Rule tests | Every detection rule has positive and negative fixtures; the suite fails if one is missing |
 | Integration | Simulator, parse, detect, incidents, report, with ground-truth assertions |
+| Endpoint | Every rule, action and undo on a made-up PC in memory (`FakeOS`), then live on GitHub's Windows and Ubuntu |
 | ML | Tiny fixture datasets, leakage assertions, seed reproducibility |
 
 ## Markers

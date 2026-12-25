@@ -41,6 +41,6 @@ entry, and the marts count only the alerts an analyst sees, with suppressed ones
 
 `dbt build` runs 68 data-quality checks: unique and non-null ids, accepted values, ranges,
 duplicates, cross-table consistency, no future timestamps, and a warning for dead letters.
-`dbt source freshness` warns when no new rows arrived for a day. On the simulator's eight
+`dbt source freshness` warns when no new rows arrived for a day. On the simulator's
 scenarios, the models' rule precision equals the simulator's own evaluation alert for alert,
 which CI checks.

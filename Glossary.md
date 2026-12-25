@@ -13,4 +13,9 @@
 | **Password spraying** | Trying a few common passwords across many accounts |
 | **PR-AUC** | Area under the precision-recall curve; more informative than accuracy on imbalanced data |
 | **Leakage** | Information from test data or the label leaking into training, inflating results |
+| **Endpoint** | A single computer that is protected, such as your PC |
+| **Policy** | The file that says what Prohori may do by itself, what it asks first and what it only tells |
+| **Containment** | Holding a threat still: freezing a program, blocking its network, putting a file aside |
+| **Decoy** | A file nobody should touch; whoever changes or opens it gives itself away |
+| **MCP** | Model Context Protocol: how an AI agent uses tools of other programs |
 | **dbt** | A tool for versioned, tested SQL transformations in a warehouse |

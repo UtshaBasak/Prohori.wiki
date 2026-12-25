@@ -6,7 +6,7 @@ that keep the warehouse and models current. Open http://127.0.0.1:18080. The ful
 
 | DAG | When | What it does |
 |-----|------|--------------|
-| `prohori_backfill` | By hand | Replays the eight simulated scenarios with their labels, then builds the marts |
+| `prohori_backfill` | By hand | Replays the simulated scenarios with their labels, then builds the marts |
 | `prohori_data_quality` | Hourly | `dbt build` with its 68 checks, and a freshness check on the events |
 | `prohori_nightly_evaluation` | 02:00 UTC | Retrains the flow models; the run fails if recall drops below 0.62 |
 | `prohori_incident_digest` | 06:00 UTC | The last day's incidents, rules and dead letters, as Markdown and JSON |

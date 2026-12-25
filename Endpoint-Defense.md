@@ -114,7 +114,7 @@ why. It never acts.
   95th percentile), almost all of it Sysmon's own delay; Prohori adds about 6 ms.
 - **Without Sysmon or process logging,** Prohori lists running processes once a second, and the
   status warns that programs running for less than a second are missed.
-- **Security checkup:** `prohori checkup` shows which of 31 Windows protections are on
+- **Security checkup:** `prohori checkup` shows which of 33 Windows protections are on
   (antivirus, SmartScreen and Smart App Control, firewall, memory integrity, Secure Boot, drive
   encryption, updates, UAC, SMBv1, Remote Desktop, logging and more), what each one is for, and
   what to do about those that are not, most important first. It only reads; anything it cannot

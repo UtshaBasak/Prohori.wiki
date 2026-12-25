@@ -8,7 +8,7 @@ No. Everything works offline. Enrichment and the LLM analyst use optional free t
 
 **Will it block attackers automatically?**
 On logs, no: Prohori recommends actions and a human decides. On your own Windows PC the Prohori service can act, but
-only under a policy you write or after your yes, and every containment action can be taken back. See [[Endpoint Defense]].
+only under a policy you put into force or after your yes, and every containment action can be taken back. See [[Endpoint Defense]].
 
 **I think I've been hacked. Can Prohori help?**
 Yes. `prohori help-me` says what to do, in order and in plain words, in English or Bangla, and whom to call. It is

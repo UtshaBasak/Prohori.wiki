@@ -31,6 +31,9 @@ The same seed always gives exactly the same files.
 | `admin-misuse` | app JSON | A hijacked admin session at night grants admin rights to another account |
 | `windows-intrusion` | Sysmon and Windows Security (Winlogbeat JSON) | A macro document runs encoded PowerShell, installs a service, reads lsass and signs in to a server; defanged (from 1.2) |
 | `windows-signin` | Windows Security (Winlogbeat JSON) | Remote-desktop password spraying and guessing on a server, a sign-in, then a new account added to Administrators (from 1.2) |
+| `bot-abuse` | app JSON | A scraper that runs into the rate limit and the bot check (from 1.12) |
+| `lockout-campaign` | app JSON | Somebody who locks many accounts (from 1.12) |
+| `id-probing` | app JSON | Somebody who counts through other people's orders (from 1.12) |
 | `aws-intrusion` | AWS CloudTrail (JSON Lines) | Console password guessing and a sign-in without MFA, then a key for another user, enumeration with it, MFA removed, SSH opened to everyone and logging stopped (from 1.2) |
 
 Each attack is hidden in normal activity: staff and customers signing in, mistyped passwords,
@@ -65,7 +68,7 @@ file fingerprints and the rules expected to catch each attack.
 ## How well the rules work
 
 `scripts/evaluate_rules.py` runs every scenario five times in each version and scores the
-alerts against the labels. All 40 default attacks are caught. With the 1.1 rules, 40 of 40
+alerts against the labels. On the eight scenarios the sign-in, web and admin rules were made for, all 40 default attacks are caught. With the 1.1 rules, 40 of 40
 `heldout` attacks (35 with the 1.0 rules) and 35 of 40 `heldout2` attacks (30 before) are caught
 by at least one expected rule, with no new false positive; credential stuffing went from never
 caught to always caught. On the step-28c simulator the per-network rule also catches spraying

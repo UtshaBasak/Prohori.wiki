@@ -145,6 +145,9 @@ Prohori detects suspicious activity with readable YAML rules. The full reference
 | PRH-LNX-007 | medium | A Linux program was made to run as its owner (experimental, from 1.8) |
 | PRH-LNX-008 | medium | A Linux account was made an administrator (experimental, from 1.8) |
 | PRH-LNX-009 | high | The file with the passwords of Linux was read or copied (experimental, from 1.8) |
+| PRH-LNX-010 | medium | A new key to sign in with was added on Linux (experimental, from 1.11) |
+| PRH-LNX-011 | medium | A new account that can sign in was made on Linux (experimental, from 1.11) |
+| PRH-MAC-001 | high | The Mac's own malware scanner found something (experimental, from 1.11) |
 | PRH-AWS-001 | high | 5+ failed AWS console sign-ins from one address in 10 minutes (experimental, from 1.2) |
 | PRH-AWS-002 | critical | 3+ failed AWS console sign-ins, then a successful one from the same address, within 30 minutes (experimental, from 1.2) |
 | PRH-AWS-003 | high | The AWS root user signed in or used an access key (experimental, from 1.2) |

@@ -59,6 +59,15 @@ out-of-band `--sha256`) and the library versions the model was made with.
 - Reports support redaction of usernames, emails and IP addresses.
 - The LLM analyst is opt-in, off by default, and redacts incidents before sending them.
 
+## On your own PC
+
+- The service acts only under your policy or after your yes. It writes down what it is about to do, and every containment action can be undone, also without Prohori.
+- Windows' critical processes and Microsoft Defender are never touched; no policy can change that.
+- Only SYSTEM, administrators and you may talk to the service; other computers never.
+- Its audit log is signed, so changed or missing records are noticed.
+
+More: [[Endpoint Defense]].
+
 ## Supply chain
 
 CodeQL, OpenSSF Scorecard, Dependabot and a committed lock file.

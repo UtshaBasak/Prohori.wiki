@@ -33,7 +33,7 @@ A `Makefile` wraps the same commands for Linux/macOS users; nothing requires `ma
 | mypy | Strict static typing for `src/` and `tests/` |
 | pytest, pytest-cov, Hypothesis | Tests, coverage (minimum 85 %), property-based tests |
 | pre-commit, gitleaks | Local checks and secret scanning |
-| GitHub Actions | CI on Linux and Windows for Python 3.11-3.14, CodeQL, OpenSSF Scorecard |
+| GitHub Actions | CI on Linux and Windows for Python 3.11-3.14, and on macOS for 3.13, CodeQL, OpenSSF Scorecard |
 | Dependabot | Weekly dependency and action updates |
 
 ## Conventions
