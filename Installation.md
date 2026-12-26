@@ -74,6 +74,7 @@ The base install is deliberately small. Heavy dependencies are opt-in:
 | `endpoint` | What protects a PC: the checkup on Windows, the service's commands, the responses ([[Endpoint Defense]]) | `pip install "prohori[endpoint]"` |
 | `team` | Encrypted files of several PCs ([[Several PCs]]) | `pip install "prohori[team]"` |
 | `pdf` | PDF reports ([[Reports]]) | `pip install "prohori[pdf]"` |
+| `ui` | Pages in the browser and the lookup API: Starlette and uvicorn ([[Pages in the Browser]]; not released yet, from a clone it is there already) | with the next release |
 | `all` | All of the above | `pip install "prohori[all]"` |
 
 Every extra is on PyPI. `llm` installs the Gemini SDK for [[LLM Analyst]].
