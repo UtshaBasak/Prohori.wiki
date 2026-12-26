@@ -20,7 +20,7 @@ written in Python that runs on a single laptop using free tools only.
 > [[Endpoint Defense]].
 > New in v1.12.0: every rule says how it was tested, every command was tried [as a user gets it](https://github.com/UtshaBasak/Prohori/blob/v1.12.0/docs/AS_INSTALLED.md), and two rounds of a security review
 > closed more than 100 holes and faults, one of which let the level `protect` stop a whole PC. **Please update,** then print `prohori guard hook-config` again and wrap your MCP servers again.
-> Coming next: v2.0.0, a desktop app, installers and more. Its first part works from a clone: `prohori ui`, [[Pages in the Browser]].
+> Coming next: v2.0.0, with a [[Desktop App]], extensions for the browser and VS Code, and more. What is merged already works from a clone, such as `prohori ui`: [[Pages in the Browser]].
 > See [[Quick Start]] and [[Roadmap]].
 
 ## What Prohori does
@@ -58,6 +58,9 @@ only when your policy says so or after your yes, and every containment action ca
 | Write and share reports | [[Reports]] |
 | Read incidents in the browser (not released yet) | [[Pages in the Browser]] |
 | Learn to read security events (not released yet) | [[Learn Mode]] |
+| Use Prohori in a window, without a terminal (not released yet) | [[Desktop App]] |
+| Check an address, a link or a log where you read it (not released yet) | [[Browser and VS Code]] |
+| Use Prohori from Python or in a GitHub workflow (not released yet) | [[For Developers]] |
 | Simulate attacks and measure the rules | [[Simulator]] |
 | Get the ML datasets and see the leakage controls | [[Datasets]] |
 | See how the flow models perform and fail | [[Model Card]] |
