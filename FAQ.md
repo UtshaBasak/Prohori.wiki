@@ -64,6 +64,5 @@ websites you visit get nothing. It is not released yet; see [[Pages in the Brows
 **Does my data get sent to an LLM?**
 Only if you explicitly enable the analyst, and incidents are redacted first.
 
-## Is there an app without a terminal?
-
+**Is there an app without a terminal?**
 It is built and comes with v2.0.0, for Windows, Mac and Linux: [[Desktop App]].
