@@ -21,6 +21,7 @@ The browser opens by itself. One line says where the pages are; Ctrl+C there sto
 | Alerts | Single suspicious signs |
 | Rules | What Prohori looks for, with honest causes and what to do |
 | This PC | What the background service sees and did, its last checkup, and whether its log is whole. See [[Endpoint Defense]] |
+| Learn | 16 short labs: [[Learn Mode]] |
 | Connect | For the browser extension, which comes with v2.0.0 |
 
 To answer a question of Prohori, to undo something or to fix something, the pages name the command. They cannot do it.

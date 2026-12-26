@@ -57,6 +57,7 @@ only when your policy says so or after your yes, and every containment action ca
 | Understand incidents and scores | [[Incidents]] |
 | Write and share reports | [[Reports]] |
 | Read incidents in the browser (not released yet) | [[Pages in the Browser]] |
+| Learn to read security events (not released yet) | [[Learn Mode]] |
 | Simulate attacks and measure the rules | [[Simulator]] |
 | Get the ML datasets and see the leakage controls | [[Datasets]] |
 | See how the flow models perform and fail | [[Model Card]] |

@@ -23,7 +23,7 @@ High-level release milestones. Detailed changes are recorded in the
 | **v1.10.0** (released) | Seeing more | More of Windows' own logs; side-loaded libraries; blocklists against live connections; checks of archives and mail files; programs with holes attackers use now |
 | **v1.11.0** (released) | Agents, Linux and Mac | Hidden orders recognised by what they do; sealed MCP servers; Rust and Go packages; on Linux what starts by itself, decoys, connections by program, one program cut off, `check-pc` and `help-me`; a small service for Macs; team files from all three |
 | **v1.12.0** (released) | Proof | For every rule and threat: how it was tested; everything tried once more as a user installs it; a security review, and what it found fixed |
-| **v2.0.0** (planned) | The final product | A desktop security assistant, web UI ([[Pages in the Browser]], built), learn mode, package-manager installs, VS Code and browser extensions, a documentation website and a GitHub Action |
+| **v2.0.0** (planned) | The final product | A desktop security assistant, web UI ([[Pages in the Browser]], built), learn mode ([[Learn Mode]], built), package-manager installs, VS Code and browser extensions, a documentation website and a GitHub Action |
 
 ## Out of scope
 

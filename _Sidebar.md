@@ -20,6 +20,7 @@
 - [[Incidents]]
 - [[Reports]]
 - [[Pages in the Browser]]
+- [[Learn Mode]]
 - [[Notifications]]
 - [[Simulator]]
 - [[Datasets]]
