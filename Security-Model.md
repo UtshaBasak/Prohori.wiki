@@ -68,6 +68,12 @@ out-of-band `--sha256`) and the library versions the model was made with.
 
 More: [[Endpoint Defense]].
 
+## Pages in the browser (not released yet)
+
+`prohori ui` needs a key on your own PC too, since every account, program and website can reach 127.0.0.1. It runs no
+scripts, refuses requests under a name that is not the PC's, and sends the service nothing but five questions. The
+lookup API needs a token and answers no website. See [[Pages in the Browser]].
+
 ## A second look (v1.12.0)
 
 The code written since 1.5.0 was reviewed for security in three rounds, area by area. More than 100 holes and faults were found and repaired, with tests: no program of a user can stop the service any more by holding its

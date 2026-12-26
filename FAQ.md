@@ -57,5 +57,9 @@ not claim Sigma compatibility.
 Prohori removes duplicates and identifier columns, fits transforms on training data only, freezes
 thresholds before testing and reports cross-dataset results. Honest numbers are usually lower.
 
+**Can others see the pages of `prohori ui`?**
+No. They answer on your PC only, and only to a browser that opened the link with the key. Other accounts of the PC and
+websites you visit get nothing. It is not released yet; see [[Pages in the Browser]].
+
 **Does my data get sent to an LLM?**
 Only if you explicitly enable the analyst, and incidents are redacted first.

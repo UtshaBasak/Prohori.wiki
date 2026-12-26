@@ -120,6 +120,14 @@ or an invalid rule file, `2` invalid usage.
 
 See [[Incidents]] for how grouping and scoring work.
 
+## Read them in the browser
+
+```bash
+uv run prohori ui triage          # not released yet: from a clone only
+```
+
+Your incidents as pages you can search, each beginning with what happened and what to do now: [[Pages in the Browser]].
+
 ## Write a report
 
 ```bash

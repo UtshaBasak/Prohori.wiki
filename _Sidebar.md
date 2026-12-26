@@ -19,6 +19,7 @@
 - [[Enrichment]]
 - [[Incidents]]
 - [[Reports]]
+- [[Pages in the Browser]]
 - [[Notifications]]
 - [[Simulator]]
 - [[Datasets]]
